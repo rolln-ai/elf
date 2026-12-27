@@ -1,6 +1,6 @@
 # Redirect check: Poudre Wilderness Volunteers
 
-- **Date:** 2026-12-27T19:57:38.632Z
+- **Date:** 2026-12-27T22:46:07.271Z
 - **Checked host:** https://pwv.elf.rolln.ai
 - **Total old paths checked:** 516
 - **200 kept:** 1

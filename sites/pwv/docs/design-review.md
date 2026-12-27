@@ -36,7 +36,7 @@ Added by the builder on December 27, 2026. Fixes are live on the preview unless 
 | D21 | Fixed. |
 | D23 | Alt text corrected. |
 | D24 | Links added, and the sentences listed for PWV. |
-| D25 | Open until the branch is merged. |
+| D25 | Closed. The link returns 200 after the merge. |
 | Science-led gaps | Listed as ideas for PWV. No figure was invented. |
 
 ## Brand rationale

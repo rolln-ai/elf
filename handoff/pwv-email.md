@@ -22,7 +22,7 @@ Haydn
 
 Notes for Haydn:
 
-- **The GitHub link** returns 404 until PR #87 is merged.
+- **The GitHub link** points at `main` and works (PR #87 merged Dec 27, 2026).
 - **Nothing on the preview takes a payment or sends a message.** Donate opens PWV's own Colorado Gives page.
 - **Things only PWV can settle** are in `sites/pwv/docs/suggested-edits.md`, starting with trail rules that differ between its tables and PDFs.
 
@@ -31,7 +31,7 @@ Checklist:
 - [x] Says there's no pressure, that Haydn isn't selling anything, and that it's a small way to give back.
 - [x] Offers to host the site for a year for free, at no cost to them.
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200.
-- [ ] The GitHub link returns 200 (after the merge).
+- [x] The GitHub link returns 200 (checked after the merge).
 - [ ] Sent, after Haydn says to send it.
 
 X post (draft, not posted). Haydn posts it by hand with `handoff/pwv-x-before.jpg` and `handoff/pwv-x-after.jpg`, Before first:

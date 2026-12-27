@@ -99,7 +99,7 @@ vercel deploy --prebuilt --prod --yes --scope rolln
 
 - **Custom domain:** `pwv.elf.rolln.ai`, a DNS-only CNAME in Cloudflare.
 - **Node:** the Vercel project says Node 26 and `package.json` asks for 24. Set the project to 24.
-- **Concept gallery archive:** separate project `elf-pwv-concepts`, from `sites/pwv/gallery/`.
+- **Concept gallery archive:** separate project `elf-pwv-concepts`, from `sites/pwv/gallery/`. Deploy from that folder with `vercel build --prod` and `vercel deploy --prebuilt --prod`. Never deploy its `dist/` folder directly, which creates a new public project.
 - **Headers:** `scripts/finalize-output.mjs` puts `X-Robots-Tag: noindex, nofollow` (unless `INDEXABLE=1`), HSTS, `nosniff`, `X-Frame-Options: DENY`, and a strict Content-Security-Policy ahead of every redirect and page.
 
 ## Old addresses

@@ -26,7 +26,7 @@ Added by the builder on December 27, 2026. Fixes are live on the preview unless 
 | S3 | Open by design. The form is off. Steps are in `HANDOFF.md`. |
 | S4 | Fixed, except the calendar titles, which are built from `events.json`. The self-test covers 46 cases, and `--approve` takes one exact address. |
 | S5 | Partly done. Small-organization sites checked by page title, and sfl.org now uses https. Six sites that refuse scripts need opening by hand. |
-| S6 | Nickname removed from `docs/photos.md`. Blurring the source photos and concept copies awaits Haydn's decision. |
+| S6 | Fixed. Names on hats and badges are blurred in all 22 source photos where one showed, the concept copies, the site's copies, and the concept gallery. The nickname is gone from `docs/photos.md` |
 | S7 | Open by design. Sign-in is off. Steps are in `HANDOFF.md`. |
 | S8 | The build now refuses frames, outside form addresses, and any script that isn't the site's own. Sanitizing is a step before the editor is turned on. |
 | S9 | Accepted for now, and recorded in `HANDOFF.md`. |

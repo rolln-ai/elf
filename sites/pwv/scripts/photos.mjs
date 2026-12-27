@@ -17,11 +17,9 @@ const used = [
 // Trim dark edges from the original files: [left, top, right, bottom] in pixels.
 const trim = {};
 const quality = {};
-// First names on hard hats, softened in the copies the pages use: [left, top, width, height] in the original (docs/photos.md).
-const blur = {
-  'crosscut-saw-by-river': [[478, 20, 56, 26]], 'crew-setting-rocks': [[344, 205, 70, 40], [582, 358, 72, 40]], 'public-workday-digging-wide': [[414, 230, 106, 72], [676, 336, 106, 92]],
-  'volunteers-climbing-trail': [[370, 74, 38, 26], [440, 74, 66, 46]], 'sawyer-cutting-downed-tree': [[98, 102, 42, 28]], 'restoration-team-cheering': [[720, 260, 54, 36]],
-};
+// Names on hats and badges are already blurred in docs/photos. For a new photo with a readable name, add
+// 'photo-name': [[left, top, width, height]] in original pixels, and blur the original too, since the repo is public.
+const blur = {};
 async function open(name, box) {
   const base = await sharp(path.join(src, `${name}.jpg`)).extract(box).png().toBuffer();
   const parts = await Promise.all((blur[name] ?? []).map(async ([left, top, width, height]) => {

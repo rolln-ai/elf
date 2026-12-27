@@ -26,7 +26,7 @@ pnpm install          # pnpm 10, Node 24
 pnpm dev              # http://localhost:4321
 pnpm build            # url map, contrast check, astro build, headers, copy check, and link check
 pnpm check:browser    # Playwright: 70 pages at 7 sizes, axe-core, menu, Trail Finder, videos, form, and every internal link
-pnpm photos           # turn docs/photos/ into WebP in public/photos/, with names blurred
+pnpm photos           # turn docs/photos/ into WebP in public/photos/
 pnpm og               # regenerate public/og.jpg
 node scripts/check-redirects.mjs https://pwv.elf.rolln.ai   # check every old address (writes docs/redirect-check.md)
 ```
@@ -134,7 +134,7 @@ Only with PWV's written go-ahead.
 ## Maintain it
 
 - **Each January:** check the application dates on Home and Join.
-- **Photos:** add a JPEG to `docs/photos/`, add its name to `scripts/photos.mjs` with a blur box for any readable name, and run `pnpm photos`. Zoom in on every badge, hat, and name tag before committing, because the repository is public. Never use a photo with a child's name in it.
+- **Photos:** add a JPEG to `docs/photos/`, blur any readable name in the file itself, add its name to `scripts/photos.mjs`, and run `pnpm photos`. Zoom in on every badge, hat, and name tag before committing, because the repository is public. Never use a photo with a child's name in it.
 - **Updates:** versions are pinned and the lockfile is committed. On December 27, 2026, `pnpm audit` reported 34 advisories in `tar`, `domutils`, and `css-what`, through build tools. They run at build time on this repository's files. Update the parent packages when fixed versions ship.
 - **Backups:** the content is the Git repository. PDFs and videos are not in it.
 

@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import Sec from '../../components/Sec.astro';
+import site from '../../content/site.json';
+---
+<Base title="Trail Conditions" description="Trail condition reports from Poudre Wilderness Volunteers and other groups that volunteer for the Canyon Lakes Ranger District.">
+  <Head title="Trail Conditions" lead="Conditions are updated frequently with information submitted by multiple groups that volunteer for the Canyon Lakes Ranger District.">
+    <a class="button arrow" href={site.links.conditions}>See trail reports</a>
+    <a class="plain" href={site.visitorCenter.phoneHref}>Call the USFS: {site.visitorCenter.phone}</a>
+  </Head>
+  <Sec id="reports" title="Who reports">
+    <a slot="act" class="arrow" href="/trails/">Trail Finder</a>
+    <p>You might see reports here from <a href="https://www.fs.usda.gov/r02/arp/working-with-us/volunteers">Cameron Pass Nordic Rangers</a>, Poudre Wilderness Volunteers, and some others. The frequency of reports is different for each trail and group.</p>
+    <p>Please note that some groups may be affected by the season. For example the ski patrol group, and the Nordic Rangers, may not report much during the summer, and PWV may report less during hunting season.</p>
+  </Sec>
+  <Sec id="visitor-center" title="USFS Visitor Center" ground="forest">
+    <a slot="act" class="arrow" href="/us-forest-service-clrd/">US Forest Service</a>
+    <p>Before you hike, bike, ride a horse or backpack, we suggest you call the USFS Visitor Center. The helpful staff can give you updates on trail conditions, road closures and other information that will make your trip more enjoyable.</p>
+    <p><a href={site.visitorCenter.phoneHref}>{site.visitorCenter.phone}</a></p>
+  </Sec>
+</Base>

@@ -1,0 +1,26 @@
+---
+import site from '../content/site.json';
+interface Props { topic?: string; newsletter?: boolean }
+const { topic, newsletter = false } = Astro.props;
+const preview = process.env.INDEXABLE !== '1';
+const own = newsletter ? 'https://pwv.org/newsletter-sign-up' : `https://pwv.org/contact-us${topic ? `/${topic}` : ''}`;
+---
+<form class="form" id="message" action="/api/message/" method="post" data-preview={preview ? '' : undefined} aria-label={newsletter ? 'Friends of PWV' : 'Contact form'}>
+  {newsletter ? <input type="hidden" name="topic" value="friends-of-pwv"> : (
+    <div>
+      <label for="topic">Topic</label>
+      <select id="topic" name="topic">
+        {site.topics.map((t) => <option value={t.id} selected={t.id === topic}>{t.label}</option>)}
+      </select>
+    </div>
+  )}
+  <div class="form__two">
+    <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="120" required></div>
+    <div><label for="reach">Email</label><input id="reach" name="reach" type="email" autocomplete="email" maxlength="160" required></div>
+  </div>
+  {!newsletter && <div><label for="note">Message</label><textarea id="note" name="note" rows="5" maxlength="4000" required></textarea></div>}
+  <div class="form__trap" aria-hidden="true"><label for="trap-empty">Leave this empty</label><input id="trap-empty" name="trap_empty" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true"></div>
+  <button class="button" type="submit">{newsletter ? 'Subscribe' : 'Send Email'}</button>
+  <p class="note" role="status">{preview && <>Preview site: this form doesn’t send yet. Use <a href={own}>PWV’s own form</a>.</>}</p>
+  {newsletter && <p class="fine">We use your email to send you newsletter information.</p>}
+</form>

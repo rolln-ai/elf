@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import { allPosts } from '../../lib/news';
+import { topics } from '../../content/topics.json';
+const posts = await allPosts();
+const id = (t: string) => t.toLowerCase().replace(/[^a-z]+/g, '-');
+---
+<Base title="Resources" description="PWV articles, videos, and slide shows by topic: winter hiking, wildlife, backpacking, first aid, and restoration." ground="cream">
+  <Head title="Resources" lead="Winter patrols, wildlife, backpacking gear, first aid, and restoration, from PWV’s own talks and articles.">
+    <a class="button arrow" href="/trails/">Trail Finder</a>
+    <a class="plain" href="/news-and-information/news/">All news</a>
+  </Head>
+  <div class="wrap read" data-verbatim>
+    {topics.map((t) => (
+      <section id={id(t.name)}><h2>{t.name}</h2>
+        <ul class="plainlist">{posts.filter((p) => t.posts.includes(p.id)).map((p) => <li><a href={`/news-and-information/news/${p.id}/`}>{p.data.title}</a></li>)}</ul>
+      </section>
+    ))}
+  </div>
+</Base>

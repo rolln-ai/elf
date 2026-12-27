@@ -1,0 +1,81 @@
+---
+// One of PWV's 62 trail descriptions, word for word from its PDF (scripts/import-trail-pdfs.py).
+import Base from '../../../layouts/Base.astro';
+import Head from '../../../components/Head.astro';
+import Videos from '../../../components/Videos.astro';
+import index from '../../../content/trail-index.json';
+import media from '../../../content/media.json';
+import videoList from '../../../content/videos.json';
+
+type Block = { type: 'p' | 'li'; text: string; level?: number };
+type Page = { key: string; title: string; date: string; facts: [string, string][]; sections: { heading: string; blocks: Block[] }[]; mileage: string[][]; note?: string; maps: string[]; profile: boolean };
+
+export function getStaticPaths() {
+  const pages = import.meta.glob<{ default: Page }>('../../../content/trail-pages/*.json', { eager: true });
+  const by = new Map(Object.values(pages).map((m) => [m.default.key, m.default]));
+  return index.trails.map((t) => ({ params: { area: t.area, trail: t.slug }, props: { t, page: by.get(t.key)! } }));
+}
+const { t, page } = Astro.props;
+const size = media.maps as Record<string, { w: number; h: number }>;
+const pdf = `https://pwv.org/images/PublicTrailInformation/Public_${t.key}.pdf`;
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\btrails\.colorado\.gov\b/g, '<a href="https://trails.colorado.gov">trails.colorado.gov</a>');
+// Facts: the PDF's own table. "See REGULATIONS below DESCRIPTION" is a page reference, so it points at the section instead.
+const facts = page.facts.map(([k, v]) => [
+  k.replace(/\s*:\s*$/, '').replace(/\s+/g, ' ').replace(/^[A-Z]{4,}$/, (w) => w[0] + w.slice(1).toLowerCase()),
+  // The PDF sets hikers, stock, dogs, and bicycles on their own lines or in columns; one line each here.
+  (/^Ratings/i.test(k) ? v.replace(/ +(?=(?:Stock|Dogs|Bicycles|E-bikes)\b(?! (?:on|and) ))/g, '\n') : v).replace(/\s*See\s+(?:complete\s+)?REGULATIONS[\s\S]*$/i, '').split('\n').map((x) => x.trim()).filter(Boolean),
+] as const).filter(([, v]) => v.length);
+const heading = (h: string) => { const s = h.toLowerCase(); return s ? s[0].toUpperCase() + s.slice(1) : 'More'; };
+const id = (h: string) => heading(h).toLowerCase().replace(/[^a-z]+/g, '-');
+/** Paragraphs and lists, in the PDF's order. */
+const groups = (blocks: Block[]) => blocks.reduce<{ list: boolean; items: Block[] }[]>((out, b) => {
+  const list = b.type === 'li';
+  const last = out[out.length - 1];
+  if (list && last?.list) last.items.push(b); else out.push({ list, items: [b] });
+  return out;
+}, []);
+const video = videoList.trailnotes.filter((v) => v.file === t.video);
+const [head, ...rows] = page.mileage;
+const miles = /^[\d.]+$/.test(t.miles) ? `${t.miles} miles one way` : t.miles.replace(/^([\d.]+)/, '$1 miles');
+---
+<Base title={`${t.name} Trail`} description={`${t.name}, ${t.areaName}: ${miles}. Hikers: ${t.hiker}. Dogs: ${t.dogs}. Bicycles: ${t.bikes}. Trailhead directions, map, and regulations.`} ground="cream">
+  <Head title={t.name} long={t.name.length > 13} up={[t.areaName, `/trails/${t.area}/`]}>
+    <p slot="lead">{miles}. Hikers: {t.hiker}. Dogs: {t.dogs}. Bicycles: {t.bikes}.{t.winterOnly ? ' This is a winter-only trail.' : ''}</p>
+    <a class="button arrow" href="/trails/trail-conditions/">Check trail conditions</a>
+    <nav class="trailnav" aria-label="On this page"><a href="#regulations">Regulations</a><a href="#map">Map</a><a href="#mileages">Mileages</a><a href={pdf}>PDF</a></nav>
+  </Head>
+  {t.notice && <div class="wrap"><p class="alert"><strong>{t.notice.text}</strong> {t.notice.date}.</p></div>}
+  <div class="wrap read" data-verbatim>
+    <section aria-labelledby="facts-h"><h2 id="facts-h">Trail facts</h2>
+      <dl class="facts">
+        {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v.map((line) => <p set:html={rich(line)} />)}</dd></div>)}
+        <div><dt>Description dated</dt><dd>{page.date}</dd></div>
+      </dl>
+    </section>
+    {page.sections.map((s, i) => (
+      <section id={s.heading ? id(s.heading) : `more-${i}`}><h2>{heading(s.heading)}</h2>
+        <div>
+          {groups(s.blocks).map((g) => g.list
+            ? <ul class="list">{g.items.map((b) => <li class={b.level && b.level > 1 ? 'deep' : undefined} set:html={rich(b.text)} />)}</ul>
+            : <p set:html={rich(g.items[0].text)} />)}
+        </div>
+      </section>
+    ))}
+    {video.length > 0 && <section><h2>Trailnotes video</h2><div><Videos videos={video} level={3} /></div></section>}
+    <section id="map"><h2>Map</h2>
+      <div>
+        {page.maps.map((m) => { const n = `${t.key}-${m}`; return <a class="map" href={`/maps/${n}.webp`}><img src={`/maps/${n}.webp`} width={size[n].w} height={size[n].h} alt={`Map of the ${t.name} trail. Open it full size.`} loading="lazy"></a>; })}
+      </div>
+    </section>
+    {page.profile && <section><h2>Elevation profile</h2><div><a class="map" href={`/maps/${t.key}-profile.webp`}><img src={`/maps/${t.key}-profile.webp`} width={size[`${t.key}-profile`].w} height={size[`${t.key}-profile`].h} alt={`Elevation profile of the ${t.name} trail. Open it full size.`} loading="lazy"></a></div></section>}
+    <section id="mileages"><h2>Mileages</h2>
+      <div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Mileages table">
+          <table class="miles"><thead><tr>{head.map((c) => <th scope="col">{c}</th>)}</tr></thead><tbody>{rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></table>
+        </div>
+        {page.note && <p>{page.note.replace(/\s*\(See next page[^)]*\)/i, '')}</p>}
+      </div>
+    </section>
+  </div>
+</Base>

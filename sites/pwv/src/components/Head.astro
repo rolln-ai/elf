@@ -1,0 +1,23 @@
+---
+// The top of every inner page: its name, what it is for, and one action. A photo may follow.
+import Photo from './Photo.astro';
+interface Props {
+  title: string;
+  lead?: string;
+  long?: boolean;
+  photo?: string;
+  alt?: string;
+  position?: string;
+  up?: [string, string];
+}
+const { title, lead, long = false, photo, alt = '', position, up } = Astro.props;
+---
+<div class="wrap head">
+  {up && <a class="up" href={up[1]}>{up[0]}</a>}
+  <h1 class:list={['h1', long && 'h1--long']}>{title}</h1>
+  <div class="grid head__row">
+    <div class="head__lead">{lead && <p>{lead}</p>}<slot name="lead" /></div>
+    <div class="head__act"><slot /></div>
+  </div>
+  {photo && <Photo name={photo} alt={alt} position={position} eager class="head__photo" sizes="(min-width: 1210px) 1100px, 91vw" />}
+</div>

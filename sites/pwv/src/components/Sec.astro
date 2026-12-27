@@ -1,0 +1,16 @@
+---
+// The concept's one section shape: its name and action on the left, the details on the right.
+interface Props { id: string; title: string; lead?: string; ground?: 'gold' | 'cream' | 'forest' }
+const { id, title, lead, ground } = Astro.props;
+---
+<section class:list={['sec', ground]} id={id} aria-labelledby={`${id}-h`}>
+  <div class="wrap grid block block--top">
+    <div class="intro">
+      <h2 id={`${id}-h`}>{title}</h2>
+      {lead && <p>{lead}</p>}
+      <slot name="act" />
+    </div>
+    <div class="detail"><slot /></div>
+  </div>
+  <slot name="below" />
+</section>

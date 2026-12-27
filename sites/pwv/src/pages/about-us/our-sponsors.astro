@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import Sec from '../../components/Sec.astro';
+import media from '../../content/media.json';
+const size = media.sponsors as Record<string, { w: number; h: number }>;
+const major = [['The Clinton Family Fund', 'clinton-family-fund-logo', ''], ['King Soopers', 'king-soopers-logo', 'https://www.kingsoopers.com/']];
+const gifts = [
+  ['Colorado Association of Trail Stewards (CATS)', 'cats-logo', 'https://www.trailcats.org/'], ['Brown’s Shoe Fit Co., Ft. Collins', 'browns-shoe-fit-logo', ''], ['Oboz Footwear', 'oboz-logo', 'https://obozfootwear.com/en-us'],
+  ['Microsoft', 'microsoft', 'https://www.microsoft.com/en-us/'], ['Jax Outdoor Gear, Farm & Ranch', 'jax-logo', 'https://jaxgoods.com/'], ['Foothills Unitarian', 'foothills-unitarian-logo', 'https://foothillsuu.org/'],
+  ['Texas Instruments', 'texas-instruments-logo', 'https://www.ti.com/'], ['Tellus, Colorado Company', 'tellus-website-logo-text-mockups-logo-1', 'https://tellusoutdoor.com'],
+];
+---
+<Base title="Our Sponsors" description="Thank you to the sponsors of Poudre Wilderness Volunteers." ground="cream">
+  <Head title="Our Sponsors" lead="Thank you to our sponsors.">
+    <a class="button arrow" href="/donate/">Donate</a>
+    <a class="plain" href="/donate/#trail-builders-wall">Trail Builders Wall</a>
+  </Head>
+  {[['major', 'Major Sponsors', major], ['gifts', 'Sponsors & Gifts', gifts]].map(([id, title, list]) => (
+    <Sec id={id as string} title={title as string}>
+      <ul class="sponsors">
+        {(list as string[][]).map(([name, logo, href]) => {
+          const img = { src: `/sponsors/${logo}.webp`, width: size[logo].w, height: size[logo].h, alt: name };
+          return <li>{href ? <a href={href}><img {...img} loading="lazy"></a> : <div><img {...img} loading="lazy"></div>}</li>;
+        })}
+      </ul>
+    </Sec>
+  ))}
+</Base>

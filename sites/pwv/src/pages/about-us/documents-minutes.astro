@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import Sec from '../../components/Sec.astro';
+import docs from '../../content/documents.json';
+import site from '../../content/site.json';
+const years = [...new Set(docs.board.map((b) => b.key.slice(0, 4)))];
+const tidy = (s: string) => s.replace(/_/g, ' ').replace(/^[a-z]/, (c) => c.toUpperCase());
+---
+<Base title="Governing Documents & Board Meetings" description="PWV’s bylaws, organization handbook, and strategic plan, with board and annual meeting minutes back to 2010." ground="cream">
+  <Head title="Governing Documents & Board Meetings" long lead="Board meetings are held on the third Thursday of each month with the exception of May. The general public and PWV members are welcome to attend." up={['About Us', '/about-us/']}>
+    <a class="button arrow" href="/events/">Meeting dates</a>
+  </Head>
+  <Sec id="documents" title="Documents" ground="forest">
+    <ul class="dir dir--small">
+      {docs.governing.map((d) => <li><a class="arrow" href={d.href}>{d.label}</a></li>)}
+      <li><a class="arrow" href={site.links.form990}>PWV’s IRS Form 990 at ProPublica</a></li>
+    </ul>
+  </Sec>
+  <Sec id="board-meetings" title="Board meetings" ground="cream" lead="Agendas, minutes, and reports (PDF).">
+    <div data-verbatim>
+    {years.map((y, i) => (
+      <details open={i === 0}>
+        <summary>{y}</summary>
+        <div class="months">
+          {docs.board.filter((b) => b.key.startsWith(y)).map((b) => (
+            b.docs.length === 1
+              ? <p><a href={b.docs[0].href}>{b.month}</a></p>
+              : <div><h3>{b.month}</h3>{b.docs.length ? <ul class="files">{b.docs.map((d) => <li><a href={d.href}>{tidy(d.label)}</a></li>)}</ul> : <p>{b.note === 'tbd' ? 'To be posted.' : b.note}</p>}</div>
+          ))}
+        </div>
+      </details>
+    ))}
+    </div>
+  </Sec>
+  <Sec id="annual-meetings" title="Annual meeting minutes" ground="gold">
+    <ul class="files">{docs.annual.map((d) => <li><a href={d.href}>{d.label}</a></li>)}</ul>
+  </Sec>
+</Base>

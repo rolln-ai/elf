@@ -1,0 +1,140 @@
+---
+import site from '../content/site.json';
+import Saw from '../components/Saw.astro';
+import { GROUPS } from '../lib/nav';
+import '../styles/pwv.css';
+
+interface Props {
+  title: string;
+  description: string;
+  noCanonical?: boolean;
+  noindex?: boolean;
+  /** The saw drawing is only for pages about saw work. */
+  saw?: boolean;
+  /** Page ground: gold for acting, cream for reading. */
+  ground?: 'gold' | 'cream';
+  ogImage?: string;
+}
+const { title, description, noCanonical = false, noindex = false, saw = false, ground = 'gold' } = Astro.props;
+const isIndexable = process.env.INDEXABLE === '1';
+const origin = (process.env.SITE_URL || 'https://pwv.elf.rolln.ai').replace(/\/$/, '');
+const current = Astro.url.pathname;
+const canonical = `${origin}${current}`;
+const ogImage = `${origin}/og.jpg`;
+const ogAlt = 'Hike and ride with a purpose. Poudre Wilderness Volunteers, over a photo of two patrollers on a stone wall trail above a canyon.';
+const fullTitle = title.includes('Poudre Wilderness Volunteers') ? title : `${title} | Poudre Wilderness Volunteers`;
+const here = (href: string) => (current === href ? 'page' : undefined);
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  nonprofitStatus: 'Nonprofit501c3',
+  name: 'Poudre Wilderness Volunteers',
+  alternateName: 'PWV',
+  url: origin,
+  foundingDate: '1995',
+  areaServed: 'Canyon Lakes Ranger District, northern Colorado',
+  address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: 'Fort Collins', addressRegion: 'CO', postalCode: '80526', addressCountry: 'US' },
+  sameAs: [site.links.facebook, site.links.instagram],
+};
+const safeJsonLd = JSON.stringify(orgSchema).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {(!isIndexable || noindex) && <meta name="robots" content="noindex, nofollow">}
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  {!noCanonical && <link rel="canonical" href={canonical}>}
+  <meta name="theme-color" content={ground === 'gold' ? '#D4BC4E' : '#F6EFDC'}>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Poudre Wilderness Volunteers">
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  {!noCanonical && <meta property="og:url" content={canonical}>}
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={ogAlt}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={fullTitle}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImage}>
+  <meta name="twitter:image:alt" content={ogAlt}>
+  <link rel="preload" href="/fonts/big-shoulders-display-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <noscript><style>.menu-btn, .needs-js { display: none !important; } #all-pages { display: block !important; position: static !important; }</style></noscript>
+  <script is:inline type="application/ld+json" set:html={safeJsonLd} />
+</head>
+<body class={ground === 'cream' ? 'cream' : undefined}>
+  <a class="skip button" href="#main">Skip to main content</a>
+  {saw && <Saw />}
+
+  <header class="masthead" id="masthead">
+    <div class="wrap masthead__row">
+      <a class="brand" href="/" aria-label="Poudre Wilderness Volunteers home">
+        <img src="/images/pwv-badge.png" width="70" height="70" alt="">
+        <span>Poudre Wilderness<br>Volunteers</span>
+      </a>
+      <nav aria-label="Main">
+        <a class="nav-join" href="/join/" aria-current={here('/join/')}>Join</a>
+        <a href="/trails/" aria-current={here('/trails/')}>Find a trail</a>
+        <a class="button" href="/donate/" aria-current={here('/donate/')}>Donate</a>
+      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="all-pages">Menu</button>
+    </div>
+    <nav class="panel forest" id="all-pages" aria-label="All pages">
+      <div class="wrap panel__groups">
+        {GROUPS.map(([label, links]) => (
+          <div>
+            <h2>{label}</h2>
+            <ul>{links.map(([text, href]) => <li><a href={href} aria-current={here(href)}>{text}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+
+  <footer class="footer forest">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <strong>Poudre Wilderness Volunteers</strong>
+          <address>{site.street}<br>{site.city}</address>
+          <p>Poudre Wilderness Volunteers is a 501(c)(3) non-profit corporation.</p>
+        </div>
+        <nav aria-label="Organization">
+          <a href="/about-us/">About us</a>
+          <a href="/what-we-do/">What we do</a>
+          <a href="/events/">Events</a>
+          <a href="/news-and-information/news/">Latest news</a>
+        </nav>
+        <nav aria-label="Connect">
+          <a href="/contact-us/">Contact us</a>
+          <a href="/newsletter-sign-up/">Friends of PWV</a>
+          <a href={site.links.facebook}>Facebook</a>
+          <a href={site.links.instagram}>Instagram</a>
+          <a href={site.links.memberLogin}>Member login</a>
+        </nav>
+      </div>
+      <div class="credit">
+        {!isIndexable && (
+          <p>
+            About this preview: this is a volunteer-built rebuild of PWV’s website, not their official site (<a href={site.links.officialSite}>pwv.org</a>). The code is open source on <a href={site.demoNote.repoUrl}>GitHub</a>, and I’m happy to help refine it at <a href={`mailto:${site.demoNote.email}`}>{site.demoNote.email}</a>. <a href={site.demoNote.hubUrl}>See the other Colorado nonprofit sites in this series.</a>
+          </p>
+        )}
+        <p><a href="/privacy-policy/">Privacy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline src="/js/site.js" defer></script>
+</body>
+</html>

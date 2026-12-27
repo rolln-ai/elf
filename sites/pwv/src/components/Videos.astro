@@ -1,0 +1,20 @@
+---
+// PWV's own videos. The still picture is a link to the video file; site.js plays it in place.
+import list from '../content/videos.json';
+import media from '../content/media.json';
+interface Props { videos: { title: string; file: string; poster: string }[]; level?: 2 | 3 }
+const { videos, level = 2 } = Astro.props;
+const H = `h${level}`;
+const size = media.posters as Record<string, { w: number; h: number }>;
+---
+<ul class="videos">
+  {videos.map((v) => (
+    <li>
+      <a class="video" href={`${list.host}${v.file}.mp4`}>
+        <img src={`/posters/${v.poster}.webp`} width={size[v.poster].w} height={size[v.poster].h} alt="" loading="lazy">
+        <H>{v.title}</H>
+        <span class="play">Play video</span>
+      </a>
+    </li>
+  ))}
+</ul>

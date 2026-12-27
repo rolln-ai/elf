@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import Photo from '../../components/Photo.astro';
+const programs = [
+  ['Trail Patrols', '/what-we-do/trail-patrols/', 'Our goal is to educate trail users about the regulations of each trail as well as Leave No Trace principles.', 'trailhead-table-family', 'Two patrollers at a trailhead table talk with a family.'],
+  ['Mounted Patrols', '/what-we-do/mounted-patrols/', 'Another crucial role for Mounted Patrol is for horses to carry gear used by trail restoration teams.', 'mounted-patrol-pack-horses', 'Mounted Patrol riders with a string of loaded pack horses.'],
+  ['Restoration', '/what-we-do/restoration/', 'There are over 60 trails in the Canyon Lakes District of the US Forest Service that need monitoring for fallen trees, erosion, rock slides, wild fires, flooding. Bridges need building and repair.', 'crew-hillside-rock-steps', 'A crew in hard hats builds a stone edge on a steep trail.'],
+  ['Kids in Nature', '/what-we-do/kids-in-nature/', 'The Kids in Nature (KIN) program connects kids with nature and fosters environmental awareness, respect, and land stewardship through fun educational programs and direct experience.', 'kids-in-nature-stream-net', 'Children and a leader crouch at a stream with a net.'],
+];
+---
+<Base title="What We Do" description="Trail Patrols, Mounted Patrols, Restoration, and Kids in Nature: the four programs of Poudre Wilderness Volunteers." ground="cream">
+  <Head title="What We Do" lead="With training held in conjunction with the USFS, PWV volunteers provide a vital service in educating hikers, caring for trails and campsites, removing trash and reporting back to the USFS.">
+    <a class="button arrow" href="/join/">Learn how to join PWV</a>
+  </Head>
+  <div class="wrap programs">
+    {programs.map(([name, href, text, photo, alt], i) => (
+      <section class="grid program">
+        <div class="intro"><h2>{name}</h2><p>{text}</p><a class="arrow" href={href}>{name}</a></div>
+        <Photo name={photo} alt={alt} eager={i === 0} sizes="(min-width: 700px) 46vw, 91vw" />
+      </section>
+    ))}
+  </div>
+</Base>

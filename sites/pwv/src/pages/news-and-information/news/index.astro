@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Head from '../../../components/Head.astro';
+import { allPosts, longDate } from '../../../lib/news';
+const posts = await allPosts();
+const years = [...new Set(posts.map((p) => p.data.date.slice(0, 4)))];
+---
+<Base title="Latest News" description="News from Poudre Wilderness Volunteers: restoration projects, newsletters, fact sheets, and training." ground="cream">
+  <Head title="Latest News" lead={`${posts[0].data.title}, posted ${longDate(posts[0].data.date)}.`}>
+    <a class="button arrow" href={`/news-and-information/news/${posts[0].id}/`}>Read the latest</a>
+    <a class="plain" href="/news-and-information/resources/">News by topic</a>
+  </Head>
+  <div class="wrap read" data-verbatim>
+    {years.map((y) => (
+      <section id={`y${y}`}><h2>{y}</h2>
+        <div>
+          {posts.filter((p) => p.data.date.startsWith(y)).map((p) => (
+            <div class="post-row"><time datetime={p.data.date.slice(0, 10)}>{longDate(p.data.date).replace(`, ${y}`, '')}</time><a href={`/news-and-information/news/${p.id}/`}>{p.data.title}</a></div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

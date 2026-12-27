@@ -15,6 +15,25 @@ The code is in good shape. The message form and CMS sign-in do nothing on previe
 
 This report gives personal details by location only, because the repository is public.
 
+## Outcomes
+
+Added by the builder on December 27, 2026. Fixes are live on the preview unless a row says otherwise.
+
+| Finding | Outcome |
+|---|---|
+| S1 | Photo removed from the site, the importer, and the branch, and the old deployment deleted. The replaced commit may still be reachable on GitHub by its SHA. Removing it fully takes a request to GitHub Support. |
+| S2 | Open. PWV is told in the suggested edits, and cutover waits for its review. No PDF was copied. |
+| S3 | Open by design. The form is off. Steps are in `HANDOFF.md`. |
+| S4 | Fixed, except the calendar titles, which are built from `events.json`. The self-test covers 46 cases, and `--approve` takes one exact address. |
+| S5 | Partly done. Small-organization sites checked by page title, and sfl.org now uses https. Six sites that refuse scripts need opening by hand. |
+| S6 | Nickname removed from `docs/photos.md`. Blurring the source photos and concept copies awaits Haydn's decision. |
+| S7 | Open by design. Sign-in is off. Steps are in `HANDOFF.md`. |
+| S8 | The build now refuses frames, outside form addresses, and any script that isn't the site's own. Sanitizing is a step before the editor is turned on. |
+| S9 | Accepted for now, and recorded in `HANDOFF.md`. |
+| S10 | Fixed. 30 days, this host only. |
+| S11 | Listed in the cutover steps. |
+| S12 | Node setting listed in `HANDOFF.md`. The other two are unchanged. |
+
 ## Findings
 
 ### S1. High: children's first names are readable in a news photo

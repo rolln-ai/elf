@@ -10,6 +10,35 @@ The frame works. The heading, the opening sentence, and the first action fit on 
 
 It does not read as AI-made. The large poster type, flat gold, forest, and cream, and the ruled rows come straight from the approved Crosscut concept. What reads as unfinished is one garbled trail page, two lead photos that cut people's heads, and an Events page made of the same board meeting 11 times.
 
+## Outcomes
+
+Added by the builder on December 27, 2026. Fixes are live on the preview unless a row says otherwise.
+
+| Finding | Outcome |
+|---|---|
+| D1, D11 | Fixed in the trail data, with the corrections recorded in `scripts/trail-fixes.json`. |
+| D2 | Fixed. Checked at 1024 and 1440. |
+| D3 | Fixed. The notice shows on the trail page, in its row, and above the finder. |
+| D4 | Fixed. The browser check now measures the open menu at five widths. |
+| D5 | Fixed. |
+| D6 | Fixed. |
+| D7 | Fixed. Public events come first, and board dates are a short list. Public Workdays now leads to the newsletter. |
+| D8 | Fixed. |
+| D9 | Fixed. The copy check fails if the leftover text returns. |
+| D10, D22 | Recorded in `docs/suggested-edits.md`. |
+| D12 | Fixed. |
+| D13 | Numbers hidden for four trails until PWV confirms them. |
+| D14, D15, D16 | Fixed. |
+| D17 | Fixed. The heading stays in view beside a long section. |
+| D18 | Kept. The photo leads to the page about the same thing. |
+| D19 | Fixed. |
+| D20 | Spacing fixed. Clean stills used for six of seven labeled posters. |
+| D21 | Fixed. |
+| D23 | Alt text corrected. |
+| D24 | Links added, and the sentences listed for PWV. |
+| D25 | Open until the branch is merged. |
+| Science-led gaps | Listed as ideas for PWV. No figure was invented. |
+
 ## Brand rationale
 
 - **Type.** Big Shoulders Display at its heaviest weight for headings, and Source Sans 3 for reading. The heavy, condensed face suits trail signs and saw work, and it matches the approved concept.

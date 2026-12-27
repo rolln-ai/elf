@@ -217,3 +217,14 @@ Haydn picked Opus's "Post & Beam" concept and said "Go with Opus, add Fable's bi
 - **Start from what people came to do.** The first concepts looked good and still left Haydn asking what a visitor should do and how. What worked was one repeated layout: a name, one sentence, and one action on the left, with the details in rows on the right.
 - **Give photos four sizes.** With only 900 and 1600 px files, phones loaded too much. Adding 480 and 1200 px cut [Our Programs](https://posada.elf.rolln.ai/programs/) from 703 to 482 KB on a phone.
 - **Check the usage tally for resumed sessions.** When a Claude Code session resumes, its new log starts with a copy of the old one. `elf-usage.py` counted both, which put Posada at 121.5 million tokens instead of 96.4 million. It now counts each message once across all sessions. No earlier day showed matching sessions.
+
+## Day 27 (Poudre Wilderness Volunteers, December 27, 2026)
+
+Haydn picked GPT-6.3 Astra's "Crosscut" and said "Build out the astra one completely."
+
+- **Check an org's links one at a time, slowly.** A link check sent 12 requests at once to pwv.org, and after about 90 its server stopped answering this Mac. About 560 PDF links then couldn't be checked live. Use one request at a time with a pause, stop at the first refusal, and check against the saved crawl first.
+- **Zoom in on every imported news photo, not only the chosen ones.** Seventy-odd posts came in by script, and one photo showed children's names on their tags. The security review caught it after the push. A bulk import needs the same name check as the main photos, before the first commit.
+- **Read PDF text against the picture of the page.** One trail PDF had hidden text left over from another trail, and it contradicted the leash rule people can see. Special characters in seven mileage tables also came out wrong. Compare the extracted text with the rendered page, and keep hand fixes in a data file.
+- **Put a safety notice where the decision is made.** North Fork's predator warning first appeared below 62 rows. It now shows on the trail's page, in its row, and above the finder.
+- **A page that loads isn't always the right page.** A sponsor's old domain answers normally and sends people to an unrelated site. Check the title and final address, not only the status code.
+- **Count every account's sessions.** The build ran on a second Claude account, which `elf-usage.py` couldn't find. It now takes `--session ROLE=PATH`.

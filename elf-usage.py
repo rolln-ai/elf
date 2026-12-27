@@ -17,6 +17,8 @@ How sessions are found:
   3. Every usage record in a matched session file is counted. Matching is per
      session file, never per log line: assistant usage lines do not carry the
      thread id, so a per-line filter undercounts.
+--session ROLE=PATH counts one log file under a role, such as a session on
+another Claude account (~/.claude-droplet) that the lookup above can't reach.
 If the T3 database is missing, a session file is matched when any of its
 lines mentions a thread id. --session adds explicit files or directories.
 
@@ -172,7 +174,7 @@ def parse_args() -> argparse.Namespace:
         default=[],
         help="T3 thread id to include, optionally ROLE=ID and/or ID@RUNS (repeatable)",
     )
-    p.add_argument("--session", action="append", default=[], help="Explicit session file or directory (repeatable)")
+    p.add_argument("--session", action="append", default=[], help="Explicit session file or directory, optionally ROLE=PATH for one file (repeatable)")
     p.add_argument("--claude-root", type=Path, default=DEFAULT_CLAUDE_ROOT)
     p.add_argument("--codex-root", type=Path, default=DEFAULT_CODEX_ROOT)
     p.add_argument("--t3-db", type=Path, default=DEFAULT_T3_DB, help="T3 state database used to map thread ids to provider sessions")
@@ -735,9 +737,17 @@ def main() -> int:
     since = parse_ts(args.since)
     until = parse_ts(args.until)
 
-    paths: list[Path] = [Path(x).expanduser() for x in args.session]
+    paths: list[Path] = []
     session_threads: dict[str, dict[str, Any]] = {}
     path_ctx: dict[Path, dict[str, Any]] = {}
+    # --session ROLE=PATH: a log the threads can't reach (another Claude account, a review inside the build session).
+    # Its role wins over a thread's.
+    for item in args.session:
+        role, sep, rest = item.partition("=")
+        path = Path(rest if sep and role in ROLES else item).expanduser()
+        paths.append(path)
+        if sep and role in ROLES:
+            path_ctx[path] = {"role": role, "windows": None, "harness": T3_HARNESS}
     missing: list[str] = []
     spec_by_id = {t["id"]: t for t in args.threads}
     thread_rows: list[dict[str, Any]] = []

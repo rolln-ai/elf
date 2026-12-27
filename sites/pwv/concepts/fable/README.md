@@ -128,7 +128,7 @@ No photo has a caption, a name, or text over it. Alt text says only what is visi
 
 - **The headline keeps PWV's punctuation.** It has no comma before "and reporting" because PWV's sentence has none. Everything I wrote uses the Oxford comma.
 - **Photos I chose not to use.** `public-workday-digging-wide.jpg` (PWV's own Public Workdays header) and `crew-lifting-rock-green-hats.jpg` both show name labels on hard hats that can be read at full size, so I used `crew-hillside-rock-steps.jpg`, where the hats are small and in profile. Whoever builds the pick should check those two before using them. `trailhead-table-family.jpg` shows a visiting family's children, so I left it out too.
-- **"JUD" on a hard hat** in the lead photo is shown as PWV publishes it, at the photo's normal scale, with no zoom and no caption.
+- **A nickname on a hard hat** in the lead photo is shown as PWV publishes it, at the photo's normal scale, with no zoom and no caption.
 - **The Join photo shows a map, not a trash bag.** The inventory says one patroller holds a trash bag; at full size it is an open map, and the alt text says so.
 - **Kids in Nature photo.** It shows children on an outing, with name tags already blurred. It has no caption, no quote beside it, and no text over it. The children's quotes from that page are not used.
 - **The 2025 numbers** appear once, inside one sentence in the Donate section, as a reason to give. There is no stat strip.

@@ -22,6 +22,7 @@ Each line comes from the organization's own site, and every URL loaded (HTTP 200
 | Ensight Skills Center | Fort Collins | https://ensightskills.org/ | Its mission: "To provide people with low vision the services and resources that empower independent and productive living" (home page). |
 | Respite Care | Timnath (Fort Collins area) | https://respitecareinc.org/ | "Specialized care for children with developmental disabilities" (home page). **Started Dec 12, 2026 (Day 12)** |
 | Rocky Mountain Raptor Program | Fort Collins | https://www.rmrp.org/ | "RMRP inspires the protection and conservation of raptors and the environment through excellence in rehabilitation, education, and research" (/about/). **Started Dec 16, 2026 (Day 16)** |
+| Poudre Wilderness Volunteers | Fort Collins (Canyon Lakes Ranger District) | https://www.pwv.org/ | "Caring For Northern Colorado Wilderness": it "recruits, trains, equips and fields citizen volunteers to serve as wilderness rangers and hosts for the purpose of educating the public" (/about-us). **Started Dec 27, 2026 (Day 27)** |
 
 ## Boulder
 

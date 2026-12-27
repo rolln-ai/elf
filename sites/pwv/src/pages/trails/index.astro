@@ -13,6 +13,7 @@ const FS = 'https://www.fs.usda.gov/r02/arp';
     <a class="button arrow" href="/trails/trail-conditions/">Check trail conditions</a>
     <a class="plain" href={site.visitorCenter.phoneHref}>Call the USFS: {site.visitorCenter.phone}</a>
   </Head>
+  <div class="wrap">{trails.filter((t) => t.notice).map((t) => <p class="alert"><strong><a href={`/trails/${t.area}/${t.slug}/`}>{t.name}</a>: {t.notice.text}</strong> {t.notice.date}. <a href="#news">More trail news</a></p>)}</div>
   <div class="wrap" id="finder">
     <form class="finder needs-js" role="search" aria-label="Filter trails">
       <div><label for="f-name">Trail name</label><input id="f-name" name="name" type="search" autocomplete="off"></div>

@@ -100,6 +100,13 @@ try {
   const closed = await menu();
   if (closed.expanded !== 'false' || closed.shown || !closed.onButton) failures.push(`Escape did not close the menu: ${JSON.stringify(closed)}`);
 
+  for (const w of [320, 390, 758, 1024, 1440]) {
+    await page.setViewportSize({ width: w, height: 800 });
+    await page.goto(`${base}/`, { waitUntil: 'load' });
+    await page.click('.menu-btn');
+    const wide = await page.$$eval('#all-pages *', (els) => els.filter((e) => e.getBoundingClientRect().right > innerWidth + 1).length);
+    if (wide) failures.push(`Menu @ ${w}: ${wide} parts cut off`);
+  }
   // The saw really moves with the scroll (a CSS minifier once broke this without an error).
   for (const r of ['/', '/public-workdays/', '/what-we-do/restoration/']) {
     await page.goto(`${base}${r}`, { waitUntil: 'load' });

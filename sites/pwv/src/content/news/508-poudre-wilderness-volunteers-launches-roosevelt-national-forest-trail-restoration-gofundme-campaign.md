@@ -27,5 +27,4 @@ For more information, [visit](/) www.pwv.org.
 
 Media Contact:  
 Jeff Randa  
-[personal contact removed]  
-This email address is being protected from spambots. You need JavaScript enabled to view it.
+[Contact PWV](/contact-us/14-contact-chair/)

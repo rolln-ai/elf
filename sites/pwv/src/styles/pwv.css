@@ -223,7 +223,8 @@ select { appearance: none; padding-right: 2.2em; background: #fff url("data:imag
 .prose table { border-collapse: collapse; }
 .prose td, .prose th { padding: .4em 1em .4em 0; vertical-align: top; text-align: left; border-top: 1px solid var(--accent); }
 .prose hr { border: 0; border-top: 2px solid var(--accent); }
-.prose img { max-height: 80vh; width: auto; }
+.prose img { max-height: 80vh; width: auto; margin-block: .9em; }
+.prose > img:first-child { margin-top: 0; }
 
 /* Files, sponsors, people */
 details { border-top: 2px solid var(--accent); }
@@ -325,7 +326,7 @@ address { font-style: normal; margin-top: .5em; }
   .trails .intro img { height: auto; aspect-ratio: 1.6; }
   .trails .dir { grid-template-rows: auto; }
   .stroke { margin-block: 30px; }
-  .panel__groups { grid-template-columns: 1fr 1fr; }
+  .panel__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .panel { padding-block: 18px 28px; }
   .read > section > h2, .read > section > div, .read > section > dl { grid-column: 1 / -1; }
   .read > section { row-gap: .8em; }
@@ -351,7 +352,7 @@ address { font-style: normal; margin-top: .5em; }
   .choice { column-gap: 5px; }
   .choice h2 { font-size: 6.4vw; }
   .choice > a::after { display: none; }
-  .finder { grid-template-columns: 1fr; }
+  .finder, .panel__groups { grid-template-columns: 1fr; }
   .names { columns: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -381,6 +382,17 @@ address { font-style: normal; margin-top: .5em; }
 .saw-end .stroke { margin-block: 0; }
 .spaced { margin-top: 1em; }
 .intro > img { width: 100%; margin-top: 1.4em; }
+.intro > img[src^="/news/"] { width: auto; }
+.notice, .alert strong { color: var(--accent); font-weight: 750; }
+.trails-table tbody th .notice { font-size: .95em; margin-top: 4px; }
+.alert { border: 2px solid var(--accent); padding: .8em 1em; margin-bottom: 1.4em; }
+.after p + p { margin-top: .5em; }
+.dates { margin-block: .5em 1em; }
+.dates a { display: inline-flex; align-items: center; min-height: 40px; }
+/* On long sections the heading stays beside what you're reading. */
+@media (min-width: 981px) and (min-height: 700px) {
+  .block--top > .intro, .read > section > h2, .article aside { position: sticky; top: 24px; align-self: start; }
+}
 .intro > address { margin-block: 1em; }
 .roster { padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px var(--gap); }
 .roster span { display: block; line-height: 1.25; }

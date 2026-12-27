@@ -30,7 +30,7 @@ for (const f of files) {
   const text = doc.text.replace(/\s+/g, ' ');
   if (text.includes('—')) findings.push(`${f}: em dash found`);
   if (text.includes(' – ')) findings.push(`${f}: spaced en dash found`);
-  if (/\]\(|\*\*|pwv-media:|undefined|\bNaN\b|\[object|TODO|Lorem ipsum/.test(all)) findings.push(`${f}: raw markup or placeholder found`);
+  if (/spambots|personal contact removed|\]\(|\*\*|pwv-media:|undefined|\bNaN\b|\[object|TODO|Lorem ipsum/.test(all)) findings.push(`${f}: raw markup or placeholder found`);
   // Names from the earlier Elf Days site this scaffold came from.
   if (/\bposada\b/i.test(html)) findings.push(`${f}: another organization's name found`);
 }

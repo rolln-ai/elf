@@ -24,15 +24,21 @@ const MILES = {
 };
 const SAID = {
   ZimmermanLake: { bikes: 'Prohibited', hiker: 'Easy', stock: 'Easy' }, CameronConnection: { dogs: 'Under voice control' }, TrapPark: { dogs: 'On leash' },
-  ElkhornCreek: { dogs: 'On leash', bikes: 'July 1 through October 31' }, LostLake: { hiker: 'Moderate' }, LadyMoon: { hiker: 'Easy', stock: 'Easy' },
+  ElkhornCreek: { dogs: 'On leash', bikes: 'Allowed July 1 through October 31' }, LostLake: { hiker: 'Moderate' }, LadyMoon: { hiker: 'Easy', stock: 'Easy' },
   LionGulch: { stock: 'Challenging' }, LittleBeaverCreek: { stock: 'Challenging' }, CrosierRainbow: { stock: 'Difficult' }, NorthFork: { stock: 'Difficult' }, SandbarLakes: { stock: 'Easy' },
-  Killpecker: { hiker: 'Moderate/Difficult', stock: 'Difficult', bikes: 'Bicycles and motorcycles allowed' }, Flowers: { stock: 'Easy to Challenging' }, BlueLake: { stock: 'Moderate, but prohibited May 15 through September 15' },
+  Killpecker: { hiker: 'Moderate/Difficult', stock: 'Difficult', bikes: 'Bicycles and motorcycles allowed' }, Flowers: { stock: 'Easy to Challenging', dogs: 'On leash, with exceptions', bikes: 'Prohibited, with exceptions' }, BlueLake: { stock: 'Moderate, but prohibited May 15 through September 15' },
   EmmalineLake: { stock: 'Easy, prohibited in Wilderness' }, RawahSouth: { stock: 'Difficult, prohibited in Wilderness' }, MummyPass: { stock: 'Difficult, prohibited in Rocky Mountain National Park' },
   StormyPeaks: { stock: 'Difficult, not recommended past 1.8 miles' }, JoeWright: { dogs: 'On leash' },
 };
 const VIDEO = { Greyrock: 'trailnotes-greyrock', LowerDaddGulch: 'trailnotes-lower-dadds-gulch', YoungGulch: 'trailnotes-young-gulch', LilyMountain: 'lily_mountain_trail' };
+const NAMES = { Greyrock: 'Greyrock & Greyrock Meadows', CampLake: 'Camp Lake & Upper Camp Lake' };
+// PWV's own lists disagree on trail numbers 57 to 60, so those four show none until PWV confirms them.
+const NO_NUMBER = ['CameronConnection', 'JoeWright', 'ShipmanPark', 'ElkhornCreek'];
+// Warnings PWV posts beside a trail. Remove one here when PWV lifts it.
+const NOTICE = { NorthFork: { date: 'August 25, 2026', text: 'Trail open but re-routed due to large animal carcass. Be cautious of predators.' } };
+const MARK = { W: 'Wilderness', S: 'Special regulations', TZ: 'Travel Zone', NP: 'National Park' };
 const slugify = (s) => s.normalize('NFKD').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const tidy = (v) => v.replace(/^Bicycles allowed July 1 thru Oct 31$/, 'July 1 through October 31').replace(/^Bicycles allowed$/, 'Allowed').replace(/^Allowed off leash$/, 'Under voice control').replace(/recommended/i, 'recommended').replace(/^on leash$/i, 'On leash');
+const tidy = (v) => v.replace(/^Bicycles allowed July 1 thru Oct 31$/, 'Allowed July 1 through October 31').replace(/^Bicycles allowed$/, 'Allowed').replace(/^Allowed off leash$/, 'Under voice control').replace(/recommended/i, 'recommended').replace(/^on leash$/i, 'On leash');
 
 const seen = new Set();
 const trails = [];
@@ -43,11 +49,12 @@ for (const a of areas) for (const r of a.trails) {
   const miles = MILES[r.key] ?? r.miles.match(/^[\d.]+$/)?.[0];
   if (!miles) { console.error('no length for', r.key, r.miles); process.exit(1); }
   const v = { hiker: r.hiker, stock: tidy(r.stock), dogs: tidy(r.dogs), bikes: tidy(r.bikes), ...SAID[r.key] };
-  const name = r.key === 'Greyrock' ? 'Greyrock & Greyrock Meadows' : p.title.replace(/\s+/g, ' ').trim();
+  const name = NAMES[r.key] ?? p.title.replace(/\s+/g, ' ').trim();
   trails.push({
-    key: r.key, slug: slugify(name), area: a.key, areaName: SHORT[a.key], number: r.number.replace(/\s*&\s*/g, ' & '), name, miles, ...v,
-    winterOnly: ['CameronConnection', 'JoeWright'].includes(r.key), designations: r.designations,
+    key: r.key, slug: slugify(name), area: a.key, areaName: SHORT[a.key], number: NO_NUMBER.includes(r.key) ? '' : r.number.replace(/\s*&\s*/g, ' & '), name, miles, ...v,
+    winterOnly: ['CameronConnection', 'JoeWright'].includes(r.key), marks: (r.designations.match(/\b(TZ|NP|W|S)\b/g) ?? []).map((m) => MARK[m]),
     tags: [winter.has(r.key) && 'winter', stock.has(r.key) && 'stock', bikes.has(r.key) && 'bikes', dogs.has(r.key) && 'dogs', /easy/i.test(v.hiker) && 'easy'].filter(Boolean),
+    ...(NOTICE[r.key] ? { notice: NOTICE[r.key] } : {}),
     ...(VIDEO[r.key] ? { video: VIDEO[r.key] } : {}),
   });
 }

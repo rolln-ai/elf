@@ -24,6 +24,7 @@ const finder = document.querySelector('.finder');
 if (finder) {
   const rows = [...document.querySelectorAll('.trails-table tbody tr')];
   const count = document.getElementById('f-count');
+  const table = document.querySelector('.trails-table');
   const reset = finder.querySelector('[type="reset"]');
   const keys = ['name', 'area', 'interest', 'hiker'];
   const asked = new URLSearchParams(location.search);
@@ -37,10 +38,11 @@ if (finder) {
     let shown = 0;
     for (const row of rows) {
       const { name, area, tags, hiker } = row.dataset;
-      const fits = name.includes(want.name) && (!want.area || area === want.area) && (!want.interest || tags.split(' ').includes(want.interest)) && (!want.hiker || hiker === want.hiker);
+      const fits = name.includes(want.name) && (!want.area || area === want.area) && (!want.interest || tags.split(' ').includes(want.interest)) && (!want.hiker || hiker.split(' ').includes(want.hiker));
       row.hidden = !fits;
       if (fits) shown += 1;
     }
+    table.hidden = shown === 0;
     count.textContent = shown === 0 ? 'No trails match. Try fewer filters.' : `${shown} ${shown === 1 ? 'trail' : 'trails'}`;
     reset.hidden = keys.every((key) => !want[key]);
     const query = new URLSearchParams(keys.filter((key) => want[key]).map((key) => [key, want[key]])).toString();
@@ -64,7 +66,10 @@ for (const link of document.querySelectorAll('a.video')) {
     video.src = link.href;
     const heading = link.querySelector('h2, h3');
     video.setAttribute('aria-label', heading.textContent);
-    link.replaceWith(video, heading);
+    const box = document.createElement('div');
+    box.className = 'video';
+    box.append(video, heading);
+    link.replaceWith(box);
     video.focus();
   });
 }
@@ -73,7 +78,11 @@ for (const link of document.querySelectorAll('a.video')) {
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver' }).format(new Date());
 const dates = [...document.querySelectorAll('.events [data-date]')];
 for (const row of dates) row.hidden = row.dataset.date < today;
-if (dates.length && dates.every((row) => row.hidden)) document.querySelector('.no-events').hidden = false;
+const open = dates.filter((row) => row.matches('dl > div'));
+if (open.length && open.every((row) => row.hidden)) {
+  document.querySelector('dl.events').hidden = true;
+  document.querySelector('.no-events').hidden = false;
+}
 
 // On the preview, the form checks its fields but never sends anything.
 const form = document.getElementById('message');

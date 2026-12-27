@@ -45,6 +45,7 @@ const miles = /^[\d.]+$/.test(t.miles) ? `${t.miles} miles one way` : t.miles.re
     <a class="button arrow" href="/trails/trail-conditions/">Check trail conditions</a>
     <nav class="trailnav" aria-label="On this page"><a href="#regulations">Regulations</a><a href="#map">Map</a><a href="#mileages">Mileages</a><a href={pdf}>PDF</a></nav>
   </Head>
+  {t.notice && <div class="wrap"><p class="alert"><strong>{t.notice.text}</strong> {t.notice.date}.</p></div>}
   <div class="wrap read" data-verbatim>
     <section aria-labelledby="facts-h"><h2 id="facts-h">Trail facts</h2>
       <dl class="facts">

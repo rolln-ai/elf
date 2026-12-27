@@ -36,6 +36,7 @@ export function postHtml(html: string): string {
     .replace(/<p><a href="\/" title="Click to open!">[\s\S]*?<\/a><\/p>/g, '')
     .replace(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (all, href, inner) => (DEAD.includes(href) ? inner : all))
     .replace(/href="https?:\/\/(?:www\.)?pwv\.org\/?"/g, 'href="/"')
+    .replace(/href="http:\/\/www\.sfl\.org\/"/g, 'href="https://www.sfl.org/"')
     // A photo that opens larger opens this site's copy.
     .replace(/href="https:\/\/pwv\.org(\/images\/[^"]+\.(?:jpe?g|png|webp))"/gi, (all, src) => { const pic = pics[decodeURI(src)]; return pic ? `href="/news/${pic.name}.webp"` : all; })
     .replace(/<a [^>]*>\s*<img [^>]*register-online\.png[^>]*>\s*<\/a>/g, '')

@@ -22,9 +22,9 @@ const PINNED = new Map(Object.entries({
   officialSite: 'https://pwv.org/',
 }));
 // Every other outside address, one by one: sponsors, news links, videos, and PWV's PDFs. When a new one belongs on the
-// site, read where it goes, then run `node scripts/check-destinations.mjs --approve` and review the diff.
+// site, read where it goes, then run `node scripts/check-destinations.mjs --approve <that exact address>`.
 const LIST = path.resolve('scripts/approved-links.json');
-const APPROVE = process.argv.includes('--approve');
+const APPROVE = process.argv.includes('--approve') ? process.argv[process.argv.indexOf('--approve') + 1] || '' : null;
 const LISTED = JSON.parse(fs.readFileSync(LIST, 'utf8'));
 const ALLOWED = new Set([...PINNED.values(), ...LISTED]);
 // Pages where a link has to be, so one approved address can't quietly stand in for another.
@@ -40,7 +40,9 @@ const fresh = new Set();
 const origin = new URL(process.env.SITE_URL || 'https://pwv.elf.rolln.ai').origin;
 const URL_ATTRS = new Set(['href', 'src', 'action', 'formaction', 'data', 'poster', 'cite', 'ping', 'background', 'manifest', 'xlink:href']);
 
-const text = (node) => (node.nodeName === '#text' ? node.value : (node.childNodes || []).map(text).join(''));
+const attr = (node, name) => (node.attrs || []).find((a) => a.name === name)?.value || '';
+// What a visitor sees or hears for a link: its text, picture descriptions, and aria-label.
+const text = (node) => (node.nodeName === '#text' ? node.value : `${attr(node, 'aria-label')} ${attr(node, 'alt')} ${attr(node, 'title')} ${(node.childNodes || []).map(text).join('')}`);
 
 /** Every problem in one page, and the outside addresses it links to. */
 export function checkHtml(html, page) {
@@ -65,24 +67,28 @@ export function checkHtml(html, page) {
       if (name === 'srcset' || name === 'imagesrcset') for (const part of value.split(',')) check(part.trim().split(/\s+/)[0], where);
       if (/^on/.test(name)) problems.push(`${where}: inline event handler`);
     }
+    if (attrs.has('srcdoc')) problems.push(`${page} <${node.nodeName}>: srcdoc`);
+    if (['iframe', 'embed', 'object', 'set', 'animate'].includes(node.nodeName)) problems.push(`${page}: <${node.nodeName}> is not used on this site`);
+    if (node.nodeName === 'script' && attrs.get('src') !== '/js/site.js' && attrs.get('type') !== 'application/ld+json') problems.push(`${page}: script that isn't this site's own`);
+    if (node.nodeName === 'form' && !['/api/message/', undefined].includes(attrs.get('action'))) problems.push(`${page}: form that goes to ${attrs.get('action')}`);
     if (node.nodeName === 'base') problems.push(`${page}: <base> changes every link on the page`);
     if (node.nodeName === 'meta' && /^refresh$/i.test(attrs.get('http-equiv') || '')) problems.push(`${page}: meta refresh`);
     // Whatever says "donate" and leaves the site must go to PWV's Colorado Gives page.
     const href = attrs.get('href') || '';
-    if (node.nodeName === 'a' && ALLOWED.has(href) && /^https:/.test(href) && /\bdonate\b/i.test(text(node)) && href !== PINNED.get('donate') && href !== PINNED.get('donateByMail') && !/form/i.test(text(node))) {
+    if (node.nodeName === 'a' && ALLOWED.has(href) && /^https:/.test(href) && /\bdonate\b/i.test(text(node)) && href !== PINNED.get('donate') && href !== PINNED.get('donateByMail')) {
       problems.push(`${page}: "${text(node).trim()}" goes to ${href}`);
     }
     (node.childNodes || []).forEach(walk);
     if (node.content) walk(node.content); // <template>
   };
-  walk(parse(html));
+  walk(parse(html, { scriptingEnabled: false }));
   return { problems, outside };
 }
 
 /** Site scripts may read the address bar, but never leave the site. */
 export function checkScript(js, name) {
   const code = js.replace(/^\s*\/\/.*$/gm, '');
-  return /https?:|["'`]\s*\/\/|\blocation\s*=|\blocation\s*\.\s*(?:href\s*=|assign|replace)|\bwindow\s*\.\s*open\b/.test(code) ? [`${name}: script that can leave the site`] : [];
+  return /https?:|["'`]\s*\/\/|\blocation\s*=|\blocation\s*\.\s*(?:href\s*=|assign|replace)|\b(?:window|self|globalThis)\s*\.\s*open\b|\.\s*(?:action|formAction)\s*=|\.\s*submit\s*\(/.test(code) ? [`${name}: script that can leave the site`] : [];
 }
 
 // Bad links from the Day 25 and Day 26 security reviews. Each must be caught.
@@ -97,7 +103,11 @@ const SELF_TEST = [
   `<a href="${origin}:8443/">x</a>`, `<a href="https://www.coloradogives.org/organization/Other">x</a>`, `<a href="https://www.coloradogives.org.evil.example/organization/PoudreWildernessVolunteers">x</a>`,
   `<a href="https://pwv.org/images/news-info/newsletters/unknown.pdf">x</a>`, `<a href="${PINNED.get('facebook')}">Donate now</a>`, `<a href="/" onclick="x()">x</a>`,
 ];
-const SCRIPT_TEST = [`location.href = 'https://${evil}'`, `location = "/x"`, `window.location.assign('/x')`, `fetch('//${evil}')`, `window.open(x)`];
+SELF_TEST.push(
+  `<noscript><a href="https://${evil}">x</a></noscript>`, `<iframe srcdoc="<a href='https://${evil}'>x</a>"></iframe>`, `<svg><a><set attributeName="href" to="https://${evil}"/></a></svg>`,
+  `<script src="/images/uploads/x.js"></script>`, `<script>x()</script>`, `<form action="/other/"></form>`, `<a href="${PINNED.get('facebook')}"><img src="/a.webp" alt="Donate"></a>`, `<a href="${PINNED.get('facebook')}">Donate with this form</a>`,
+);
+const SCRIPT_TEST = [`location.href = 'https://${evil}'`, `location = "/x"`, `window.location.assign('/x')`, `fetch('//${evil}')`, `window.open(x)`, `self.open(x)`, `form.action = x`, `form.submit()`];
 
 const failures = [];
 for (const bad of SELF_TEST) if (!checkHtml(bad, 'self-test/index.html').problems.length) failures.push(`self-test: not caught: ${bad}`);
@@ -123,10 +133,11 @@ for (const f of pages) {
 for (const f of files.filter((f) => /\.m?js$/.test(f))) failures.push(...checkScript(fs.readFileSync(path.join(staticDir, f), 'utf8'), f));
 for (const [page, key] of REQUIRED) if (!found.get(page)?.has(PINNED.get(key))) failures.push(`${page} is missing the ${key} link ${PINNED.get(key)}`);
 
-if (APPROVE && fresh.size) {
-  fs.writeFileSync(LIST, JSON.stringify([...new Set([...LISTED, ...fresh])].sort(), null, 1) + '\n');
-  console.log(`check-destinations: added ${fresh.size} addresses to scripts/approved-links.json. Review the diff, then build again.`);
-  process.exit(1);
+if (APPROVE !== null) {
+  if (!fresh.has(APPROVE)) { console.error(`check-destinations: "${APPROVE}" is not a new address on the site. New ones:\n${[...fresh].join('\n') || '(none)'}`); process.exit(1); }
+  fs.writeFileSync(LIST, JSON.stringify([...LISTED, APPROVE].sort(), null, 1) + '\n');
+  console.log(`check-destinations: approved ${APPROVE}. Build again.`);
+  process.exit(0);
 }
 if (failures.length) {
   console.error('check-destinations FAILED:\n' + failures.join('\n'));

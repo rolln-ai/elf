@@ -1,5 +1,5 @@
 ---
-interface Trail { key: string; slug: string; area: string; areaName: string; number: string; name: string; miles: string; hiker: string; stock: string; dogs: string; bikes: string; winterOnly: boolean; tags: string[] }
+interface Trail { key: string; slug: string; area: string; areaName: string; number: string; name: string; miles: string; hiker: string; stock: string; dogs: string; bikes: string; winterOnly: boolean; tags: string[]; marks: string[]; notice?: { date: string; text: string } }
 interface Props { trails: Trail[]; area?: boolean; label: string }
 const { trails, area = false, label } = Astro.props;
 ---
@@ -9,8 +9,8 @@ const { trails, area = false, label } = Astro.props;
   </tr></thead>
   <tbody role="rowgroup">
     {trails.map((t) => (
-      <tr role="row" data-area={t.area} data-tags={t.tags.join(' ')} data-hiker={t.hiker.split('/')[0].toLowerCase()} data-name={t.name.toLowerCase()}>
-        <th role="rowheader" scope="row"><a href={`/trails/${t.area}/${t.slug}/`}>{t.name}</a><span>{area ? `${t.areaName}, ` : ''}No. {t.number}{t.winterOnly ? ', winter only' : ''}</span></th>
+      <tr role="row" data-area={t.area} data-tags={t.tags.join(' ')} data-hiker={t.hiker.toLowerCase().split('/').join(' ')} data-name={t.name.toLowerCase()}>
+        <th role="rowheader" scope="row"><a href={`/trails/${t.area}/${t.slug}/`}>{t.name}</a><span>{[area && t.areaName, t.number && `No. ${t.number}`, t.winterOnly && 'winter only'].filter(Boolean).join(', ')}</span>{!area && t.marks.length > 0 && <span>{t.marks.join(', ')}</span>}{t.notice && <span class="notice">{t.notice.text} {t.notice.date}.</span>}</th>
         <td role="cell" data-label="One-way miles">{t.miles}</td>
         <td role="cell" data-label="Hikers">{t.hiker}</td>
         <td role="cell" data-label="Stock">{t.stock}</td>

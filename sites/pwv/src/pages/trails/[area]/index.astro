@@ -9,6 +9,7 @@ export function getStaticPaths() {
 const { area } = Astro.props;
 const trails = index.trails.filter((t) => t.area === area.key);
 const map = `https://www.google.com/maps/d/viewer?mid=${area.map.match(/mid=([\w-]+)/)![1]}`;
+const marked = (m: string) => trails.some((t) => t.marks.includes(m));
 const list = trails.map((t) => t.name);
 const some = trails.length > 1 ? `${trails.length} trails, from ${list[0]} to ${list[list.length - 1]}` : list[0];
 ---
@@ -19,6 +20,9 @@ const some = trails.length > 1 ? `${trails.length} trails, from ${list[0]} to ${
   </Head>
   <div class="wrap area">
     <TrailTable trails={trails} label={area.title} />
-    <p class="after">For wilderness areas, camping is prohibited within 200 feet from any water or trail. Read the trail description for more details.</p>
+    <div class="after">
+      {marked('Wilderness') && <p>Wilderness Areas: Camping prohibited within 200 ft. from any water or trail. Read the Trail Description for more details.</p>}
+      {marked('Special regulations') && <p>Special regulations: Read the Trail Description for more details.</p>}
+    </div>
   </div>
 </Base>

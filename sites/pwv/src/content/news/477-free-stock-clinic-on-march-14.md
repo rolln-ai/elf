@@ -24,10 +24,6 @@ Click [HERE](https://pwv.org/images/stock_riders/StockFlyer2020.pdf) for flyer p
 
 FOR MORE INFORMATION
 
-CALL [personal contact removed]
-
-or
-
-EMAIL: This email address is being protected from spambots. You need JavaScript enabled to view it.
+[Contact PWV](/contact-us/14-contact-chair/)
 
 Poudre Wilderness Volunteers, Inc (PWV) is a 501 (c)3 non-profit with a mission to assist the Canyon Lakes Ranger District of the US Forest Service in managing and protecting wilderness and backcountry areas within its jurisdiction. We are about to embark in out 25th year of HIKING AND RIDING WITH A PURPOSE.

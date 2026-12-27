@@ -103,6 +103,7 @@ for (const [url, slug] of index) {
     '---',
     '',
   ];
+  // Personal contacts were taken out by hand in posts 477 and 508, which link to the contact page instead.
   // A picture inside bold tags leaves stray asterisks.
   const clean = md.replace(/\*\*((?:!\[[^\]]*\]\([^)]*\)\s*)+)\*\*/g, '$1\n\n');
   fs.writeFileSync(`src/content/news/${m[1]}.md`, fm.join('\n') + clean + '\n');

@@ -74,8 +74,9 @@ const csvOut = [header, ...rows.map((r) => [r.old_path, r.source, r.status, r.ne
 fs.writeFileSync(CSV_PATH, csvOut);
 
 // Build Vercel headers + redirects (single-hop, matching both with and without trailing slash)
+// HSTS starts at 30 days for this host only. Lengthen it once every pwv.org subdomain is known to use HTTPS (HANDOFF.md).
 const secHeaders = [
-  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+  { key: 'Strict-Transport-Security', value: 'max-age=2592000' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },

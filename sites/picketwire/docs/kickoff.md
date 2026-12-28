@@ -28,3 +28,11 @@ Haydn on round 1: "They're all starting to feel the same again, can we take a to
 - **The Same Chair (GPT-6.3 Astra, `concepts/astra-2`):** full-height portraits in one leather chair change with the scroll, with one cut to the stage. It uses 9 of the 14 portraits, and the brick behind them is extended and cleaned up.
 - **Every show (Claude Opus 5.6, `concepts/opus-2`):** a wall of 80 sourced show titles, six of which open into full-screen photos. A script found all 80 titles, and the years given, in their cited crawl files.
 - **Gallery deploys:** run `node build.mjs` before `vercel build`. Vercel reads `vercel.json` first, so a new inline script's hash is otherwise missing from the live policy until the next deploy.
+
+### Round 2, second pass
+
+Haydn on the first pass: "I like that they are so different but they are REALLY hard to use. Can you make them more interactive (clickable) and easier to navigate. Test them before you come back."
+
+- **Cause:** both pages used scrolling as the interaction, and most of what looked pressable wasn't. The round 2 brief asked for that, and it banned a menu bar.
+- **Fix (Claude Opus 5.6, in this thread):** a menu that is always on screen, real sections with their own addresses, ordinary scrolling, all 80 shows pressable, filters and search, a job picker that drafts an email, and people you can press.
+- **Test:** `concepts/opus-2/screens/use.mjs` does each visitor task in Chromium and WebKit at six widths. It caught two Safari-only layout bugs that screenshots in Chrome hadn't shown.

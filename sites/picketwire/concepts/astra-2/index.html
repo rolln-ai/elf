@@ -5,80 +5,98 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Picketwire Players | La Junta, Colorado</title>
+  <meta name="description" content="Picketwire Players is La Junta’s all-volunteer community theatre, on stage since 1968. See a show, act or help backstage, or become a Patron.">
   <link rel="icon" href="assets/badge.png">
   <link rel="preload" href="assets/9.webp" as="image">
   <link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
   <script src="chair.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#home">Skip to the page</a>
+  <div class="people">
+    <button type="button" class="chair" data-side="0"><img src="assets/9.webp" alt="A person in a wide-brimmed hat and round glasses in a leather chair."></button>
+    <button type="button" class="chair" data-side="1"><img src="assets/1.webp" alt="A smiling person in a pink shirt in the same chair."></button>
+    <button type="button" class="swap" id="swap" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8.5 8.5 0 0 1 15-2.5M20 3v4.5h-4.5M20 15a8.5 8.5 0 0 1-15 2.5M4 21v-4.5h4.5"/></svg> Who’s next?</button>
+  </div>
+
   <main>
-    <div class="room">
-      <div class="portraits">
-        <div class="chair"><img src="assets/9.webp" alt="A sitter in a wide-brimmed hat and round glasses in a leather chair."></div>
-        <div class="chair"><img src="assets/1.webp" alt="A smiling sitter in pink in the same chair."></div>
+    <section id="home" class="view" aria-labelledby="t-home">
+      <div class="hello">
+        <img src="assets/badge.png" width="75" height="79" alt="Picketwire Players logo">
+        <h1 id="t-home"><strong>Picketwire Players</strong> is La Junta’s all-volunteer community theatre, on stage since 1968.</h1>
       </div>
-      <picture class="stage">
-        <source media="(max-aspect-ratio: 3/4)" srcset="assets/ball-narrow.webp">
-        <img src="assets/ball.webp" fetchpriority="low" alt="On stage, a dancer in a teal ball gown flings her arms wide beside a man in magenta.">
-      </picture>
-      <div class="writing">
-        <div class="words">
-          <img src="assets/badge.png" class="badge" width="75" height="79" alt="">
-          <div class="passages" aria-live="polite">
-            <p><strong>Picketwire Players</strong> is La Junta's <span>all-volunteer</span> community theatre, on stage since 1968.</p>
-            <p>Picketwire is always looking for directors, musical directors, orchestra musicians, rehearsal pianists, and singers.</p>
-            <p>Picketwire needs stage managers, backstage technicians, choreographers, and dancers.</p>
-            <p>Picketwire needs costume coordinators, tailors, sewers, set designers, carpenters, and painters.</p>
-            <p>Picketwire needs lighting and sound technicians, box office and house managers, publicists, and photographers.</p>
-            <p><strong>New faces are always welcome.</strong><br>To volunteer, contact the box office or just show up at any audition.</p>
-          </div>
-        </div>
-        <div class="invitation">
-          <h1>What would you do here?
-            <svg viewBox="0 0 80 54" aria-hidden="true"><path d="M5 8c-4 21 18 31 30 17C48 9 22 8 32 26c6 12 27 15 43 6m-14-4 15 3-9 13"/></svg>
-          </h1>
-          <p><button popovertarget="show">See a show</button>, <button popovertarget="join">act or help backstage</button>, <br>or <button popovertarget="give">become a Patron</button>.</p>
-        </div>
+      <p class="ask">What would you do here?</p>
+    </section>
+
+    <section id="shows" class="view" aria-labelledby="t-shows">
+      <h1 class="title" id="t-shows" tabindex="-1">See a show</h1>
+      <p class="lead">Nothing is on sale yet. The 2027 season is still to be announced.</p>
+      <p>Picketwire puts on four shows a year, in spring, summer, fall, and winter. Tickets are $18, online or by phone.</p>
+      <p data-until="2027-01-31T00:00:00-07:00">Next on the calendar: the Annual Meeting &amp; Mickie Awards, January 30, 2027 at 6:00 PM.</p>
+      <p class="acts"><a class="go" href="https://www.picketwireplayers.org/tickets/">Check for tickets</a> <a class="alt" href="https://www.picketwireplayers.org/gift-certificates/">Give a gift certificate</a></p>
+      <h2 class="sub">See what it looks like</h2>
+      <div class="stills" id="stills"></div>
+      <h2 class="sub">Find a past show</h2>
+      <label class="find"><span class="vh">Type a title or a year</span><input type="search" id="q" placeholder="Type a title or a year" autocomplete="off"></label>
+      <p class="count" id="count" role="status"></p>
+      <ul class="list" id="list"></ul>
+      <button type="button" class="alt" id="all" hidden>Show all 80</button>
+    </section>
+
+    <section id="join" class="view" aria-labelledby="t-join">
+      <h1 class="title" id="t-join" tabindex="-1">Act or help backstage</h1>
+      <p class="lead">No experience needed, and no membership dues. New faces are always welcome.</p>
+      <h2 class="sub">What would you like to do?</h2>
+      <div class="jobs" id="jobs" role="group" aria-label="Jobs Picketwire is always looking for"></div>
+      <p class="picked" id="picked" role="status">Pick as many as you like, or just call.</p>
+      <p class="acts"><a class="go" id="mail" href="mailto:info@picketwireplayers.org">Email Picketwire</a> <a class="alt" href="tel:+17193848320">Call 719-384-8320</a></p>
+      <p>You can also just show up at any audition. <a href="https://www.picketwireplayers.org/get-involved/">More about joining</a></p>
+    </section>
+
+    <section id="give" class="view" aria-labelledby="t-give">
+      <h1 class="title" id="t-give" tabindex="-1">Become a Patron</h1>
+      <p class="lead">A yearly gift keeps the theatre open. Pick a level.</p>
+      <div class="levels" id="levels" role="group" aria-label="Patron levels">
+        <button type="button" aria-pressed="true"><b>Bronze</b> <span>$20 to $49</span></button>
+        <button type="button" aria-pressed="false"><b>Silver</b> <span>$50 to $99</span></button>
+        <button type="button" aria-pressed="false"><b>Gold</b> <span>$100 to $249</span></button>
+        <button type="button" aria-pressed="false"><b>Diamond</b> <span>$250 to $499</span></button>
+        <button type="button" aria-pressed="false"><b>Platinum</b> <span>$500 and up</span></button>
       </div>
-      <div class="foot">
-        <button class="step" hidden>
-          <span>Scroll</span>
-          <svg viewBox="0 0 48 42" width="48" height="42" aria-hidden="true"><path d="M3 4 Q34 1 33 35 M23 27 L33 37 42 25"/></svg>
-        </button>
-        <div class="marks" aria-hidden="true"></div>
-        <button popovertarget="contact">Box office</button>
-      </div>
-    </div>
+      <p class="picked" id="amount" role="status">A Bronze Patron gives $20 to $49 a year.</p>
+      <p class="acts"><a class="go" href="https://www.picketwireplayers.org/donate/">Give online</a> <a class="alt" href="https://www.picketwireplayers.org/patron/">About the levels</a></p>
+      <p>Or mail a check to Picketwire Players, P.O. Box 912, La Junta, CO 81050.</p>
+    </section>
+
+    <section id="visit" class="view" aria-labelledby="t-visit">
+      <h1 class="title" id="t-visit" tabindex="-1">Visit</h1>
+      <p class="lead">Picketwire Center for Performing and Visual Arts<br>802 San Juan Ave, La Junta, CO 81050</p>
+      <p class="acts"><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=802+San+Juan+Ave,+La+Junta,+CO+81050">Get directions</a> <a class="alt" href="tel:+17193848320">Call 719-384-8320</a></p>
+      <details><summary>When is the box office open?</summary><p>5:30 to 7:00 PM, Monday through Friday, for one week before opening night.</p></details>
+      <details><summary>Is it accessible?</summary><p>The main floor is, with four wheelchair seats. The balcony has stairs and no elevator. Tell the box office what you need when you book. <a href="https://www.picketwireplayers.org/seating-chart/">See the seating chart</a></p></details>
+      <details><summary>Can I bring children?</summary><p>There’s no strict age rule, but many shows aren’t meant for young children. The box office can tell you about each one. Every child needs a ticket.</p></details>
+      <details><summary>Can I rent a costume?</summary><p>Yes. The costume house is half a block long. <a href="https://www.picketwireplayers.org/costume-shop/">See the costume shop</a></p></details>
+      <p class="small"><a href="mailto:info@picketwireplayers.org">info@picketwireplayers.org</a> <a href="https://www.facebook.com/picketwire.center">Facebook</a> <a href="https://www.picketwireplayers.org/history/">History</a></p>
+      <p class="small"><a href="https://elf.rolln.ai/">A volunteer-built concept for the Picketwire Players, not their official site.</a></p>
+    </section>
   </main>
 
-  <section id="show" popover aria-labelledby="see">
-    <h2 id="see">See a show</h2>
-    <p>The 2027 season is still to be announced. Nothing is on sale now.</p>
-    <p>When sales open, tickets are $18 <a href="https://www.picketwireplayers.org/tickets/">online</a> or by phone at <a href="tel:7193848320">719-384-8320</a>.</p>
-    <button popovertarget="show" popovertargetaction="hide">Close</button>
-  </section>
-  <section id="join" popover aria-labelledby="volunteer">
-    <h2 id="volunteer">On stage or backstage</h2>
-    <p>No experience needed. Call the box office at <a href="tel:7193848320">719-384-8320</a>, or just show up at any audition.</p>
-    <p><a href="https://www.picketwireplayers.org/get-involved/">Get involved at Picketwire</a></p>
-    <button popovertarget="join" popovertargetaction="hide">Close</button>
-  </section>
-  <section id="give" popover aria-labelledby="patron">
-    <h2 id="patron">Become a Patron</h2>
-    <p>A yearly gift starts at $20.</p>
-    <p><a href="https://www.picketwireplayers.org/donate/">Give to the Annual Patron Drive</a></p>
-    <button popovertarget="give" popovertargetaction="hide">Close</button>
-  </section>
-  <section id="contact" popover aria-labelledby="box">
-    <h2 id="box">Box office</h2>
-    <address>
-      <a href="tel:7193848320">719-384-8320</a><br>
-      <a href="mailto:info@picketwireplayers.org">info@picketwireplayers.org</a>
-      <p>802 San Juan Ave, La Junta, CO 81050</p>
-    </address>
-    <p><a href="https://elf.rolln.ai/">A volunteer-built concept for the Picketwire Players, not their official site.</a></p>
-    <button popovertarget="contact" popovertargetaction="hide">Close</button>
-  </section>
+  <nav class="bar" aria-label="Main">
+    <a href="#home" class="homelink">Home</a>
+    <a href="#shows">See a show</a>
+    <a href="#join">Act or help backstage</a>
+    <a href="#give">Become a Patron</a>
+    <a href="#visit">Visit</a>
+  </nav>
+
+  <dialog id="stage" aria-labelledby="s-title">
+    <img id="s-img" alt="">
+    <div class="cap">
+      <div><h2 id="s-title" tabindex="-1"></h2><p id="s-when"></p><p id="s-fact"></p><p><a id="s-link">See it on Picketwire’s site</a></p></div>
+      <div class="turn"><button type="button" id="s-prev">Previous</button><button type="button" id="s-next">Next</button><button type="button" id="s-close">Close</button></div>
+    </div>
+  </dialog>
 </body>
 </html>

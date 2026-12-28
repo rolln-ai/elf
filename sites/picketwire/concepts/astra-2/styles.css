@@ -1,208 +1,170 @@
-@font-face {
-  font-family: Source;
-  src: url(assets/serif.woff2) format("woff2");
-  font-weight: 400 800;
-  font-display: swap;
-}
-@font-face {
-  font-family: Caveat;
-  src: url(assets/caveat.woff2) format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
+@font-face { font-family: Source; src: url(assets/serif.woff2) format("woff2"); font-weight: 400 800; font-display: swap }
+@font-face { font-family: Caveat; src: url(assets/caveat.woff2) format("woff2"); font-weight: 600; font-display: swap }
 
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 :root {
   --ink: #211815;
   --leather: #681323;
+  --deep: #4a0c18;
+  --bar: 76px;
   --brick: url(assets/wall.webp) center top / 1180px auto repeat;
   color: var(--ink);
-  font: 500 clamp(18px, 1.5vw, 23px)/1.35 Source, Georgia, serif;
+  font: 500 clamp(19px, 1.4vw, 22px)/1.42 Source, Georgia, serif;
 }
-body, h1, h2, p { margin: 0 }
-body { background: var(--brick) }
-strong { font-weight: 700 }
-button, a {
-  font: inherit;
-  background: none;
-  padding: 0;
-  border: 0;
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: .19em;
-  color: var(--leather);
-}
-button:hover, a:hover, button:focus-visible, a:focus-visible { text-decoration-thickness: 3px }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
-h1, h2, .step { font: 600 1.55rem/1.08 Caveat, cursive }
-svg { stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; fill: none; stroke-width: 2.5 }
+body { margin: 0; background: #d3cfc3 var(--brick); background-attachment: fixed }
+h1, h2, p, ul { margin: 0 }
+strong, b { font-weight: 700 }
+button, input { font: inherit; color: inherit }
+button, summary { cursor: pointer }
+a { color: var(--leather); text-decoration-thickness: 1.5px; text-underline-offset: .19em }
+a:hover { text-decoration-thickness: 3px }
+:focus-visible { outline: 4px solid var(--leather); outline-offset: 3px }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 
-/* The wall and the cuts. The eye line is 490 pixels down a 1080-pixel crop. */
-.room { position: relative; isolation: isolate; overflow: hidden }
-.flip main { height: 500svh }
-.flip .room { position: sticky; top: 0; height: 100dvh; background: var(--brick) }
-.portraits { display: flex; width: 100% }
-.chair { position: relative; width: 50%; overflow: hidden }
-.chair img, .stage img { display: block; width: 100% }
-.flip .portraits, .flip .stage, .flip .stage img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
+/* The people. Press one and the next person takes the chair. */
+.people { position: fixed; inset: 0 0 var(--bar); display: flex; z-index: 0 }
+.chair { position: relative; flex: 0 0 50%; overflow: hidden; border: 0; padding: 0; background: none }
+.chair img {
+  position: absolute; top: 59%; left: 50%;
+  width: max(100%, 74dvh); transform: translate(-50%, -45.37%);
 }
-.flip .chair img {
-  position: absolute;
-  top: 59%;
-  left: 50%;
-  width: max(100%, 74dvh);
-  transform: translate(-50%, -45.37%);
+.chair:focus-visible { outline-offset: -8px }
+.js .chair:hover img { filter: brightness(1.05) }
+.js body:not([data-view=home]) .chair + .chair { display: none }
+.swap {
+  position: absolute; left: 25%; bottom: 22px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: .5em; min-height: 52px; padding: 0 1.1em;
+  background: white; border: 0; font-weight: 700; white-space: nowrap;
 }
-.flip .stage img { object-fit: cover; object-position: 65% 35% }
-.flip:not(:has(.performance)) .stage { display: none }
-.performance .portraits, .performance .words { display: none }
-.performance .writing, .performance button { color: white }
-.performance .stage::after, .flip .foot::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(rgb(0 0 0 / .84), rgb(0 0 0 / .64) 19%, transparent 29%);
-  z-index: -1;
-}
+.js [data-view=home] .swap { left: 50% }
+.swap:hover { background: var(--ink); color: white }
+.swap svg { width: 1.2em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
 
-/* Keep the invitation together in the brick above the chair. */
-.writing, .words, .invitation { display: flex; align-items: center; justify-content: center }
-.writing { flex-direction: column; gap: 3.6dvh; padding: 5dvh 3vw 0 }
-.words { gap: .8em }
-.badge { width: 3rem; height: auto }
-.passages { max-width: 23em; text-wrap: balance }
-.passages span { white-space: nowrap }
-.invitation { gap: 2.6em }
-h1 { position: relative; width: 5.2em; text-align: right; transform: rotate(-8deg) }
-h1 svg { position: absolute; right: -1.55em; top: 1.2em; width: 1.25em; transform: rotate(-20deg) }
-.invitation p { line-height: 1.65 }
-.invitation button { position: relative; font-weight: 600; text-decoration: none }
-.invitation button::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -.07em;
-  height: .25em;
-  background: currentColor;
-  clip-path: polygon(0 51%, 17% 29%, 53% 20%, 75% 21%, 100% 45%, 97% 60%, 46% 55%, 20% 70%, 2% 100%);
+/* The menu is the answer to the question, and it never leaves. */
+.bar { position: fixed; inset: auto 0 0; height: var(--bar); display: flex; background: var(--leather); z-index: 3 }
+.bar a {
+  flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center;
+  color: white; font-weight: 700; font-size: clamp(19px, 1.75vw, 26px); line-height: 1.1; padding: 0 .6em;
+  text-decoration: none; border-left: 1px solid rgb(255 255 255 / .28);
 }
-.invitation button:hover::after, .invitation button:focus-visible::after { height: .42em }
+.bar a:first-child { border: 0 }
+.bar a:hover { background: var(--deep); text-decoration: underline }
+.bar a[aria-current] { background: white; color: var(--leather) }
+.bar a:focus-visible { outline-color: white; outline-offset: -8px }
+.bar a[aria-current]:focus-visible { outline-color: var(--leather) }
 
-/* The pencil ticks count cuts, including the one visit to the stage. */
-.flip .foot {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1em 3vw;
-}
-.flip .foot button { color: white; min-height: 44px }
-.flip .foot::before {
-  top: -2em;
-  background: linear-gradient(transparent, rgb(0 0 0 / .64) 49%, rgb(0 0 0 / .76));
-}
-.step { display: flex; align-items: center; gap: .25em; text-decoration: none; font-size: 1.35rem }
-.step:hover span { text-decoration: underline }
-.last .step svg { transform: scaleY(-1) }
-.marks { display: none }
-.flip .marks { display: flex; position: absolute; left: 50%; transform: translateX(-50%); gap: 7px; align-items: center }
-.marks i { width: 2px; height: 13px; transform: skew(-13deg); background: white; opacity: .72 }
-.marks i:nth-child(3n) { height: 10px; transform: skew(-8deg) }
-.marks i.on { width: 4px; height: 26px; opacity: 1 }
+/* Home: the words sit in the brick above the two heads. */
+main { position: relative; z-index: 1; pointer-events: none }
+.view { pointer-events: auto; scroll-margin-top: 100vh }
+#home { pointer-events: none; padding: 4.2dvh 20px 0; text-align: center }
+.hello { display: flex; align-items: center; justify-content: center; gap: .9em }
+.hello img { width: 62px; height: auto }
+#t-home { font-weight: 500; font-size: clamp(21px, 1.75vw, 28px); line-height: 1.28; max-width: 24em; text-align: left; text-wrap: balance }
+.ask { font: 600 clamp(38px, 4vw, 62px)/1 Caveat, cursive; transform: rotate(-2.5deg); margin-top: 2.2dvh }
 
-/* Native popovers work with a keyboard or touch, including with scripts disabled. */
-[popover] {
-  margin: 0;
-  inset: 0;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  text-align: center;
-  border: 0;
-  padding: 4vh 5vw;
-  background: var(--brick);
-  color: var(--ink);
-  align-content: center;
-}
-[popover] > * { max-width: 26rem; margin: .5em auto; text-wrap: balance }
-[popover] h2 { transform: rotate(-3deg); margin-top: 0 }
-[popover] button { min-height: 44px }
-[popover] a { font-weight: 700 }
-a[href^="tel"] { white-space: nowrap }
-address { font-style: normal; line-height: 1.6 }
-.flip:has(:popover-open) { overflow: hidden }
-.flip:has(:popover-open) .writing, .flip:has(:popover-open) .foot { visibility: hidden }
-.flip [popover]:not(#contact) {
-  background: transparent;
-  height: fit-content;
-  bottom: auto;
-  padding: 3.4dvh 4vw 0;
-}
-.flip:has(:popover-open) .chair img { top: 70% }
-/* Keep all detail text away from the faces in the ballroom. */
-.flip:has(.performance) [popover]:not(#contact) { background: var(--brick); height: 100% }
+/* The other views: one person stays, and the wall beside them holds the page. */
+.js .view:not(.on) { display: none }
+.view:not(#home) { margin-left: 50%; padding: clamp(28px, 6vh, 70px) clamp(22px, 4vw, 70px) calc(var(--bar) + 50px); max-width: 860px }
+.title, h2 { font-size: clamp(38px, 4.2vw, 66px); font-weight: 700; line-height: 1.02; letter-spacing: -.02em; outline: 0; margin-bottom: .35em; text-wrap: balance }
+.sub { font-size: 1.25em; line-height: 1.2; letter-spacing: 0; margin: 1.6em 0 .6em }
+.lead { font-size: 1.3em; line-height: 1.32; font-weight: 600; text-wrap: pretty }
+.view p + p { margin-top: .75em }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin: 1.2em 0 }
+.go, .alt { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: .3em 1.1em; font-weight: 700; text-decoration: none; border: 2px solid var(--leather) }
+.go { background: var(--leather); color: white }
+.alt { background: white; color: var(--leather) }
+.go:hover { background: var(--deep) }
+.alt:hover { background: var(--leather); color: white }
 
-@media (max-aspect-ratio: 9/10) {
-  .chair { width: 100% }
+.stills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px }
+.stills button { display: flex; flex-direction: column; border: 0; padding: 0; background: white; text-align: left; font-weight: 700; line-height: 1.2; font-size: 18px }
+.stills img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover }
+.stills span { display: block; padding: .5em .6em .65em }
+.stills button:hover { background: var(--leather); color: white }
+.find input { width: 100%; height: 56px; border: 2px solid var(--ink); border-radius: 0; background: white; padding: 0 .8em; -webkit-appearance: none; appearance: none }
+.find input::placeholder { color: #5c524d; opacity: 1 }
+.count { margin: .7em 0 .3em }
+.list { list-style: none; padding: 0; background: white }
+.list button { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; width: 100%; min-height: 52px; padding: .6em .8em; border: 0; border-bottom: 1px solid #d3cfc3; background: none; text-align: left; line-height: 1.25 }
+.list button b { font-weight: 650 }
+.list button span { flex: none; font-size: 18px }
+.list button:hover { background: var(--leather); color: white }
+#all { margin-top: 12px }
+
+.jobs, .levels { display: flex; flex-wrap: wrap; gap: 9px }
+.jobs button, .levels button { min-height: 50px; padding: .2em .85em; border: 2px solid var(--ink); background: white; line-height: 1.2 }
+.jobs button:hover, .levels button:hover { background: #f1e4e6 }
+.jobs button[aria-pressed=true], .levels button[aria-pressed=true] { background: var(--ink); color: white }
+.levels { flex-direction: column; margin-top: 1.1em }
+.levels button { display: flex; justify-content: space-between; align-items: center; min-height: 58px; font-size: 1.1em }
+.picked { margin-top: 1em }
+
+details { border-top: 2px solid var(--ink) }
+details:last-of-type { border-bottom: 2px solid var(--ink); margin-bottom: 1.4em }
+summary { display: flex; justify-content: space-between; gap: 1em; padding: .8em 0; font-weight: 700; line-height: 1.25; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font-size: 1.5em; line-height: .8 }
+[open] > summary::after { content: "−" }
+details p { padding-bottom: 1em }
+.small a { display: inline-block; padding: .35em 0; margin-right: 1.1em }
+.skip { position: absolute; left: -999px; top: 0; z-index: 9; background: white; padding: 12px 16px }
+.skip:focus { left: 0 }
+
+/* The stage: the picture gets the whole screen. */
+dialog { border: 0; padding: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: #0d0a0a; color: white }
+dialog[open] { display: flex; flex-direction: column }
+#s-img { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: contain }
+.cap { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 40px; padding: 18px clamp(18px, 3vw, 44px) 22px }
+.cap h2 { font-size: clamp(30px, 3.2vw, 50px); margin: 0 0 .1em }
+.cap p { max-width: 38em }
+.cap a { color: white; display: inline-block; padding: .3em 0 }
+.nopic #s-img { display: none }
+.nopic .cap { flex: 1; flex-direction: column; align-items: flex-start; justify-content: center; gap: 40px }
+.nopic .cap h2 { font-size: clamp(44px, 7.5vw, 120px) }
+.nopic .cap p { font-size: 1.2em }
+.turn { display: flex; gap: 10px; flex: none }
+.turn button { min-height: 56px; min-width: 92px; padding: 0 1.1em; border: 2px solid white; background: none; font-weight: 700 }
+.turn #s-close { background: white; color: var(--ink) }
+.turn button:hover { background: var(--leather); color: white }
+dialog :focus-visible { outline-color: white }
+dialog h2:focus-visible { outline: 0 }
+
+@media (max-width: 1100px) { .stills { grid-template-columns: repeat(2, 1fr) } }
+
+/* Tablets and phones: one person above, the page below. */
+@media (max-width: 820px), (max-aspect-ratio: 9/10) {
+  .chair { flex-basis: 100% }
   .chair + .chair { display: none }
-  .flip .chair img { width: max(100%, 69dvh); top: 62% }
+  .chair img { width: max(100%, 66dvh); top: 63% }
+  .swap, .js [data-view=home] .swap { left: 50%; bottom: 18px }
+  .js body:not([data-view=home]) .people { position: relative; inset: auto; height: 38vh; min-height: 260px }
+  .js body:not([data-view=home]) .chair img { width: 100%; top: 50%; transform: translate(-50%, -40%) }
+  .js body:not([data-view=home]) .swap { bottom: 12px; min-height: 48px; left: auto; right: 14px; transform: none }
+  .view:not(#home) { margin: 0 auto; padding-top: 30px; background: #ece9e0; max-width: none }
+  .view:not(#home) > * { max-width: 660px; margin-inline: auto }
 }
-@media (max-width: 680px), (max-aspect-ratio: 9/10) {
-  .writing { padding: 3.4dvh 4vw 0; gap: 2.6dvh }
-  .passages { max-width: 19em }
-  .invitation { flex-direction: column; gap: .63em; text-align: center }
-  h1 { transform: rotate(-4deg); width: auto; text-align: center }
-  h1 svg { left: -1.55em; top: .28em; width: 1.52em; transform: rotate(20deg) }
-  .flip .foot { padding: .8em 5vw }
-  .step { font-size: 1.2rem }
-  .step svg { width: 30px }
-  .flip .marks { gap: 5px }
-  .flip:has(:popover-open) .chair img { top: 74% }
+/* On tablets two people share the strip, so neither is cropped. */
+@media (min-width: 560px) and (max-width: 820px), (min-width: 560px) and (max-aspect-ratio: 9/10) {
+  .js body:not([data-view=home]) .chair { flex-basis: 50% }
+  .js body:not([data-view=home]) .chair + .chair { display: block }
 }
-@media (max-height: 750px) {
-  .writing { padding-top: 2.8dvh; gap: 2dvh }
-  .flip .chair img { top: 64% }
-  .flip:has(:popover-open) .chair img { top: 78% }
-  .flip [popover]:not(#contact) { padding-top: 2dvh }
-  [popover] > * { margin-block: .25em }
+@media (max-width: 640px) {
+  :root { --bar: 72px }
+  .bar a { flex: 1 1 0; font-size: 16px; padding: 0 .25em }
+  .hello { align-items: flex-start }
+  .hello img { width: 50px }
+  #t-home { font-size: 20px }
+  .ask { font-size: 40px; margin-top: 1.6dvh }
+  .acts > * { flex: 1 1 100% }
+  .cap { flex-direction: column; align-items: stretch }
+  .turn button { flex: 1; padding: 0 .3em }
 }
-@media (min-aspect-ratio: 19/10) {
-  .flip .chair img { top: 64% }
-  .writing { gap: 2dvh; padding-top: 2.6dvh }
-  .flip .stage img { object-position: 60% 22% }
+@media (max-height: 760px) and (min-width: 821px) {
+  .js [data-view=home] .chair img { top: 66% }
+  #home { padding-top: 2.4dvh }
 }
-@media (max-width: 420px) {
-  .passages { text-wrap: pretty }
-  .words { gap: .62em }
-  .badge { width: 2.55rem }
-}
-@media (max-width: 365px) {
-  h1 svg, .badge { display: none }
-}
-@media (max-aspect-ratio: 9/10) and (min-aspect-ratio: 4/5) {
-  .flip .chair img { top: 66% }
-}
-@media (max-width: 680px) and (max-height: 700px) {
-  .writing { gap: 1.4dvh; padding-top: 2.1dvh }
-  .invitation { gap: .38em }
-  .flip .chair img { top: 66% }
-}
-
-/* A linear reading order for reduced motion, short windows, and script-free browsers. */
-body:not(.flip) .room { display: flex; flex-direction: column; align-items: center; gap: 1em; padding-block: 1.5em }
-body:not(.flip) :is(.writing, .words, .passages) { display: contents }
-body:not(.flip) :is(.invitation, .passages p) { max-width: min(28em, 92vw); text-align: center }
-body:not(.flip) .portraits { order: 1; max-width: 2400px }
-body:not(.flip) .passages p:not(:first-child) { order: 2 }
-body:not(.flip) .stage { order: 3; width: min(100%, 3000px) }
-body:not(.flip) .passages p:last-child { order: 4 }
-body:not(.flip) .foot { order: 5 }
+/* Without scripts everything is simply laid out down the page. */
+html:not(.js) .people { position: static; height: 60vh }
+html:not(.js) .view { margin: 0 auto; max-width: 720px }
+html:not(.js) .bar { position: sticky; bottom: 0 }

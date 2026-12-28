@@ -1,40 +1,16 @@
-// Run from the repo root: node sites/picketwire/concepts/opus-2/screens/shoot.mjs
-// Full-page shots use reduced motion: the pinned wall would otherwise leave its scroll distance blank.
-import { chromium } from 'playwright';
-import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
-import { dirname, extname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const out = dirname(fileURLToPath(import.meta.url)), root = join(out, '..');
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.woff2': 'font/woff2' };
-const server = createServer(async (q, s) => {
-  try {
-    const p = decodeURIComponent(new URL(q.url, 'http://x').pathname), f = join(root, p === '/' ? 'index.html' : p);
-    const d = await readFile(f); s.writeHead(200, { 'content-type': types[extname(f)] ?? 'text/plain' }); s.end(d);
-  } catch { s.writeHead(404); s.end(); }
-}).listen(0);
-const url = `http://127.0.0.1:${server.address().port}/`;
-const browser = await chromium.launch({ channel: 'chrome' });
-const desk = { viewport: { width: 1440, height: 900 } };
-const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
-async function shot(name, opts, act, fullPage = false) {
-  const ctx = await browser.newContext(opts), page = await ctx.newPage();
-  page.setDefaultTimeout(8000);
-  await page.goto(url); await page.waitForSelector('html.set'); await page.waitForTimeout(300);
-  if (act) { await act(page); await page.waitForTimeout(1000); }
-  await page.screenshot({ path: join(out, name), fullPage }); await ctx.close();
-}
-const to = q => page => page.evaluate(v => scrollTo(0, innerHeight * .62 * v), q);
-const calm = o => ({ ...o, reducedMotion: 'reduce' });
-await Promise.all([
-  shot('desktop-first.png', desk),
-  shot('desktop-full.png', calm(desk), null, true),
-  shot('mobile-first.png', phone),
-  shot('mobile-full.png', { ...calm(phone), deviceScaleFactor: 1 }, null, true),
-  shot('state-1-title-opening.png', desk, to(.2)),
-  shot('state-2-on-stage.png', desk, p => p.click('.door[data-show="les-miserables"]')),
-  shot('state-3-what-2027-needs.png', desk, async p => { await to(5.6)(p); await p.waitForTimeout(700); await p.evaluate(() => document.querySelector('#needs').scrollIntoView()); }),
-  shot('state-4-phone-tapped.png', phone, p => p.tap('.door[data-show="christmas-story"]')),
-]);
-await browser.close(); server.close();
+// Screenshots for opus-2 and astra-2. Serve sites/picketwire on port 8828, then run from the repo root.
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(process.cwd() + '/package.json')('playwright');
+const b = await chromium.launch(), B = 'http://127.0.0.1:8828/concepts/', D = 'sites/picketwire/concepts/';
+const J = [['desktop-first', 1440, 900, 1, ''], ['desktop-full', 1440, 900, 1, '', 1], ['mobile-first', 390, 844, 2, ''], ['mobile-full', 390, 844, 1, '', 1]];
+const X = { 'opus-2': [['state-1-photos', '#show/les-miserables'], ['state-2-tickets', '#tickets'], ['state-3-get-involved', '#join']], 'astra-2': [['state-1-see-a-show', '#shows'], ['state-2-get-involved', '#join'], ['state-3-on-stage', '#show/les-miserables']] };
+await Promise.all(Object.keys(X).map(async (k) => {
+  for (const [n, w, h, s, hash, full] of [...J, ...X[k].map(([n, x]) => [n, 1440, 900, 1, x])]) {
+    const g = await (await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: s, reducedMotion: 'reduce' })).newPage();
+    // the full-page shots of The Same Chair use its longest view, because its home fits one screen
+    await g.goto(B + k + '/' + (full && k === 'astra-2' ? '#shows' : hash)); await g.waitForTimeout(1200);
+    if (n.includes('get-involved')) for (const j of ['carpenters', 'painters']) await g.getByRole('button', { name: j, exact: true }).click();
+    await g.screenshot({ path: `${D}${k}/screens/${n}.png`, fullPage: !!full }); await g.close();
+  }
+}));
+await b.close();

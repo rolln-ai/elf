@@ -1,95 +1,38 @@
 # Every show (opus-2)
 
-The page is one long sentence of every Picketwire show we could find in their own pages, from "Laura of the Shadows" in June 1968 to "Lost in the Bermuda Triangle" in November 2026, and it is set like a raked house: the oldest shows are small at the back, the newest are huge at the front, and the next line is 2027, still open. Boxed titles open onto the stage and fill the screen with that production, and the sentence carries on into what 2027 needs.
+A wall of every Picketwire show we could find, newest first, each one a button. Haydn found the first version "REALLY hard to use", so this version drops the scroll-driven photo openings and hover pop-ups, and makes everything something you press.
 
-There is no header, hero, photo at rest, card, or column. Every line of the page touches both edges.
+## How it works
 
-## How each task gets done
+- **The menu** (Past shows, Tickets, Get involved, Become a Patron, and Visit) stays along the top, or under the thumb on phones, and shows where you are.
+- **The wall:** press any of the 80 titles to see when it ran, a line about it, photos where Picketwire has them, and the page it came from. Small pictures mark the six shows with photos.
+- **Finding a show:** filter by years, by photos, or type part of a title. The wall resets to fill the width.
+- **Inside a show:** Earlier, Later, Close, Escape, arrow keys, and the browser's Back button all work, and each show has its own address.
+- **Get involved:** pick jobs, and the email button writes a draft that names them.
+- **Tickets:** says plainly that nothing is on sale, and adds up a gift certificate at $18 a ticket.
+- **Without scripts** every section and link still works. The wall asks for JavaScript.
 
-All three are filled ink words inside the same run, on the first screen at every size listed below.
+## Look
 
-| Task | First screen | Further down |
-| --- | --- | --- |
-| See a show | "See a show", with "$18, online or by phone. Nothing is on sale yet." beside it and "2027, still to be announced" just before it | "It needs an audience." The price, the four seasons, the gift certificate, why nothing is on sale, and "Check for tickets" |
-| Get on stage, or behind it | The largest line on phones and tablets, with the phone number and "just show up at any audition" | "2027 needs", then 21 jobs from Picketwire's own list, then "willingness to work." |
-| Become a Patron | "From $20 a year." | "It needs Patrons." All five levels, ending on $20 |
+Archivo is the only typeface, in six widths and weights so that neighbors read apart. One flat page color and one ink (`#17063F`). The page starts pink (`#FF5FB0`, 6.63:1) and takes the stage-light color of the last photo show opened (all 6.63:1 or better).
 
-- **A solid word goes somewhere. A boxed title opens. An underlined word is a link.** The run says "Boxed titles open." as its first words.
-- "2027" in the run jumps past the shows. A skip link does the same for keyboards.
-- The Annual Meeting & Mickie Awards line removes itself after January 30, 2027.
+## Tested
 
-## The openings
+`screens/use.mjs` uses the page the way a visitor would, in Chromium and in WebKit (Safari's engine), at 1440, 1280, 1024, 750, 390, and 320 px, by click or by tap: find out about tickets, pick jobs and check the email, pick a Patron level, open an answer, search for a show, go back, page through photos, and use the menu by keyboard (Chromium only). It also opens all 80 shows and checks for sideways scrolling, cut-off text, and targets under 44 px. An axe scan runs separately. Phones are emulated, not physical.
 
-- **Scroll:** the wall holds still while each boxed title grows from its own box to the full viewport and closes again, in order. It follows the scroll both ways. Nothing plays by itself.
-- **Point:** rest on a boxed title for about a sixth of a second.
-- **Tap, click, Enter, or Space:** the production stays open, with "Back to every show" and "Next" at the bottom, under the thumb. Swiping sideways also moves between shows. Escape, a tap on the photo, or a scroll closes it.
-- **Keyboard focus** opens it too. Escape closes it and leaves focus on the title.
-- The page keeps the light of the last show opened.
-- **Phones:** scrolling alone opens every photo. A Christmas Story uses the upright lamp photo.
-- **Reduced motion:** no pinned wall and no growing. Titles open at once, on tap or Enter only.
-- **Without JavaScript:** the page is a wrapped paragraph. Every task works, and boxed titles link to their photos.
+Run it with `python3 -m http.server 8828` in `sites/picketwire`, then `node sites/picketwire/concepts/opus-2/screens/use.mjs KEY chromium http://127.0.0.1:8828` from the repo root, with `opus-2` or `astra-2` as KEY.
 
-## Type
+## Facts
 
-Archivo, self-hosted (SIL Open Font License, `assets/archivo-OFL.txt`), is the only typeface. It is a plain grotesque with a wide range: 62 to 125 percent width and 100 to 900 weight. Each title gets one of six widths and weights, so neighbors read as separate voices without a table or bullets. `main.js` measures the words and sets every row to the exact width of the screen.
-
-## Color
-
-One flat color and one ink (`#17063F`, the violet-black of the stage). Checked contrast with the ink:
-
-| Page | Hex | From | Ratio |
-| --- | --- | --- | --- |
-| Start | `#FF5FB0` | The magenta coat and pink wash | 6.63:1 |
-| Les Miserables | `#19C8D8` | The teal gown | 9.08:1 |
-| A Christmas Story | `#B08CFF` | The violet wash | 7.09:1 |
-| Matilda the Musical | `#FFC233` | A yellow T-shirt and the stage floor | 11.48:1 |
-| The Wisdom of Eve | `#DAD6EA` | The black and white photos | 13.04:1 |
-| Footloose | `#6F9BFF` | The blue stage light | 6.88:1 |
-| Lost in the Bermuda Triangle | `#4CC3FF` | The blue tropical shirt | 9.31:1 |
-
-The logo keeps its own colors.
-
-## Checked
-
-- In Chrome at 1920, 1440, 1280, 1024, 768, 750, 720, 390, 375, and 320 px wide: no horizontal scroll and no clipped lines.
-- The full wall, including all three tasks, fits the first screen at 1920×1080, 1440×900, 1280×800, 1280×720, 1024×768, 768×1024, 750×950, 750×1334, 390×844, and 375×667, within 5 px. On smaller screens it scrolls normally and does not pin.
-- Hover, click, next, Escape, focus, Enter, tap, and back were run by script. Phones were emulated, not physical.
-- About 310 words of visible prose, not counting titles. The page weighs about 1.3 MB, and photos load only as they are needed.
-
-## How inner pages would follow
-
-Each page is another run that ends in something to do. A show page is its title at full width, then the cast, crew, and dates as a crowd of names, with its photos behind boxed words. History is this same list with the stories opened up. Get involved starts from the jobs run. Tickets, when a season is on sale, puts the new titles at the front of the wall, where 2027 is now, with dates in the run.
+Tickets, jobs, levels, hours, access, and age guidance come from `docs/brief.md` and `docs/crawl/pages/` (gift-certificates, faq, get-involved, patron, seating-chart, and costume-shop). Show dates and one-line facts are in `data.js`, and each show links to the Picketwire page it came from. The email button only opens the visitor's own mail app with a draft. Nothing is sent or stored.
 
 ## Judgment calls
 
-- **The list isn't complete, and the page says so.** Picketwire counted 169 productions through December 2023. The page has 80 entries and 76 different titles.
-- **Order.** Dated shows run in year order. Undated ones sit where the source allows: six before July 2014, and the Spelling Bee before February 2022. The page shows only the years it can support.
-- **"Again"** marks a second production of the same title.
-- **Canceled shows are left out:** Chess (2020), the 2020 run of Elf, and A Walk in the Woods (2025).
-- **Concerts and variety shows count.** Coming Home, the Valentine Variety Show, 50 Fabulous Years, and All Together Now! were all sold as Picketwire shows.
-- **110 in the Shade** rests on thin evidence: an otherwise empty page dated July 26, 1979.
-- **A Christmas Story** opens as well as the five shows the brief names, because `photos.md` sources both photos to it.
-- **Picketwire's Got Talent** has a sourced photo but doesn't open. It shows one young performer alone.
-- **Footloose repeats.** The file is 1080×606, too small to fill a desktop screen honestly, so it tiles like a chorus line and is never enlarged.
-- **Matilda** is stacked in two overlapping halves on tall screens, so the whole company stays in view and no child is cropped out alone.
-- **"2027 needs"** is ours. Picketwire's words are "always looking for".
-- The smallest titles on a phone are about 15 px. All prose is 18 px or more.
-- Full-page screenshots use reduced motion, because the pinned wall would leave its scroll distance blank.
-
-## Sources: facts
-
-| Fact | Source |
-| --- | --- |
-| All-volunteer, on stage since 1968 | `docs/brief.md`, `crawl/pages/history.md` |
-| $18, online or by phone, four shows a year | `crawl/pages/gift-certificates.md`, `docs/brief.md` section 3 |
-| 2027 season still to be announced | `crawl/pages/current-season.md` |
-| No experience needed, box office or any audition, no dues, "willingness to work", the jobs | `crawl/pages/get-involved.md` |
-| Patron levels | `crawl/pages/patron.md`, `docs/brief.md` section 3 |
-| Runs on volunteers, box office sales, and gifts | `crawl/pages/annual-patron-drive.md` |
-| Annual Meeting & Mickie Awards | `crawl/pages/welcome.md` |
-| 169 productions through December 2023 | `docs/brief.md` section 4 |
-| Address, phone, email, Facebook | `docs/brief.md` section 5 |
-| Photos and their shows | `docs/photos.md` |
+- The list isn't complete, and the page says so. "Year unknown" holds six shows staged before July 2014 and one with no year given.
+- 110 in the Shade rests on a nearly empty page dated 1979, and its entry says so.
+- Canceled shows are left out: Chess (2020), the 2020 run of Elf, and A Walk in the Woods (2025).
+- Picketwire's Got Talent has a photo we don't show, because it is of one young performer alone.
+- Photos are never enlarged past their size or cropped in the viewer.
 
 ## Sources: titles
 

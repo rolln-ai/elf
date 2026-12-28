@@ -244,8 +244,8 @@ jobs.push(run('chromium widths', c, { width: 1920, height: 1080 }, async (page, 
     check(`${width}: no words cut off`, !cut.length, cut.join(', '));
   }
 }));
-jobs.push(run('chromium short screens', c, { width: 1000, height: 700 }, async (page, check) => {
-  for (const [width, height] of [[1440, 700], [1280, 720], [1000, 700], [768, 1024], [390, 664], [320, 568]]) {
+for (const sizes of [[[1440, 700], [1280, 720]], [[1000, 700], [768, 1024]], [[768, 1024], [390, 664]], [[390, 664], [320, 568]]]) jobs.push(run(`chromium short screens ${sizes.join(' then ')}`, c, { width: 1000, height: 700 }, async (page, check) => {
+  for (const [width, height] of sizes) {
     await page.setViewportSize({ width, height });
     await page.evaluate(() => scrollTo(0, 0));
     await page.click('.t-saddlesore');
@@ -258,6 +258,15 @@ jobs.push(run('chromium short screens', c, { width: 1000, height: 700 }, async (
     }
     await page.click('[data-back]');
     await page.waitForTimeout(560);
+    // Someone who has already scrolled a little still sees the whole bow.
+    for (const y of [25, 60, 120]) {
+      await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y);
+      await page.locator('.t-bermuda').dispatchEvent('click');
+      await page.waitForTimeout(700);
+      check(`${width}x${height}: bows in view after scrolling ${y}`, await inView(page));
+      await page.click('[data-back]');
+      await page.waitForTimeout(450);
+    }
   }
 }));
 jobs.push(run('chromium reduced motion', c, { width: 750, height: 950 }, async (page, check) => {

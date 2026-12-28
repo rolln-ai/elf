@@ -71,7 +71,8 @@ function bow(key, focus = true) {
   $('[data-fact]').textContent = show.fact;
   $('[data-photo]').textContent = show.photos.length > 1 ? 'See the full photos' : 'See the full photo';
   hello.hidden = true; caption.hidden = false;
-  if (home.getBoundingClientRect().top < -60) home.scrollIntoView();
+  // Go to the top of the line first, so the bow is measured where it will be seen.
+  if (scrollY > 0) scrollTo({ top: 0, behavior: 'instant' });
   arrange();
   if (focus) $('[data-title]').focus({ preventScroll: true });
 }

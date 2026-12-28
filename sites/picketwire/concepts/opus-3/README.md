@@ -87,3 +87,7 @@ Looking at screenshots found the rest: a bowing group that stepped forward below
 - **"Stairs only"** for the balcony restates "not accessible by wheelchair" and "no elevator".
 - **Patron levels start at Bronze,** so the page never nudges anyone toward a bigger gift.
 - **Cut-outs:** stray set pieces were trimmed by hand. Small bits of a neighbor remain at a few edges.
+
+## Found on the live page
+
+If a visitor had scrolled a little before pressing a group, the browser moved the page just after the bow was measured, and the figures' feet slid behind the phone menu. Pressing a group now goes to the top of the line first. The visitor test covers it at six screen sizes, and `URL=https://… node screens/use.mjs` runs the whole test against a live address.

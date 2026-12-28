@@ -19,6 +19,8 @@ const OUT = join(HERE, 'dist');
 const BRANCH = process.env.DAY_BRANCH || 'main';
 
 const ROSTER = [
+  { key: 'astra-2', model: 'GPT-6.3 Astra', round: 2 },
+  { key: 'opus-2', model: 'Claude Opus 5.6', round: 2 },
   { key: 'opus', model: 'Claude Opus 5.6' },
   { key: 'fable', model: 'Claude Fable 5.2' },
   { key: 'gpt', model: 'GPT-6.3 Astra' },
@@ -43,11 +45,11 @@ async function webp(src, dest, width) {
 }
 
 const cards = [];
-for (const { key, model } of ROSTER) {
+for (const { key, model, round = 1 } of ROSTER) {
   const dir = join(SITE, 'concepts', key);
   const metaPath = join(dir, 'concept.json');
   if (!existsSync(join(dir, 'index.html')) || !existsSync(metaPath)) {
-    cards.push({ key, model, missing: MISSING[key] || 'No concept arrived.' });
+    cards.push({ key, model, round, missing: MISSING[key] || 'No concept arrived.' });
     continue;
   }
   const meta = JSON.parse(await readFile(metaPath, 'utf8'));
@@ -68,7 +70,15 @@ for (const { key, model } of ROSTER) {
       shots[frame] = `shots/${key}-${frame}.webp`;
     }
   }
-  cards.push({ key, model: meta.model || model, title: meta.title, idea: meta.idea, shots });
+  const states = [];
+  if (existsSync(join(dir, 'screens'))) {
+    for (const f of (await readdir(join(dir, 'screens'))).filter((f) => /^state-.*\.png$/.test(f)).sort()) {
+      const name = `${key}-${f.replace('.png', '.webp')}`;
+      await webp(join(dir, 'screens', f), join(OUT, 'shots', name), 1440);
+      states.push(`shots/${name}`);
+    }
+  }
+  cards.push({ key, round, states, model: meta.model || model, title: meta.title, idea: meta.idea, shots });
 }
 
 const CAP = join(ROOT, 'src/content/days/picketwire/captures');
@@ -99,6 +109,7 @@ const card = (c) =>
         ${c.shots['desktop-first'] ? `<img class="d" src="${c.shots['desktop-first']}" width="1440" height="900" loading="lazy" alt="${esc(c.title)} at 1440 pixels wide, first screen">` : ''}
         ${c.shots['mobile-first'] ? `<img class="m" src="${c.shots['mobile-first']}" width="390" height="844" loading="lazy" alt="${esc(c.title)} at 390 pixels wide, first screen">` : ''}
       </a>
+      ${c.states.length ? `<div class="states">${c.states.map((s, i) => `<img src="${s}" width="1440" height="900" loading="lazy" alt="${esc(c.title)}, further into the page, view ${i + 1}">`).join('')}</div>` : ''}
     </article>`;
 
 const html = `<!doctype html>
@@ -132,6 +143,9 @@ const html = `<!doctype html>
   .shots { display:flex; gap: 16px; align-items: flex-start; text-decoration: none; }
   .shots img { display:block; height:auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; box-shadow: 0 1px 0 var(--line); }
   .shots .d { width: 76%; } .shots .m { width: 20%; }
+  .round { font-size: 22px; margin: 48px 0 0; }
+  .states { grid-column: 1 / -1; display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .states img { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius: 6px; }
   .card--missing .meta { grid-column: 1 / -1; color: var(--muted); }
   footer { padding: 32px 24px 64px; color: var(--muted); font-size: 14px; }
   @media (max-width: 900px) {
@@ -145,7 +159,7 @@ const html = `<!doctype html>
 <header>
   <p class="kicker">Elf Days, Day 28, December 28, 2026</p>
   <h1>Picketwire Players: homepage concepts</h1>
-  <p>Each concept comes from a different AI model working alone from the same brief, with its own lead photo, headline, display face, and ground color. Every one puts three tasks on the first screen: see a show, get on stage or behind it, and become a Patron. All are working prototypes of the homepage only, built from Picketwire's own words and photos.</p>
+  <p>Round 1's concepts shared one skeleton, so they felt alike. Round 2 bans that skeleton and starts from two different kinds of page. Both rounds are working prototypes of the homepage only, built from Picketwire's own facts and photos, and each has to make it plain how to see a show, get on stage or behind it, and become a Patron.</p>
   ${(NOTES.intro || []).map((p) => `<p>${p}</p>`).join('\n  ')}
   <p>Live site today: <a href="https://www.picketwireplayers.org/">picketwireplayers.org</a>. Brief: <a href="https://github.com/rolln-ai/elf/blob/${BRANCH}/sites/picketwire/docs/brief.md">sites/picketwire/docs/brief.md</a>.</p>
   <div class="before">
@@ -154,7 +168,10 @@ const html = `<!doctype html>
   </div>
 </header>
 <main>
-${cards.map(card).join('\n')}
+<h2 class="round">Round 2: a different kind of page</h2>
+${cards.filter((c) => c.round === 2).map(card).join('\n')}
+<h2 class="round">Round 1: this morning's four</h2>
+${cards.filter((c) => c.round === 1).map(card).join('\n')}
 </main>
 <footer>
   <p>A review page for Haydn. Not indexed. The prototypes are not affiliated with or endorsed by the Picketwire Players.</p>

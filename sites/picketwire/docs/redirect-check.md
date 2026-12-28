@@ -1,6 +1,6 @@
 # Redirect check: Picketwire Players
 
-- **Date:** 2026-12-28T22:26:23.871Z
+- **Date:** 2026-12-28T22:32:02.259Z
 - **Checked host:** https://picketwire.elf.rolln.ai
 - **Total old paths checked:** 398
 - **200 kept:** 164

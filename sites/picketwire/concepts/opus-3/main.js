@@ -95,6 +95,11 @@ groups.forEach(g => g.addEventListener('click', () => {
 $('[data-next]').addEventListener('click', () => bow(order[(order.indexOf(current) + 1) % order.length], false));
 $('[data-back]').addEventListener('click', () => backToLine());
 addEventListener('resize', arrange);
+// A font that arrives late changes the height of the words and the menu, so measure again when any of them changes.
+if ('ResizeObserver' in window) {
+  const watch = new ResizeObserver(() => { if (current) arrange(); });
+  [stage, $('.talk'), $('.menu')].forEach(el => watch.observe(el));
+}
 
 /* ---------- The full photo. The browser’s Back button closes it, too. ---------- */
 const dialog = $('dialog.photo');

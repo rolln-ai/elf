@@ -10,6 +10,8 @@ import { chromium, webkit } from 'playwright';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const server = createServer(async (req, res) => {
+  // Fonts arrive late, as they do on a real network.
+  if (req.url.endsWith('.woff2')) await new Promise(ok => setTimeout(ok, 250));
   const path = new URL(req.url, 'http://x').pathname;
   try {
     const body = await readFile(join(root, path === '/' ? 'index.html' : path));

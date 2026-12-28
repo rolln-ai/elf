@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Top from '../../components/Top.astro';
+import Next from '../../components/Next.astro';
+import site from '../../content/site.json';
+import { past, shows, mail } from '../../lib/content';
+const years = [...new Set(past.map((s) => s.year))];
+const early = shows.filter((s) => !s.page && s.year && s.year < Math.min(...past.map((p) => p.year!)));
+---
+<Base title="See a show" description="What’s on at the Picketwire Center in La Junta, how to get tickets, and every show since 2014." menu="shows">
+  <Top title="See a show" cast={[['inn', 1101, 1200, 'A woman in a kerchief gasps beside an innkeeper in an apron and a man in rags']]}>
+    <Next>
+      <div class="acts">
+        <a class="btn" href="/gift-certificates/">Give a gift certificate</a>
+        <a class="link" href={mail(site.email, 'Please add me to the email list', 'Hello,\n\nPlease email me when the 2027 season is announced.\n\nMy name:\n')}>Email me when it’s announced</a>
+      </div>
+    </Next>
+  </Top>
+  <div class="wrap sec">
+    <section class="split">
+      <h2>Tickets</h2>
+      <dl class="rows">
+        <div data-until="2027-01-31T00:00:00-07:00"><dt>Next on the calendar</dt><dd>Annual Meeting & Mickie Awards, January 30, 2027. Social hour at 6:00 PM, meeting at 7:00 PM, and the awards right after. <a href="/awards/">About the Mickies</a></dd></div>
+        <div><dt>Price</dt><dd>{site.price} a person.</dd></div>
+        <div><dt>When shows open</dt><dd>Buy on the <a href={site.links.tickets}>ticket page</a>, or call the box office at <a href={`tel:${site.tel}`}>{site.phone}</a>. The box office is open 5:30 to 7:00 PM, Monday through Friday, one week before opening night.</dd></div>
+        <div><dt>Refunds, late seating, and children</dt><dd><a href="/faq/">Box office policies</a></dd></div>
+      </dl>
+    </section>
+    <section class="full" id="past">
+      <h2 style="margin-bottom:var(--s5)">Past shows</h2>
+      <div class="years">
+        {years.map((y) => (
+          <div class="year">
+            <h3>{y}</h3>
+            <ul>{shows.filter((s) => s.year === y).reverse().map((s) => <li>{s.page ? <a href={`/shows/${s.id}/`}>{s.title}</a> : <b>{s.title}</b>}<span>{s.when.replace(/,? ?\d{4}$/, '') || ''}</span></li>)}</ul>
+          </div>
+        ))}
+        <div class="year">
+          <h3>Before</h3>
+          <ul>{early.reverse().map((s) => <li><b>{s.title}</b><span>{s.when}</span></li>)}</ul>
+        </div>
+      </div>
+      <p class="small" style="margin-top:var(--s4)">The early years list only the shows named on Picketwire’s site. More are in <a href="https://www.picketwireplayers.org/wp-content/uploads/2024/01/Participation-List-1968-2023.pdf">Picketwire’s participation list, 1968 to 2023 (PDF)</a>.</p>
+    </section>
+  </div>
+</Base>

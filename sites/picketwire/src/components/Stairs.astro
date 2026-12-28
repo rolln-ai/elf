@@ -1,0 +1,10 @@
+---
+const LEVELS = [['Bronze', '$20 to $49'], ['Silver', '$50 to $99'], ['Gold', '$100 to $249'], ['Diamond', '$250 to $499'], ['Platinum', '$500 and up']];
+---
+<fieldset class="stairs" data-stairs>
+  <legend class="sr">Patron level</legend>
+  {LEVELS.map(([name, amount], i) => (
+    <label class="step" style={`--n:${i}`}><input type="radio" name="level" value={name} data-amount={amount} checked={i === 0}><span><b>{name}</b>{amount}</span></label>
+  ))}
+  <div class="climber" aria-hidden="true"><img src="/cast/gown.webp" width="848" height="1200" alt="" loading="lazy"></div>
+</fieldset>

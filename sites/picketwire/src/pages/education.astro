@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Top from '../components/Top.astro';
+import Photo from '../components/Photo.astro';
+import site from '../content/site.json';
+import { mail } from '../lib/content';
+---
+<Base title="Classes" description="Picketwire’s classes and camps for anyone looking to get involved in the performing arts." menu="join">
+  <Top title="Classes">
+    <p>No classes are open right now.</p>
+    <p>Picketwire’s classes and camps are for “anyone looking to get involved in the performing arts, whether it is the first time they have been in the building or a veteran of the stage.”</p>
+    <div class="acts"><a class="btn" href={mail(site.email, 'Classes at Picketwire', 'Hello,\n\nPlease let me know about the next class or camp.\n\nMy name:\nWho it’s for, and their age:\n')}>Ask about the next one</a></div>
+  </Top>
+  <div class="wrap sec">
+    <Photo name="cast-first-rehearsal-young-company" alt="About 25 young cast members in T-shirts strike poses on set boxes at a first rehearsal" />
+    <h2 class="full" style="margin-bottom:var(--s5)">Past classes</h2>
+    <div class="years">
+      <div class="year"><h3>2023</h3><ul>
+        <li><b>Vocal workshops and master class with Tanya Perkins</b><span>July 20 to 23</span></li>
+        <li><a href="/theatre-101-spring-camp-is-back/">Theatre 101 spring camp</a></li></ul></div>
+      <div class="year"><h3>2022</h3><ul><li><a href="/theatre-101-summer-camp/">Theatre 101 summer camp</a><span>August 3 to 5, postponed</span></li></ul></div>
+      <div class="year"><h3>2019</h3><ul><li><a href="/mamma-mia-cast-treated-to-voice-workshop/">Voice workshop for the cast of Mamma Mia!</a></li></ul></div>
+    </div>
+  </div>
+</Base>

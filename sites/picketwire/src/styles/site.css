@@ -1,0 +1,369 @@
+/* Picketwire Players.
+   One typeface (Anek Latin) in two weights and four sizes. One spacing scale. Four colors.
+   The cast brings everything else. If a new rule needs a fifth size, use one of the four. */
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin.woff2) format("woff2");font-weight:500 800;font-stretch:100% 108%;font-display:swap}
+/* Matched to Anek Latin's widths, so nothing jumps when the font arrives. */
+@font-face{font-family:"Anek fallback";src:local("Arial");size-adjust:97%;ascent-override:86%;descent-override:36%}
+
+:root{
+  --yellow:#ffc61a; --paper:#fffaf0; --red:#840000; --ink:#1a1014;
+  --display:clamp(2.75rem,1.2rem + 4.3vw,5.25rem);
+  --heading:clamp(2rem,1.1rem + 2.5vw,3.5rem);
+  --body:1.25rem;
+  --small:1.0625rem;
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:clamp(80px,10vw,144px);
+  --side:clamp(20px,5vw,80px);
+  --wall:var(--yellow);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:128px;background:var(--paper)}
+body{margin:0;font:500 var(--body)/1.5 "Anek Latin","Anek fallback",sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset,legend,blockquote{margin:0;padding:0;border:0;min-width:0}
+ul{list-style:none}
+h1,h2{font-weight:800;font-stretch:108%;letter-spacing:-.022em;line-height:1.02;text-wrap:balance}
+h1{font-size:var(--display)}
+h2{font-size:var(--heading);line-height:1.08}
+h3,strong,b,legend{font-size:inherit;font-weight:800;letter-spacing:0}
+p{text-wrap:pretty}
+img,svg{display:block}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
+.red :focus-visible{outline-color:var(--paper)}
+main:focus{outline:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:var(--side);top:-100px;z-index:20}
+.skip:focus{top:var(--s2)}
+html:not(.js) .js-only{display:none!important}
+
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--side)}
+.small{font-size:var(--small)}
+.stack>*+*{margin-top:var(--s3)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)}
+.stack>.acts{margin-top:var(--s4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:6px 28px 4px;border:0;border-radius:10px;background:var(--ink);color:var(--paper);font:800 var(--body)/1.2 "Anek Latin","Anek fallback",sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--red)}
+.red .btn{background:var(--yellow);color:var(--ink)}
+.red .btn:hover{background:var(--paper)}
+.link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em;cursor:pointer}
+.link:hover{text-decoration-thickness:4px}
+
+/* ---------- Menu ---------- */
+/* The curtain's top edge: red swags with a gold hem, on every page. */
+.top{--drop:30px;position:sticky;top:0;z-index:10;color:var(--paper);view-transition-name:top}
+.top::before{content:"";position:absolute;z-index:-1;inset:0 0 calc(var(--drop)*-1);pointer-events:none;transform-origin:0 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V88Q120 146 0 88Z' fill='%23ffc61a'/%3E%3Cpath d='M0 0H240V83Q120 141 0 83Z' fill='%23840000'/%3E%3Cg fill='%231a1014' fill-opacity='.2'%3E%3Cpath d='M0 0Q120 48 240 0Q120 70 0 0'/%3E%3Cpath d='M0 26Q120 86 240 26Q120 108 0 26'/%3E%3Cpath d='M0 54Q120 116 240 54Q120 136 0 54'/%3E%3C/g%3E%3C/svg%3E") 0 0/240px 100% round}
+@supports (animation-timeline:scroll()){.top::before{animation:tuck linear both;animation-timeline:scroll();animation-range:0 240px}}
+@keyframes tuck{to{transform:scaleY(.84)}}
+.top :focus-visible{outline-color:var(--paper)}
+.top .wrap{display:flex;align-items:center;gap:var(--s4);min-height:88px}
+.brand{display:flex;align-items:center;gap:var(--s2);margin-right:auto;font-weight:800;text-decoration:none;line-height:1.1}
+.brand img{width:44px;height:auto}
+.menu{display:flex;gap:var(--s4)}
+/* A follow spot lands on the link you point at, and stays on the page you're on. */
+.menu a{position:relative;display:flex;align-items:center;min-height:52px;text-decoration:none;transition:color .15s}
+.menu span{position:relative}
+.menu a::before{content:"";position:absolute;inset:0 -22px;border-radius:50%;background:var(--yellow);scale:0;transition:scale .28s cubic-bezier(.3,1.5,.5,1)}
+.menu a[aria-current]::before{scale:1;view-transition-name:spot}
+.menu a[aria-current]{color:var(--ink)}
+@media (hover:hover){.menu a:hover{color:var(--ink)}.menu a:hover::before{scale:1}}
+.menu a:focus-visible{color:var(--ink)}.menu a:focus-visible::before{scale:1}
+
+/* ---------- The line: the cast stands on the edge of the stage ---------- */
+/* The first section starts behind the swags, so its color shows between them. */
+.wall,.patron-top{margin-top:-24px}
+.wall{background:var(--wall);padding-top:54px}
+/* The curtain opens, the company steps up, and everyone takes a bow. */
+.curtain{display:none}
+.cast{clip-path:inset(-60vh -20vw 0)}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.opened) .curtain{display:block;position:fixed;z-index:5;inset:0;pointer-events:none;animation:gone 0s 1.35s both}
+  .curtain i{position:absolute;inset:0 49.9% 0 0;transform-origin:0 0;border-right:6px solid var(--yellow);animation:open 1.15s .15s cubic-bezier(.7,0,.25,1) both;
+    background:repeating-linear-gradient(90deg,#6f0304 0 1.1vw,var(--red) 1.1vw 3.6vw,#6f0304 3.6vw 4.2vw,var(--red) 4.2vw 6.4vw)}
+  .curtain i+i{inset:0 0 0 49.9%;transform-origin:100% 0;border-width:0 0 0 6px;border-left:6px solid var(--yellow);--to:101%}
+  html:not(.opened) .house .cast>*{animation:step .65s calc(.6s + var(--i)*.1s) cubic-bezier(.2,1.25,.4,1) backwards,bow 1.1s calc(1.7s + var(--i)*.05s) ease-in-out}
+  .enter img{animation:step .65s .1s cubic-bezier(.2,1.25,.4,1) backwards}
+}
+.enter{clip-path:inset(-60vh -20vw 0)}
+.group{--i:0}.g-christmas{--i:1}.g-lesmis{--i:2}.g-eve{--i:3}.g-you{--i:4}
+@keyframes open{to{transform:translateX(var(--to,-101%)) scaleX(.45)}}
+@keyframes gone{to{visibility:hidden}}
+@keyframes step{from{translate:0 103%}}
+@keyframes bow{38%,58%{transform:perspective(1800px) rotateX(-38deg)}}
+.hello{padding-block:clamp(40px,6vw,88px) 0;text-align:center}
+.hello p{margin-top:var(--s3)}
+.line{--h:max(18vw,min(23.5vw,calc(100svh - 470px)));--cap:calc(var(--s3) + 3.9rem);display:flex;justify-content:center;align-items:stretch;gap:1.6vw;padding:clamp(40px,5vw,80px) 1.5vw 0;
+  background:linear-gradient(var(--wall),var(--wall)) top/100% calc(100% - var(--cap)) no-repeat,var(--paper)}
+.group{position:relative;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;text-decoration:none}
+.cast{display:flex;justify-content:center;align-items:flex-end}
+.cast img,.cast svg{height:calc(var(--h)*var(--k,1));width:auto;max-width:none;transform-origin:50% 100%}
+/* Point at someone and a spotlight comes up behind them as they step forward. This uses scale and
+   never animation, because replacing the opening animation makes it play again when you leave. */
+.line{isolation:isolate}
+.group::before{content:"";position:absolute;z-index:-1;left:50%;bottom:calc(var(--cap) - 1px);width:max(108%,calc(var(--h)*var(--w,.86)));height:calc(var(--h)*var(--k,1)*1.14);translate:-50% 0;border-radius:50% 50% 0 0/var(--dome,100%) var(--dome,100%) 0 0;background:var(--paper);transform-origin:50% 100%;scale:0}
+.group:focus-visible::before{scale:1}
+.group:focus-visible path{fill:var(--ink)}
+@media (hover:hover){.group:hover::before{scale:1}.group:hover path{fill:var(--ink)}}
+@media (prefers-reduced-motion:no-preference){
+  .group::before{transition:scale .4s cubic-bezier(.3,1.35,.5,1)}
+  .cast>*{transition:scale .4s cubic-bezier(.3,1.6,.5,1)}
+  .g-you path{transition:fill .25s}
+  .group:focus-visible .cast>*{scale:1.06}
+  @media (hover:hover){.group:hover .cast>*{scale:1.06}}
+}
+.label{height:var(--cap);padding-top:var(--s3);line-height:1.25;font-size:var(--small);width:0;min-width:max(100%,min(9.5rem,12.5vw));align-self:center}
+.label b{display:block;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.group:hover b{text-decoration-thickness:4px}
+.g-bermuda{--k:.82;--dome:60%}.g-christmas{--k:.88}.g-eve{--k:.95;--w:.62}
+.g-lesmis .coat{margin-right:-1.6vw;z-index:1}
+.g-you path{fill:var(--paper)}
+.row-end{display:none}
+
+/* ---------- Sections ---------- */
+.sec{padding-block:var(--s6)}
+.sec.after{padding-top:0}
+.duo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s4);align-items:center}
+.duo>:first-child{grid-column:1/7}
+.duo>:last-child{grid-column:8/13}
+.duo.flip>:first-child{grid-column:7/13;grid-row:1}
+.duo.flip>:last-child{grid-column:1/6;grid-row:1}
+/* People and buildings stand on the edge of the next section, like a stage. */
+.sec.edge{padding-bottom:0}
+.edge>.stack{padding-bottom:var(--s6)}
+.edge>.stand{align-self:end}
+.stand{display:flex;justify-content:center}
+.stand img{max-height:clamp(320px,38vw,560px);width:auto}
+.red{background:var(--red);color:var(--paper)}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .btn{background:var(--yellow);color:var(--ink)}
+.dark .btn:hover{background:var(--paper)}
+.dark :focus-visible{outline-color:var(--yellow)}
+/* Three big pictures. The lights come up on each as it arrives. */
+.stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s4);margin-top:var(--s5)}
+.stage+.acts{margin-top:var(--s5)}
+.stage>:first-child{grid-column:1/-1}
+.stage a{display:block;text-decoration:none}
+.stage img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.stage>:first-child img{aspect-ratio:16/9;object-position:50% 40%}
+.stage b{display:block;margin-top:var(--s2);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.stage a:hover b{text-decoration-thickness:4px}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .stage img{animation:lights linear both;animation-timeline:view();animation-range:entry 10% entry 95%}
+  .stand,.bow{clip-path:inset(-50vh -20vw 0)}
+  .stand img,.bow img{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+}}
+@keyframes lights{from{filter:brightness(.15)}}
+@keyframes rise{from{translate:0 45%}}
+.yellow{background:var(--yellow)}
+
+/* ---------- Get involved: pick jobs, and they go up on the sign ---------- */
+.jobs{margin-top:var(--s5);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s4);align-items:start}
+.jobs fieldset{grid-column:1/7}
+.jobs legend{margin-bottom:var(--s2)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s4)}
+.pick label{display:flex;align-items:center;gap:var(--s2);min-height:52px;cursor:pointer;line-height:1.2}
+.pick input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--ink);border-radius:6px;background:var(--paper);cursor:pointer}
+@media (hover:hover){.pick label:hover input:not(:checked){background:var(--yellow)}}
+.pick input:checked{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5 11.5l4 4 8-9' fill='none' stroke='%23ffc61a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat}
+.pick input:checked+span{font-weight:800}
+.hang{grid-column:7/13;position:sticky;top:120px;display:grid;grid-template-columns:20% 1fr 21%;align-items:end}
+.sign{margin-inline:-6px}
+.hang>img{position:relative;z-index:1;width:100%}
+.hang .l{width:135%;max-width:none}
+.hang .r{width:135%;max-width:none;margin-left:-35%}
+.sign{background:var(--yellow);border-radius:10px;padding:var(--s4) var(--s5);min-height:340px;display:flex;flex-direction:column;justify-content:space-between;gap:var(--s4);text-align:center;margin-bottom:var(--s3)}
+.sign p{font-size:var(--heading);font-weight:800;font-stretch:108%;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+.sign p.many{font-size:var(--body);font-stretch:100%;letter-spacing:0;line-height:1.35}
+.sign .btn{padding-inline:20px}
+.sign .acts{margin-inline:-28px}
+.sign .acts{justify-content:center;gap:var(--s1) var(--s3)}
+.bar{color:var(--ink)}
+@media (min-width:761px){.bar{display:none}}
+.knock .l{animation:knock .4s}.knock .r{animation:knock .4s .1s reverse}
+@keyframes knock{35%{rotate:-5deg}65%{rotate:3deg}}
+
+/* ---------- Become a Patron: five steps, and she takes the one you pick ---------- */
+.give{padding-block:clamp(64px,7vw,96px) 0;overflow:clip}
+.stairs{--rise:44px;--base:128px;--gown:clamp(200px,17vw,240px);position:relative;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:4px;margin-top:calc(var(--s4)*-1);padding-top:calc(var(--gown) - var(--rise)*2 + var(--s3))}
+.step{position:relative;height:calc(var(--base) + var(--rise)*var(--n));cursor:pointer}
+.step input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.step span{display:block;height:100%;padding:var(--s3) var(--s2);background:var(--paper);color:var(--ink);text-align:center;line-height:1.3;pointer-events:none}
+.step b{display:block}
+.step:hover span{background:#ffe9a6}
+.step input:checked+span{background:var(--yellow)}
+.step input:focus-visible+span{outline:4px solid var(--ink);outline-offset:-10px}
+.climber{--n:0;position:absolute;left:0;bottom:0;width:20%;display:flex;justify-content:center;pointer-events:none;transform:translate(calc(var(--n)*100%),calc((var(--base) + var(--rise)*var(--n))*-1));transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.climber img{height:var(--gown);width:auto;max-width:none}
+
+/* ---------- Facts ---------- */
+.facts{display:grid;gap:var(--s4)}
+.facts dt{font-weight:800}
+
+/* ---------- Footer ---------- */
+.foot{background:var(--yellow)}
+.bow{display:flex;justify-content:center;padding-top:var(--s5)}
+.bow img{width:min(720px,88vw);height:auto}
+.foot .wide{background:var(--ink);color:var(--paper)}
+.foot .wide :focus-visible{outline-color:var(--yellow)}
+.foot .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:var(--s4);padding-block:var(--s5)}
+.foot li a{display:inline-flex;align-items:center;min-height:44px}
+.foot .cols a{text-decoration-color:transparent}
+.foot .cols a:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}
+.note{padding-block:0 var(--s5);max-width:none}
+.note p{max-width:46rem}
+
+@media (max-width:1100px){
+  .line{--h:20.5vw;gap:1vw;padding-inline:1vw}
+  .label{min-width:max(100%,14.5vw)}
+}
+@media (max-width:1000px){
+  .menu{gap:var(--s3)}
+  .stairs{margin-top:-12px}
+  .jobs{display:block}
+  .duo>:first-child,.duo.flip>:first-child{grid-column:1/8;grid-row:auto}
+  .duo>:last-child{grid-column:8/13}
+  .duo.flip>:last-child{grid-column:8/13}
+  .hang{position:static;margin-top:var(--s5);max-width:620px;margin-inline:auto;width:100%}
+  .foot .cols{grid-template-columns:1fr 1fr 1fr}
+  .foot .cols>:first-child{grid-column:1/-1}
+}
+@media (max-width:760px){
+  html{scroll-padding-top:var(--s3)}
+  .foot .wide{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .top{--drop:22px;position:relative}
+  .wall{padding-top:46px}
+  .top::before{background-size:195px 100%}
+  .top .wrap{min-height:72px}
+  /* The menu sits under your thumb, always in view. */
+  .menu{position:fixed;z-index:10;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--ink);color:var(--paper);padding-bottom:env(safe-area-inset-bottom)}
+  .menu a{justify-content:center;text-align:center;min-height:68px;padding:4px 6px 0;font-size:var(--small);line-height:1.15;text-wrap:balance}
+  .menu{view-transition-name:menu}
+  .menu a::before{inset:7px 2px}
+  .menu :focus-visible{outline-color:var(--yellow);outline-offset:-6px}
+  .hello{text-align:left}
+  .line{--h:43vw;--cap:calc(var(--s2) + 4.2rem);flex-wrap:wrap;justify-content:space-evenly;gap:0;padding-inline:var(--s1)}
+  .label{padding-top:var(--s2);min-width:max(100%,24vw)}
+  .row-end{display:block;flex-basis:100%;height:var(--s3)}
+  .g-bermuda,.g-christmas{--k:.84}
+  .duo,.duo.flip{display:block}
+  .duo>*+*{margin-top:var(--s5)}
+  .edge>.stack{padding-bottom:0}
+  .stage{grid-template-columns:1fr;gap:var(--s4)}
+  .stage>:first-child img{aspect-ratio:4/3}
+  .stand img{max-height:340px}
+  .acts .btn{width:100%}
+  .hang{grid-template-columns:16% 1fr 17%}
+  .sign{padding:var(--s4) var(--s3) var(--s3);min-height:300px}
+  .sign .acts{margin-inline:-12px}
+  .hang .l,.hang .r{width:112%}.hang .r{margin-left:-12%}
+  /* Your picks, and the next step, stay in reach while the sign is further down. */
+  .bar{position:fixed;z-index:9;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom));border-radius:0;background:var(--yellow);min-height:60px}
+  .bar:hover{background:var(--yellow)}
+  .sign .btn{padding-inline:var(--s2)}
+  .pick{column-gap:var(--s2)}
+  .pick label{font-size:var(--small);gap:12px}
+  .climber{translate:calc((2 - var(--n))*7px)}
+  .stairs{--rise:26px;--base:120px;--gown:150px;margin-top:0;padding-top:calc(var(--gown) + var(--s2));margin-inline:calc(var(--side)*-1);gap:2px}
+  .step span{padding:var(--s2) 2px;font-size:var(--small);line-height:1.2}
+  .foot .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:360px){
+  .pick{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Press a cast, and the same people step onto their own page. */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* ---------- Inner pages ---------- */
+.lead .wrap{padding-block:clamp(40px,6vw,88px) var(--s5)}
+.lead-words{max-width:60rem}
+.lead-words p{max-width:40rem}
+h1.long{font-size:var(--heading)}
+.lead .lead-cast{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s4);align-items:end;padding-bottom:0}
+.lead-cast .lead-words{grid-column:1/8;align-self:center;padding-bottom:var(--s5)}
+.lead-people{grid-column:8/13;display:flex;justify-content:center;align-items:flex-end}
+.lead-people img{height:clamp(300px,36vw,520px);width:auto;max-width:none}
+.lead-people img+img{margin-left:-5%}
+.lead-people.broad img{height:auto;width:100%;max-width:100%}
+.lead-people.broad{grid-column:7/13}
+.lead-cast .lead-words:has(+.broad){grid-column:1/7}
+
+.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s4);align-items:start}
+.split+.split{margin-top:clamp(64px,7vw,104px)}
+.split>h2{grid-column:1/5}
+.split>:not(h2){grid-column:5/12}
+.prose>*+*{margin-top:var(--s3)}
+.prose h2,.prose h3{margin-top:var(--s5)}
+.prose h2:first-child,.prose h3:first-child{margin-top:0}
+.prose h3,.prose h4{font-size:inherit;font-weight:800}
+.prose ul,.prose ol{list-style:disc;padding-left:1.2em}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:var(--s1)}
+.prose a{overflow-wrap:anywhere}
+.rows{display:grid;gap:var(--s4)}
+.rows>div{display:grid;gap:var(--s1)}
+.rows dt{font-weight:800}
+.full{margin-top:var(--s6)}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);align-items:start}
+.photos img{width:100%;border-radius:10px}
+.photos>:first-child:nth-last-child(odd){grid-column:1/-1}
+.photos>.tall{grid-column:auto!important}
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s3)}
+.faces img{width:100%;border-radius:10px}
+
+/* Lists of shows and news: a year, and what happened in it */
+.years{display:grid;gap:var(--s5)}
+.year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s4)}
+.year h3{grid-column:1/4;font-size:var(--heading);letter-spacing:-.022em;font-stretch:108%;line-height:1.08;position:sticky;top:112px;align-self:start}
+.year ul{grid-column:4/13}
+.year li{display:grid;grid-template-columns:1fr auto;column-gap:var(--s4);align-items:baseline;padding-block:10px}
+.year li a{font-weight:800}
+.year li span{font-size:var(--small)}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2) var(--s4)}
+details{padding-block:var(--s1)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:var(--s2)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:11px;height:11px;border:solid currentColor;border-width:0 3px 3px 0;rotate:45deg;translate:0 -3px;transition:rotate .2s}
+details[open] summary::after{rotate:225deg;translate:0 3px}
+summary:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+details>p{padding-block:var(--s1) var(--s3)}
+
+@media (max-width:1000px){
+  .split>h2,.split>:not(h2){grid-column:1/-1}
+  .split>h2{margin-bottom:var(--s3)}
+  .year h3,.year ul{grid-column:1/-1}
+  .year h3{position:static;margin-bottom:var(--s2)}
+}
+@media (max-width:760px){
+  .lead .lead-cast{display:block}
+  .lead-people{margin-top:0}
+  .lead-people img{height:min(300px,74vw)}
+  .photos{grid-template-columns:1fr;gap:var(--s3)}
+  .faces{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faces :nth-child(5){display:none}
+  .year li{grid-template-columns:1fr;row-gap:0}
+}
+.prose-list+.acts{margin-top:var(--s4)}
+.prose-list li+li{margin-top:var(--s3)}
+.year h2.y{grid-column:1/4;position:sticky;top:112px;align-self:start}
+.patron-top .wrap{padding-top:clamp(40px,6vw,88px)}
+.patron-top .stack p{max-width:40rem}
+@media (max-width:1000px){.year h2.y{grid-column:1/-1;position:static;margin-bottom:var(--s2)}}
+@media (max-width:1000px){.split,.year{display:block}}
+.brand img{background:var(--paper);border-radius:50%;box-shadow:0 0 0 4px var(--paper)}
+a[href^="tel:"]{white-space:nowrap}
+.photos>.tall:only-child{grid-column:2!important}
+.photo{border-radius:10px}
+@media (max-width:760px){.photos>.tall:only-child{grid-column:auto!important}}
+.lead-photo{grid-column:8/13;padding-bottom:var(--s5)}
+.lead-photo img{width:100%}
+.lead-photo.tall img{max-height:520px;object-fit:cover}
+.lead-cast .lead-words:has(+.lead-photo){grid-column:1/7}
+.pager .link{max-width:100%}
+.post h2,.post h3{font-size:inherit;line-height:1.5;letter-spacing:0;font-stretch:100%}
+.split .photo{margin-top:var(--s4)}
+h2.full{margin-top:var(--s5)}
+@media (max-width:760px){.lead-photo{padding-bottom:var(--s5)}}

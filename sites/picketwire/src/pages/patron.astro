@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Stairs from '../components/Stairs.astro';
+import site from '../content/site.json';
+---
+<Base title="Become a Patron" description="Yearly gifts to Picketwire Players start at $20. Give online, by check, or in someone’s honor." wall="#840000" menu="give">
+  <section class="red give patron-top">
+    <div class="wrap">
+      <div class="stack">
+        <h1>Become a Patron</h1>
+        <p>Picketwire is “totally dependent upon our volunteers, box office sales and your tax-deductible donations.” Pick a yearly gift. <b data-level aria-live="polite">Bronze is $20 to $49 a year.</b></p>
+        <div class="acts"><a class="btn" data-give href={site.links.donate}>Give online</a><a class="link" href={site.links.coloradoGives}>Give through Colorado Gives</a></div>
+      </div>
+      <Stairs />
+    </div>
+  </section>
+  <div class="wrap sec">
+    <section class="split"><h2>By check</h2><p>Picketwire Players<br>{site.mail}</p></section>
+    <section class="split" id="honor"><h2>In someone’s honor</h2><div class="prose"><p>Honorary gifts are a wonderful way to celebrate someone special and their enthusiasm for the theatre. Donations can also be a meaningful way to remember someone who loved Picketwire during his or her lifetime.</p><p>On the online donation form, please let us know who to notify of your thoughtful gift. You can include a personalized message.</p></div></section>
+    <section class="split"><h2>Clothes and props</h2><p>Clothing (for costumes) or useful items and stage props are accepted. <a href="/costume-shop/">What the costume shop can use</a></p></section>
+    <section class="split"><h2>When it counts</h2><p>All donations are recognized for the year that they are received. The Annual Patron Drive most commonly runs December 1st through November 30th. Picketwire Players is a 501(c)(3) non-profit corporation.</p></section>
+    <section class="split" id="why"><h2>Why I give to Picketwire</h2><div class="prose"><p>“Every gift tells a story. It’s the story of a child or adult stepping into the spotlight for the first time. Of neighbors gathering for a night of laughter and connection. Of a community that believes in the power of the arts to bring us together.”</p><p>Picketwire is inviting patrons to share theirs. Write 3 to 5 sentences about why you give, include your name and how you’re connected to the theater, and add a photo if you like. Picketwire will feature these stories in its emails, on social media, and in the lobby.</p><p><a href="mailto:spotlight@picketwireplayers.org">Send your story to spotlight@picketwireplayers.org</a></p></div></section>
+  </div>
+</Base>

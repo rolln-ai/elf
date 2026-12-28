@@ -18,3 +18,13 @@ The Picketwire Players are an active, all-volunteer 501(c)(3) community theatre 
 - **Gallery:** `gallery/build.mjs` builds the noindexed review page into the Git-disconnected Vercel project `elf-picketwire` at https://picketwire.elf.rolln.ai/ (CNAME added from the Keychain token; HTTPS worked without help). Build with `DAY_BRANCH=t3/day-28-picketwire` until the branch merges, so the code links resolve.
 - **Checks on the live gallery:** all five pages at 1440, 750, and 390 px in desktop Chromium had no horizontal scroll, no failed requests, and no console errors. No physical phone or Safari test yet.
 - **Usage:** `usage-concepts.json` covers this thread and the children, all as art direction, because the script has no per-model roles. It was run with `--claude-root ~/.claude-droplet/projects`. Muse leaves no log the script can read, and `claude-opus-5-6` and `gpt-6.3-astra` have no list rate in it, so its dollar total covers Fable only.
+
+## Round 2
+
+Haydn on round 1: "They're all starting to feel the same again, can we take a totally new direction with opus and astra?"
+
+- **Cause:** the round 1 brief fixed the page's skeleton (header bar, display headline, three task rows, photo in a box, stacked color sections), so the models could change only the font, color, and photo. Most of the 27 earlier days share that skeleton too.
+- **Fix:** the round 2 briefs (`concept-tasks/round-2/`) ban the skeleton by name and give each model a different kind of page, keeping only the facts, the three tasks, and the quality floor.
+- **The Same Chair (GPT-6.3 Astra, `concepts/astra-2`):** full-height portraits in one leather chair change with the scroll, with one cut to the stage. It uses 9 of the 14 portraits, and the brick behind them is extended and cleaned up.
+- **Every show (Claude Opus 5.6, `concepts/opus-2`):** a wall of 80 sourced show titles, six of which open into full-screen photos. A script found all 80 titles, and the years given, in their cited crawl files.
+- **Gallery deploys:** run `node build.mjs` before `vercel build`. Vercel reads `vercel.json` first, so a new inline script's hash is otherwise missing from the live policy until the next deploy.

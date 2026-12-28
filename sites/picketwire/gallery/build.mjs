@@ -150,7 +150,7 @@ const html = `<!doctype html>
   <p>Live site today: <a href="https://www.picketwireplayers.org/">picketwireplayers.org</a>. Brief: <a href="https://github.com/rolln-ai/elf/blob/${BRANCH}/sites/picketwire/docs/brief.md">sites/picketwire/docs/brief.md</a>.</p>
   <div class="before">
     <img class="d" src="shots/before-desktop-first.webp" width="1440" height="900" alt="The current picketwireplayers.org homepage at desktop width: a gray menu bar, a line drawing of the building lettered Picketwire Center, From the Board, then the heading Final Chance! in gray on charcoal.">
-    <img class="m" src="shots/before-mobile-first.webp" width="390" height="844" alt="The current picketwireplayers.org homepage on a phone: a small logo and a menu icon, the building drawing shrunk to a strip, then a post about board nominations.">
+    <img class="m" src="shots/before-mobile-first.webp" width="390" height="844" alt="The current picketwireplayers.org homepage on a phone: a small logo and a menu icon, a strip of overlapping post banners, then Annual Meeting &amp; Mickie Awards in gray on charcoal.">
   </div>
 </header>
 <main>

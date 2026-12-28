@@ -229,3 +229,13 @@ Haydn picked GPT-6.3 Astra's "Crosscut" and said "Build out the astra one comple
 - **Put a safety notice where the decision is made.** North Fork's predator warning first appeared below 62 rows. It now shows on the trail's page, in its row, and above the finder.
 - **A page that loads isn't always the right page.** A sponsor's old domain answers normally and sends people to an unrelated site. Check the title and final address, not only the status code.
 - **Count every account's sessions.** The build ran on a second Claude account, which `elf-usage.py` couldn't find. It now takes `--session ROLE=PATH`.
+
+## Day 28 (Picketwire Players, December 28, 2026)
+
+Haydn picked Opus's "Curtain call" in the third round and said "work to unslop it -- not enough spacing, too many fonts/sizes/etc."
+
+- **Three rounds came from one shared skeleton.** Haydn said the first set was "all starting to feel the same again." Give each model a different kind of page, not a different style of the same page.
+- **Different still has to be easy.** The second set was distinct and "REALLY hard to use." Click through every concept before showing it.
+- **Set the type limits first, then check them in the build.** One typeface, four sizes, one spacing scale, and four colors fixed the slop complaint. The browser check fails on a fifth size or a second typeface.
+- **Never commit copied page text.** Old posts can name children and private phone numbers. Ignore the crawl folder in Git before the first commit.
+- **Don't replace a running or finished entrance animation on hover.** When the pointer leaves, the browser starts the entrance again, and people vanished for up to a second. Use a transition on a separate property, and test the moment the pointer leaves, not only the hover.

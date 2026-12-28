@@ -112,6 +112,18 @@ async function visit() {
     await page.waitForTimeout(2600);
     want(!await curtain(), `curtain @ ${w}: still closed after 2.6 seconds`);
     want(await page.evaluate(() => [...document.querySelectorAll('.line .cast > *')].every((e) => Math.abs(e.getBoundingClientRect().bottom - e.parentElement.getBoundingClientRect().bottom) < 2)), `curtain @ ${w}: someone didn't step up`);
+    // Point at each group and move away: a spotlight comes up, and nobody ever drops out of sight.
+    for (const g of ['bermuda', 'christmas', 'lesmis', 'you', 'eve']) {
+      await page.hover(`.g-${g} .label`); await page.waitForTimeout(450);
+      want(await page.evaluate((g) => !matchMedia('(hover: hover)').matches || Number(getComputedStyle(document.querySelector(`.g-${g}`), '::before').scale) > .9, g), `line @ ${w}: no spotlight on ${g}`);
+      await page.mouse.move(2, 2);
+      const least = await page.evaluate(() => new Promise((done) => {
+        let least = 1; const from = performance.now();
+        const look = () => { for (const e of document.querySelectorAll('.line .cast > *')) { const c = e.parentElement.getBoundingClientRect(), b = e.getBoundingClientRect(); least = Math.min(least, (c.bottom - b.top) / b.height); } performance.now() - from < 900 ? requestAnimationFrame(look) : done(least); };
+        look();
+      }));
+      want(least > .9, `line @ ${w}: someone drops out of sight after pointing at ${g}`);
+    }
     await page.click('.menu a[href="/visit/"]'); await page.waitForURL('**/visit/'); await page.click('.brand'); await page.waitForURL(base + '/');
     want(!await curtain(), `curtain @ ${w}: closes again on the way back`);
     // The spot is on the page you're on, and moves to the link you point at.

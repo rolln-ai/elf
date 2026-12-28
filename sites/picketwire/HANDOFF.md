@@ -42,6 +42,8 @@ It appears on the home page and on See a show with a Get tickets button. It come
 
 The red header is drawn in `src/styles/site.css` (look for "The curtain's top edge"). The opening on the home page is in the same file, under "The curtain opens". `public/js/curtain.js` keeps it open for people coming back from another page. To turn the opening off, delete the `curtain` line in `src/pages/index.astro`.
 
+Point at anyone in the lineup and a spotlight comes up behind them. That's in the same file, under "Point at someone".
+
 The three production photos on the home page are in `src/pages/index.astro`, under "On our stage". The three newest posts appear there by themselves.
 
 ## Edit the rest

@@ -19,6 +19,8 @@ const OUT = join(HERE, 'dist');
 const BRANCH = process.env.DAY_BRANCH || 'main';
 
 const ROSTER = [
+  { key: 'astra-3', model: 'GPT-6.3 Astra', round: 3 },
+  { key: 'opus-3', model: 'Claude Opus 5.6', round: 3 },
   { key: 'astra-2', model: 'GPT-6.3 Astra', round: 2 },
   { key: 'opus-2', model: 'Claude Opus 5.6', round: 2 },
   { key: 'opus', model: 'Claude Opus 5.6' },
@@ -159,7 +161,7 @@ const html = `<!doctype html>
 <header>
   <p class="kicker">Elf Days, Day 28, December 28, 2026</p>
   <h1>Picketwire Players: homepage concepts</h1>
-  <p>Round 1's concepts shared one skeleton, so they felt alike. Round 2 bans that skeleton and starts from two different kinds of page. Both rounds are working prototypes of the homepage only, built from Picketwire's own facts and photos, and each has to make it plain how to see a show, get on stage or behind it, and become a Patron.</p>
+  <p>Round 1's concepts shared one skeleton, so they felt alike. Round 2 banned that skeleton and was different but hard to use, so it was reworked. Round 3 starts over with two pages meant to be different, easy, and inviting from the start. All of them are working prototypes of the homepage only, built from Picketwire's own facts and photos, and each has to make it plain how to see a show, get on stage or behind it, and become a Patron.</p>
   ${(NOTES.intro || []).map((p) => `<p>${p}</p>`).join('\n  ')}
   <p>Live site today: <a href="https://www.picketwireplayers.org/">picketwireplayers.org</a>. Brief: <a href="https://github.com/rolln-ai/elf/blob/${BRANCH}/sites/picketwire/docs/brief.md">sites/picketwire/docs/brief.md</a>.</p>
   <div class="before">
@@ -168,6 +170,8 @@ const html = `<!doctype html>
   </div>
 </header>
 <main>
+<h2 class="round">Round 3: different, easy, and inviting</h2>
+${cards.filter((c) => c.round === 3).map(card).join('\n')}
 <h2 class="round">Round 2: a different kind of page</h2>
 ${cards.filter((c) => c.round === 2).map(card).join('\n')}
 <h2 class="round">Round 1: this morning's four</h2>

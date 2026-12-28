@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Top from '../components/Top.astro';
+import { posts, day } from '../lib/content';
+const all = await posts();
+const years = [...new Set(all.map((p) => p.data.date.slice(0, 4)))];
+---
+<Base title="News" description="News from Picketwire Players in La Junta, from 2014 to today." menu="shows">
+  <Top title="News"><p>Auditions, openings, and everything else, from 2014 to today.</p></Top>
+  <div class="wrap sec years" data-verbatim>
+    {years.map((y) => (
+      <div class="year"><h2 class="y">{y}</h2><ul>{all.filter((p) => p.data.date.startsWith(y)).map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a><span>{day(p.data.date).replace(/, \d{4}$/, '')}</span></li>)}</ul></div>
+    ))}
+  </div>
+</Base>

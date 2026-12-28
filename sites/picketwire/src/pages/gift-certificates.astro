@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Top from '../components/Top.astro';
+import site from '../content/site.json';
+---
+<Base title="Gift certificates" description="Gift certificates for any Picketwire production. Shows are $18 a person." menu="shows" bow={false}>
+  <Top title="Gift certificates" cast={[['lamp', 694, 1018, 'A kneeling man gazes up at a glowing lamp shaped like a leg']]}>
+    <p>Shows are {site.price} per person, so we recommend values in {site.price} increments. This helps make sure that any remaining balance is not left unused.</p>
+    <div class="acts"><a class="btn" href={site.links.gift}>Buy a gift certificate</a><a class="link" href={`tel:${site.tel}`}>Call {site.phone}</a></div>
+  </Top>
+  <div class="wrap sec">
+    <section class="split"><h2>Using one</h2><p>Gift certificates are usable for any Picketwire production unless otherwise stated. They are not redeemable for cash.</p></section>
+  </div>
+</Base>

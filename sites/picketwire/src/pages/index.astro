@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Line from '../components/Line.astro';
+import Jobs from '../components/Jobs.astro';
+import Stairs from '../components/Stairs.astro';
+import Next from '../components/Next.astro';
+import site from '../content/site.json';
+---
+<Base title="Picketwire Players: community theatre in La Junta, Colorado" description="Picketwire Players is La Junta’s all-volunteer community theatre, on stage since 1968.">
+  <section class="wall">
+    <div class="wrap hello">
+      <h1>New faces are always welcome</h1>
+      <p>Picketwire Players is La Junta’s all-volunteer community theatre, on stage since 1968.</p>
+    </div>
+    <Line />
+  </section>
+
+  <section class="sec wrap duo" aria-labelledby="h-shows">
+    <div class="stack">
+      <h2 id="h-shows">See a show</h2>
+      <Next />
+      <p>Tickets are {site.price}, and a gift certificate works for any Picketwire production.</p>
+      <div class="acts"><a class="btn" href="/gift-certificates/">Give a gift certificate</a><a class="link" href="/awards/">About the Mickie Awards</a></div>
+    </div>
+    <div class="stand"><img src="/cast/inn-s.webp" width="477" height="520" alt="A woman in a kerchief gasps beside an innkeeper in an apron and a man in rags" loading="lazy"></div>
+  </section>
+
+  <section class="sec after wrap" aria-labelledby="h-join">
+    <div class="stack">
+      <h2 id="h-join">Get involved</h2>
+      <p>Previous theater experience not required. Pick what you’d like to do, and we’ll start the email.</p>
+    </div>
+    <Jobs />
+  </section>
+
+  <section class="sec red give" aria-labelledby="h-give">
+    <div class="wrap">
+      <div class="stack">
+        <h2 id="h-give">Become a Patron</h2>
+        <p>Yearly gifts help keep the theatre open. <span data-level aria-live="polite">Bronze is $20 to $49 a year.</span></p>
+        <div class="acts"><a class="btn" data-give href={site.links.donate}>Give online</a><a class="link" href="/patron/">Other ways to give</a></div>
+      </div>
+      <Stairs />
+    </div>
+  </section>
+
+  <section class="sec wrap duo flip" aria-labelledby="h-visit">
+    <div class="stack">
+      <h2 id="h-visit">Visit</h2>
+      <p>{site.street}, {site.city}. The main floor is accessible to all patrons, with four wheelchair seats.</p>
+      <div class="acts"><a class="btn" href={site.links.directions}>Get directions</a><a class="link" href="/visit/">Times, seats, and box office</a></div>
+    </div>
+    <div class="stand"><img src="/cast/house.webp" width="837" height="572" alt="The brick front of the Picketwire Center, with its name lettered in the arch over the doors" loading="lazy"></div>
+  </section>
+</Base>

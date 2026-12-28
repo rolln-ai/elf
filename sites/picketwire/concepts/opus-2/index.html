@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Picketwire Players, La Junta’s community theatre since 1968</title>
+<meta name="description" content="Picketwire Players is La Junta’s all-volunteer community theatre, on stage since 1968. See a show, get on stage or behind it, or become a Patron.">
+<meta name="theme-color" content="#FF5FB0">
+<link rel="icon" href="assets/picketwire-badge.webp" type="image/webp">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#tickets">Skip past the show titles</a>
+<nav class="bar" aria-label="Main">
+  <a href="#shows">Past shows</a>
+  <a href="#tickets">Tickets</a>
+  <a href="#join">Get involved</a>
+  <a href="#give">Become a Patron</a>
+  <a href="#visit">Visit</a>
+</nav>
+
+<main>
+<section id="shows" aria-labelledby="h-shows">
+  <h1 id="h-shows">Picketwire Players is La Junta’s all-volunteer community theatre, on stage since 1968.</h1>
+  <form class="find" id="find" hidden>
+    <p class="how" id="how"><b>Press any title</b> to see when it ran and what it was.</p>
+    <div class="chips" role="group" aria-label="Choose which shows to see">
+      <button type="button" data-era="all" aria-pressed="true">All 80</button>
+      <button type="button" data-era="photos" aria-pressed="false">With photos</button>
+      <button type="button" data-era="2020" aria-pressed="false">2020 to 2026</button>
+      <button type="button" data-era="2014" aria-pressed="false">2014 to 2019</button>
+      <button type="button" data-era="2000" aria-pressed="false">2000 to 2013</button>
+      <button type="button" data-era="1968" aria-pressed="false">1968 to 1999</button>
+      <button type="button" data-era="unknown" aria-pressed="false">Year unknown</button>
+    </div>
+    <label class="search"><span>Find a show</span><input type="search" id="q" autocomplete="off" placeholder="Type a title" enterkeyhint="search"></label>
+    <p class="count" id="count" role="status"></p>
+  </form>
+  <ul class="wall" id="wall"><li class="plain">Turn on JavaScript to browse 80 past shows, or read <a href="https://www.picketwireplayers.org/history/">Picketwire’s history</a>.</li></ul>
+  <p class="after">These are the titles we could find in Picketwire’s own pages. They counted 169 productions through December 2023.</p>
+</section>
+
+<section id="tickets" aria-labelledby="h-tickets">
+  <h2 id="h-tickets">Tickets</h2>
+  <div class="two">
+    <div>
+      <p class="big">Nothing is on sale yet. The 2027 season is still to be announced.</p>
+      <p data-until="2027-01-31T00:00:00-07:00">Next on the calendar: the Annual Meeting &amp; Mickie Awards, January 30, 2027 at 6:00 PM.</p>
+      <p>Picketwire puts on four shows a year, in spring, summer, fall, and winter. When sales open, choose your seats online or call the box office.</p>
+      <p class="acts"><a class="go" href="https://www.picketwireplayers.org/tickets/">Check for tickets</a> <a class="go alt" href="tel:+17193848320">Call 719-384-8320</a></p>
+    </div>
+    <div class="box">
+      <h3>Give a gift certificate</h3>
+      <p>Good for any Picketwire production. Tickets are $18 each.</p>
+      <div class="step" id="seats" hidden>
+        <button type="button" data-d="-1" aria-label="One ticket fewer">−</button>
+        <output aria-live="polite"><b id="n">2 tickets</b> <span id="sum">$36</span></output>
+        <button type="button" data-d="1" aria-label="One ticket more">+</button>
+      </div>
+      <p class="acts"><a class="go" href="https://www.picketwireplayers.org/gift-certificates/">Buy a gift certificate</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="join" aria-labelledby="h-join">
+  <h2 id="h-join">Get involved</h2>
+  <p class="big">No experience needed, and no membership dues. What would you like to do?</p>
+  <div class="chips jobs" id="jobs" role="group" aria-label="Jobs Picketwire is always looking for"></div>
+  <noscript><p>Picketwire is always looking for directors, musicians, singers, dancers, stage managers, technicians, tailors, sewers, set designers, carpenters, painters, box office and house managers, publicists, and photographers.</p></noscript>
+  <p class="picked" id="picked" role="status">Pick as many as you like, or just call.</p>
+  <p class="acts"><a class="go" id="mail" href="mailto:info@picketwireplayers.org">Email Picketwire</a> <a class="go alt" href="tel:+17193848320">Call 719-384-8320</a> <a class="more" href="https://www.picketwireplayers.org/get-involved/">More about joining</a></p>
+  <p>You can also just show up at any audition.</p>
+</section>
+
+<section id="give" aria-labelledby="h-give">
+  <h2 id="h-give">Become a Patron</h2>
+  <p class="big">A yearly gift keeps the theatre open. Pick a level.</p>
+  <div class="chips levels" id="levels" role="group" aria-label="Patron levels">
+    <button type="button" data-r="$20 to $49" aria-pressed="true">Bronze</button>
+    <button type="button" data-r="$50 to $99" aria-pressed="false">Silver</button>
+    <button type="button" data-r="$100 to $249" aria-pressed="false">Gold</button>
+    <button type="button" data-r="$250 to $499" aria-pressed="false">Diamond</button>
+    <button type="button" data-r="$500 and up" aria-pressed="false">Platinum</button>
+  </div>
+  <p class="amount" id="amount" role="status"><b>Bronze</b> is $20 to $49 a year.</p>
+  <p class="acts"><a class="go" href="https://www.picketwireplayers.org/donate/">Give online</a> <a class="more" href="https://www.picketwireplayers.org/patron/">About the levels</a></p>
+  <p>Or mail a check to Picketwire Players, P.O. Box 912, La Junta, CO 81050.</p>
+</section>
+
+<section id="visit" aria-labelledby="h-visit">
+  <h2 id="h-visit">Visit</h2>
+  <p class="big">802 San Juan Ave, La Junta, CO 81050</p>
+  <p class="acts"><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=802+San+Juan+Ave,+La+Junta,+CO+81050">Get directions</a> <a class="go alt" href="tel:+17193848320">Call 719-384-8320</a></p>
+  <div class="faq">
+    <details><summary>When is the box office open?</summary><p>5:30 to 7:00 PM, Monday through Friday, for one week before opening night.</p></details>
+    <details><summary>Is it accessible?</summary><p>The main floor is, with four wheelchair seats. The balcony has stairs and no elevator. Tell the box office what you need when you book. <a href="https://www.picketwireplayers.org/seating-chart/">See the seating chart</a></p></details>
+    <details><summary>Can I bring children?</summary><p>There’s no strict age rule, but many shows aren’t meant for young children. The box office can tell you about each one. Every child needs a ticket.</p></details>
+    <details><summary>Can I rent a costume?</summary><p>Yes. The costume house is half a block long. <a href="https://www.picketwireplayers.org/costume-shop/">See the costume shop</a></p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="assets/picketwire-badge.webp" width="112" height="118" alt="Picketwire Players logo">
+  <p><b>Picketwire Center for Performing and Visual Arts</b><br><a href="mailto:info@picketwireplayers.org">info@picketwireplayers.org</a> <a href="https://www.facebook.com/picketwire.center">Facebook</a> <a href="https://www.picketwireplayers.org/history/">History</a><br><a href="https://elf.rolln.ai/">A volunteer-built concept for the Picketwire Players, not their official site.</a></p>
+</footer>
+
+<dialog id="show" aria-labelledby="s-title">
+  <div class="pic" id="s-pic"><img id="s-img" alt=""><div class="thumbs" id="s-thumbs"></div></div>
+  <div class="info">
+    <button type="button" class="close" id="s-close">Close</button>
+    <p class="when" id="s-when"></p>
+    <h2 id="s-title" tabindex="-1"></h2>
+    <p id="s-fact"></p>
+    <p><a class="more" id="s-link">See it on Picketwire’s site</a></p>
+    <div class="turn"><button type="button" id="s-prev"><span>Earlier</span><b></b></button><button type="button" id="s-next"><span>Later</span><b></b></button></div>
+  </div>
+</dialog>
+</body>
+</html>

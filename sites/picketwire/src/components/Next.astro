@@ -1,0 +1,15 @@
+---
+// What's on. Fill in src/content/season.json and each show appears here until its last night has passed.
+import site from '../content/site.json';
+import season from '../content/season.json';
+type Show = { title: string; dates: string; until: string; about?: string; tickets?: string };
+const next = season.next as Show[];
+---
+{next.map((s) => (
+  <div class="stack" data-until={s.until} data-show>
+    <p><b>{s.title}</b><br>{s.dates}</p>
+    {s.about && <p>{s.about}</p>}
+    <div class="acts"><a class="btn" href={s.tickets || site.links.tickets}>Get tickets<span class="sr"> for {s.title}</span></a></div>
+  </div>
+))}
+<div class="stack" data-quiet hidden={next.length > 0}><p>{season.quiet}{season.soon && <span data-until={season.soon.until}> {season.soon.text}</span>}</p><slot /></div>

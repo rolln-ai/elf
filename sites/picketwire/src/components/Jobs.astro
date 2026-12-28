@@ -1,0 +1,26 @@
+---
+import site from '../content/site.json';
+// Picketwire's own list, from /get-involved/.
+const JOBS = ['Directors', 'Musical directors', 'Orchestra musicians', 'Rehearsal pianists', 'Singers', 'Stage managers', 'Backstage technicians', 'Choreographers', 'Dancers', 'Costume coordinators', 'Tailors', 'Sewers', 'Set designers', 'Carpenters', 'Painters', 'Lighting technicians', 'Sound technicians', 'Box office managers', 'House managers', 'Publicists', 'Photographers'];
+const mail = `mailto:${site.email}?subject=${encodeURIComponent('I’d like to get involved')}&body=${encodeURIComponent('Hello,\n\nI’d like to get involved at Picketwire.\n\nMy name:\nHow to reach me:\n')}`;
+---
+<form class="jobs" data-jobs data-email={site.email}>
+  <fieldset>
+    <legend>Picketwire Players are always looking for:</legend>
+    <div class="pick">
+      {JOBS.map((job) => <label><input type="checkbox" name="job" value={job.toLowerCase()}><span>{job}</span></label>)}
+    </div>
+  </fieldset>
+  <div class="hang">
+    <img class="l" src="/cast/hammerL-s.webp" width="194" height="520" alt="A bearded man in a green shirt swings a sledgehammer at the sign" loading="lazy">
+    <div class="sign">
+      <p aria-live="polite" data-sign>Put me to work.</p>
+      <div class="acts">
+        <a class="btn" data-mail href={mail}>Email Picketwire</a>
+        <button class="link" type="button" data-clear hidden>Start over</button>
+      </div>
+    </div>
+    <img class="r" src="/cast/hammerR-s.webp" width="219" height="520" alt="A man in a navy shirt and cap hammers the other side" loading="lazy">
+  </div>
+  <a class="btn bar" data-bar href={mail} hidden>Email Picketwire</a>
+</form>

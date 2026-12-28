@@ -1,0 +1,97 @@
+---
+import site from '../content/site.json';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The color of the wall behind the menu and the top of the page. */
+  wall?: string;
+  noindex?: boolean;
+  /** The company in the footer. Off on short pages. */
+  bow?: boolean;
+  /** Which of the four menu items this page belongs to. */
+  menu?: 'shows' | 'join' | 'give' | 'visit';
+}
+const { title, description, wall, noindex = false, menu, bow = true } = Astro.props;
+const indexable = process.env.INDEXABLE === '1';
+const origin = (process.env.SITE_URL || 'https://picketwire.elf.rolln.ai').replace(/\/$/, '');
+const path = Astro.url.pathname;
+const full = title.includes('Picketwire Players') ? title : `${title} | Picketwire Players`;
+const og = `${origin}/og.jpg`;
+const ogAlt = 'New faces are always welcome. Picketwire Players, La Junta, Colorado, with cast members from four shows standing in a line.';
+const MENU = [['shows', 'See a show', '/shows/'], ['join', 'Get involved', '/get-involved/'], ['give', 'Become a Patron', '/patron/'], ['visit', 'Visit', '/visit/']];
+const FOOT: [string, [string, string][]][] = [
+  ['Shows', [['See a show', '/shows/'], ['Gift certificates', '/gift-certificates/'], ['Box office policies', '/faq/'], ['News', '/news/']]],
+  ['Take part', [['Get involved', '/get-involved/'], ['Committees and board', '/committees/'], ['Classes', '/education/'], ['Costume shop', '/costume-shop/']]],
+  ['About', [['Visit', '/visit/'], ['History', '/history/'], ['Mickie Awards', '/awards/'], ['Become a Patron', '/patron/']]],
+];
+const ld = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'TheaterGroup', name: 'Picketwire Players', url: origin, foundingDate: '1968', telephone: `+1-${site.phone}`, email: site.email,
+  address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: 'La Junta', addressRegion: 'CO', postalCode: '81050', addressCountry: 'US' }, sameAs: [site.links.facebook],
+}).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en" style={wall ? `--wall:${wall}` : undefined}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {(!indexable || noindex) && <meta name="robots" content="noindex, nofollow">}
+  <title>{full}</title>
+  <meta name="description" content={description}>
+  {!noindex && <link rel="canonical" href={`${origin}${path}`}>}
+  <meta name="theme-color" content={wall || '#ffc61a'}>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Picketwire Players">
+  <meta property="og:title" content={full}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content={og}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={ogAlt}>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script is:inline src="/js/site.js" defer></script>
+  <script is:inline type="application/ld+json" set:html={ld} />
+</head>
+<body>
+  <a class="skip btn" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/images/badge.webp" width="160" height="169" alt="">Picketwire Players</a>
+      <nav class="menu" aria-label="Main">
+        {MENU.map(([key, text, href]) => <a href={href} aria-current={path === href ? 'page' : menu === key ? 'true' : undefined}>{text}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><slot /></main>
+  <footer class="foot">
+    {bow && <div class="bow"><img src="/cast/company.webp" width="2000" height="973" alt="A company in aprons and head scarves, with a man in a black coat, looks out from the stage" loading="lazy"></div>}
+    <div class="wide">
+      <div class="wrap">
+        <div class="cols">
+          <div class="stack">
+            <p><b>Picketwire Center for Performing and Visual Arts</b><br>{site.street}<br>{site.city}</p>
+            <ul>
+              <li><a href={`tel:${site.tel}`}>{site.phone}</a></li>
+              <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li><a href={site.links.facebook}>Facebook</a></li>
+            </ul>
+          </div>
+          {FOOT.map(([head, links]) => (
+            <nav aria-label={head}>
+              <b>{head}</b>
+              <ul>{links.map(([text, href]) => <li><a href={href}>{text}</a></li>)}</ul>
+            </nav>
+          ))}
+        </div>
+        <div class="note small">
+          {!indexable && <p>This is a volunteer-built rebuild of Picketwire’s website, not their official site (<a href={site.links.official}>picketwireplayers.org</a>). The code is open source on <a href={site.demo.repo}>GitHub</a>, and I’m happy to help refine it at <a href={`mailto:${site.demo.email}`}>{site.demo.email}</a>. <a href={site.demo.hub}>See the other Colorado nonprofit sites in this series.</a></p>}
+          <p><a class="link" href="/privacy-policy/">Privacy</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

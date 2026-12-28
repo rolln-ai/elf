@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Top from '../components/Top.astro';
+import site from '../content/site.json';
+// Picketwire's words, from /faq/ and /box-office-policies/.
+const Q: [string, string][] = [
+  ['Refunds', 'There are no refunds or exchanges on any performance unless a performance is cancelled.'],
+  ['Bad weather', 'If a performance goes on even though the weather is poor, the Picketwire Center is not required to provide a refund. If a performance is cancelled, refunds or exchanges into other performances will be offered. The Theatre will make every effort to notify you in case of a cancellation.'],
+  ['Arriving late', 'Late seating can be disruptive to the performer and to the audience. Latecomers will be seated at the discretion of the artist and the Picketwire Center staff. Patrons arriving late for a performance may be required to stand outside the Hall or sit in a pre-designated area of the theatre until intermission or until an appropriate break allows seating without disruption to the performance.'],
+  ['Lost tickets', 'The Box Office can reprint your tickets provided you can verify that you have purchased them.'],
+  ['Tickets by mail', 'Picketwire reserves the right to change Mail delivery method to Will Call Pickup on tickets at our discretion requiring patrons to pick up tickets at Will Call. Tickets changed from Mail to Will Call Pickup must be picked up at the venue with valid Photo ID.'],
+  ['Cameras and phones', 'Cameras and other recording devices are strictly prohibited and may be removed by the Theatre at its discretion. Please silence cell phones prior to entering the Theatre.'],
+  ['Children on laps', 'Any person entering the Theatre must be ticketed. Children may sit on parents’ laps but they must be accounted for with a ticket.'],
+  ['Is a show right for my child?', 'While we do not have a strict policy on whether or not a child should attend a performance, please note that many of our events are not appropriate for young children. Most comedy shows include language and content for mature audiences only. Also, we do not recommend that anyone under the age of 3 or 4 attend performances, unless that performance is specifically geared toward that age range. The Box Office can help to determine if a performance is appropriate for your child.'],
+  ['Groups', 'Groups of 10 or more can save, depending upon seat location and group size. Some performances do not have group discounts or cannot be combined with other discounts. Ask the Box Office about Group Sales.'],
+  ['Wheelchairs and stairs', 'The main floor section is accessible to all patrons. The balcony is not accessible by wheelchair. There is no elevator to the second floor. If you need special seating arrangements, please advise our box office representatives at the time of purchase.'],
+];
+---
+<Base title="Box office policies" description="Refunds, weather, late seating, children, groups, and access at the Picketwire Center box office." menu="shows">
+  <Top title="Box office policies">
+    <p>The box office is open 5:30 to 7:00 PM, Monday through Friday, one week before opening night of each show. Online sales typically open Monday, one week before opening night.</p>
+    <div class="acts"><a class="btn" href={`tel:${site.tel}`}>Call {site.phone}</a></div>
+  </Top>
+  <div class="wrap sec">
+    <div class="split"><h2>Questions</h2><dl class="rows" data-verbatim>{Q.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl></div>
+  </div>
+</Base>

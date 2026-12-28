@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Top from '../components/Top.astro';
+import site from '../content/site.json';
+import { posts, day } from '../lib/content';
+const news = (await posts()).filter((p) => /mickie|annual-meeting/.test(p.id)).slice(0, 8);
+---
+<Base title="Mickie Awards" description="Picketwire’s yearly awards night, named for founder Mickie Miller-Knight, with the annual meeting." menu="shows">
+  <Top title="Mickie Awards" cast={[['trio', 1328, 1200, 'A man in a top hat, a woman crouched on the floor, and a figure in a cape']]}>
+    <p data-until="2027-01-31T00:00:00-07:00"><b>Next: January 30, 2027.</b> Social hour at 6:00 PM, annual meeting at 7:00 PM, and the awards right after, at {site.street}. The 2027 season will be announced that night.</p>
+    <p>During the awards show, scenes or songs from each play are presented to highlight the year’s productions.</p>
+    <div class="acts"><a class="btn" href="/founder-mickie-miller-knight/">Meet Mickie Miller-Knight</a></div>
+  </Top>
+  <div class="wrap sec">
+    <section class="split"><h2>The awards</h2><p>Best Director, Best Actor, Best Actress, Best Supporting Actor, Best Supporting Actress, Best Technician (Ken Schroll Tech Award), and the June Miles Spirit and Dedication Award.</p></section>
+    <section class="split"><h2>Past winners</h2><p>Every year’s winners are on <a href="https://www.picketwireplayers.org/awards/">Picketwire’s own awards page</a>.</p></section>
+    <section class="split"><h2>News</h2><ul class="prose-list" data-verbatim>{news.map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a><br><span class="small">{day(p.data.date)}</span></li>)}</ul></section>
+  </div>
+</Base>

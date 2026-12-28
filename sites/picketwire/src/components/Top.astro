@@ -1,0 +1,20 @@
+---
+import Photo from './Photo.astro';
+// The top of every inner page: its name, one or two sentences, one action, and sometimes someone standing by.
+interface Props { title: string; theirs?: boolean; long?: boolean; cast?: [string, number, number, string][]; names?: string; photo?: { name: string; alt: string; w: number; h: number } }
+const { title, theirs = false, long = false, cast = [], names, photo } = Astro.props;
+---
+<section class="wall lead">
+  <div class:list={['wrap', (cast.length > 0 || photo) && 'lead-cast']}>
+    <div class="lead-words stack">
+      <h1 class={long ? 'long' : undefined} data-verbatim={theirs || undefined}>{title}</h1>
+      <slot />
+    </div>
+    {cast.length > 0 && (
+      <div class:list={['lead-people', cast.length === 1 && cast[0][1] / cast[0][2] > 1.2 && 'broad']}>
+        {cast.map(([src, w, h, alt], i) => <img src={`/cast/${src}.webp`} width={w} height={h} alt={alt} style={names ? `view-transition-name:cast-${names}${cast.length > 1 && names === 'les-miserables' && i === 0 ? '-2' : i === 1 && names !== 'les-miserables' ? '-2' : ''}` : undefined}>)}
+      </div>
+    )}
+    {photo && <div class:list={['lead-photo', photo.h > photo.w && 'tall']}><Photo name={photo.name} alt={photo.alt} eager sizes="(min-width: 760px) 45vw, 90vw" /></div>}
+  </div>
+</section>

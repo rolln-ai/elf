@@ -12,8 +12,8 @@ const FACES: [string, string][] = [
   ['portrait-by-the-mantel-07', 'A person with a gray beard smiles by a wooden mantel'],
 ];
 ---
-<Base title="Get involved" description="New faces are always welcome at Picketwire Players. Previous theater experience not required. Pick a job, and we’ll write the email." menu="join">
-  <Top title="Get involved">
+<Base title="Get involved" description="New faces are always welcome at Picketwire Players. Previous theater experience not required. Pick a job, and we’ll start the email." menu="join">
+  <Top title="Get involved" cast={[['readers', 723, 420, 'Four people stand with their scripts, seen from behind']]}>
     <p>Previous theater experience not required. New faces are always welcome. To volunteer, contact the box office or just show up at any audition.</p>
   </Top>
   <div class="wrap sec">
@@ -21,9 +21,11 @@ const FACES: [string, string][] = [
       <h2 id="h-jobs">What would you like to do?</h2>
       <Jobs />
     </section>
+    <div class="full">
+      <section class="split"><h2>Auditions</h2><p><span data-until="2027-01-31T00:00:00-07:00">Dates for 2027 will follow the season announcement on January 30.</span> Questions? Call <a href={`tel:${site.tel}`}>{site.phone}</a>.</p></section>
+    </div>
     <div class="faces full">{FACES.map(([name, alt]) => <Photo name={name} alt={alt} sizes="(min-width: 760px) 18vw, 45vw" />)}</div>
     <div class="full">
-      <section class="split"><h2>Auditions</h2><p>Dates for the 2027 season are still to be announced. Questions? Call <a href={`tel:${site.tel}`}>{site.phone}</a>.</p></section>
       <section class="split"><h2>Membership</h2><p>There are no membership dues. Bylaws specify the only requirement for membership is “willingness to work.” Anyone whose name has appeared in a program of a Picketwire Players production during the preceding three years is considered to be an “active” member, eligible to vote.</p></section>
       <section class="split"><h2>More ways in</h2><ul class="prose-list"><li><a href="/committees/">Serve on a committee, or the board</a></li><li><a href="/costume-shop/">Give clothes, costumes, and fabric</a></li><li><a href="/education/">Take a class</a></li></ul></section>
     </div>

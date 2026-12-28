@@ -8,16 +8,18 @@ interface Props {
   /** The color of the wall behind the menu and the top of the page. */
   wall?: string;
   noindex?: boolean;
+  /** The company in the footer. Off on short pages. */
+  bow?: boolean;
   /** Which of the four menu items this page belongs to. */
   menu?: 'shows' | 'join' | 'give' | 'visit';
 }
-const { title, description, wall, noindex = false, menu } = Astro.props;
+const { title, description, wall, noindex = false, menu, bow = true } = Astro.props;
 const indexable = process.env.INDEXABLE === '1';
 const origin = (process.env.SITE_URL || 'https://picketwire.elf.rolln.ai').replace(/\/$/, '');
 const path = Astro.url.pathname;
 const full = title.includes('Picketwire Players') ? title : `${title} | Picketwire Players`;
 const og = `${origin}/og.jpg`;
-const ogAlt = 'New faces are always welcome. Picketwire Players, La Junta, Colorado, with cast members from five shows standing in a line.';
+const ogAlt = 'New faces are always welcome. Picketwire Players, La Junta, Colorado, with cast members from four shows standing in a line.';
 const MENU = [['shows', 'See a show', '/shows/'], ['join', 'Get involved', '/get-involved/'], ['give', 'Become a Patron', '/patron/'], ['visit', 'Visit', '/visit/']];
 const FOOT: [string, [string, string][]][] = [
   ['Shows', [['See a show', '/shows/'], ['Gift certificates', '/gift-certificates/'], ['Box office policies', '/faq/'], ['News', '/news/']]],
@@ -65,7 +67,7 @@ const ld = JSON.stringify({
   </header>
   <main id="main" tabindex="-1"><slot /></main>
   <footer class="foot">
-    <div class="bow"><img src="/cast/hands-s.webp" width="708" height="520" alt="Three singers hold hands across the stage, as they do at the end of a show" loading="lazy"></div>
+    {bow && <div class="bow"><img src="/cast/company.webp" width="2000" height="973" alt="A company in aprons and head scarves, with a man in a black coat, looks out from the stage" loading="lazy"></div>}
     <div class="wide">
       <div class="wrap">
         <div class="cols">

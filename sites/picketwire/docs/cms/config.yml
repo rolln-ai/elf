@@ -1,5 +1,6 @@
 # Decap CMS settings for Picketwire's own GitHub repository. Not active: see HANDOFF.md, "Turn on the editor".
-backend: { name: github, repo: OWNER/REPO, branch: main, auth_type: pkce, app_id: GITHUB_APP_CLIENT_ID }
+# base_url is a small sign-in function on Picketwire's own site. Without it, Decap sends people through another company.
+backend: { name: github, repo: OWNER/REPO, branch: main, base_url: "https://www.picketwireplayers.org", auth_endpoint: api/auth }
 publish_mode: editorial_workflow
 media_folder: public/images/uploads
 public_folder: /images/uploads
@@ -12,6 +13,13 @@ collections:
         file: src/content/season.json
         fields:
           - { name: quiet, label: What to say when nothing is on sale, widget: text }
+          - name: soon
+            label: News about what's next
+            widget: object
+            required: false
+            fields:
+              - { name: text, label: One sentence, widget: string }
+              - { name: until, label: When to take it down, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ" }
           - name: next
             label: Shows on sale
             widget: list

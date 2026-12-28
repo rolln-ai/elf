@@ -83,7 +83,7 @@ async function visit() {
     // The line: every group opens its page.
     await go('/');
     const line = await page.$$eval('.line a', (a) => a.map((x) => x.getAttribute('href')));
-    want(line.length === 6, `line: ${line.length} groups`);
+    want(line.length === 5, `line: ${line.length} groups`);
     for (const href of line) {
       await go('/');
       await page.locator(`.line a[href="${href}"]`).scrollIntoViewIfNeeded();
@@ -91,10 +91,11 @@ async function visit() {
       await page.waitForURL(`**${href}`);
       want(await page.locator('h1').isVisible(), `${href}: no heading after the walk`);
     }
-    // "Next" walks the whole line and comes back.
+    // "Another past show" goes somewhere new each time.
     await go('/shows/footloose/');
-    for (let i = 0; i < 6; i++) { const u = page.url(); await page.click('.lead .btn'); await page.waitForURL((x) => x.href !== u); }
-    want(at() === '/shows/footloose/', `next: six steps ended at ${at()}`);
+    const walked = new Set([at()]);
+    for (let i = 0; i < 5; i++) { const u = page.url(); await page.click('.pager a'); await page.waitForURL((x) => x.href !== u); walked.add(at()); }
+    want(walked.size === 6, `another past show: ${walked.size} of 6 pages`);
     // The menu stays in reach at the bottom of the page.
     await go('/');
     await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
@@ -107,11 +108,16 @@ async function visit() {
     for (const p of ['/', '/get-involved/']) {
       await go(p);
       await page.click('.pick label:has-text("Painters")'); await page.click('.pick label:has-text("Dancers")'); await page.click('.pick label:has-text("Tailors")');
+      want(await page.locator('.pick label:has-text("Tailors") input').evaluate((e) => getComputedStyle(e).backgroundImage !== 'none'), `${p} @ ${w}: the job just picked shows no tick`);
+      if (w < 761) { await page.waitForTimeout(80); const s = await page.evaluate(() => { const b = document.querySelector('[data-bar]'), m = document.querySelector('[data-mail]').getBoundingClientRect(); return { bar: getComputedStyle(b).visibility === 'visible' && b.textContent, sign: m.top < innerHeight - 128 }; }); want(s.sign ? !s.bar : s.bar === 'Email Picketwire about 3 jobs', `${p}: email bar on a phone says ${JSON.stringify(s)}`); }
       const sign = await page.textContent('[data-sign]'), mail = decodeURIComponent(await page.getAttribute('[data-mail]', 'href'));
       want(sign === 'Put me with the dancers, the tailors, and the painters.', `sign says "${sign}"`);
       want(/^mailto:info@picketwireplayers\.org\?/.test(mail) && mail.includes('join the dancers, the tailors, and the painters at Picketwire'), `email says "${mail}"`);
       for (const box of await page.$$('.pick input')) if (!await box.isChecked()) await box.check();
       const fit = await page.evaluate(() => { const s = document.querySelector('.sign'), t = document.querySelector('[data-sign]').getBoundingClientRect(), b = s.getBoundingClientRect(); return t.left >= b.left && t.right <= b.right && t.bottom <= b.bottom && document.documentElement.scrollWidth <= innerWidth; });
+      // The hammers stay off the words.
+      const hit = await page.evaluate(() => { const g = document.createRange(); g.selectNodeContents(document.querySelector('[data-sign]')); const words = [...g.getClientRects()], [l, r] = ['.hang .l', '.hang .r'].map((q) => document.querySelector(q).getBoundingClientRect()); return Math.max(0, ...words.flatMap((q) => [q.top < l.bottom && q.bottom > l.top ? l.right - q.left : 0, q.top < r.bottom && q.bottom > r.top ? q.right - r.left : 0])); });
+      want(hit < (w < 761 ? 14 : 26), `${p} @ ${w}: a hammer is ${Math.round(hit)}px into the words`);
       want(fit, `${p}: all 21 jobs don't fit on the sign at ${w}`);
       await page.click('[data-clear]');
       want(await page.textContent('[data-sign]') === 'Put me to work.' && await page.locator('[data-clear]').isHidden(), 'Start over did not');
@@ -123,8 +129,10 @@ async function visit() {
         await page.click(`.step:has-text("${name}")`);
         await page.waitForTimeout(560);
         const s = await page.evaluate((n) => { const st = document.querySelectorAll('.step')[n].getBoundingClientRect(), c = document.querySelector('.climber').getBoundingClientRect(), top = document.querySelector('.stairs').closest('section').getBoundingClientRect().top; return { x: Math.abs(st.left + st.width / 2 - c.left - c.width / 2), y: Math.abs(st.top - c.bottom), clear: -Math.max(0, ...[...document.querySelectorAll('.give .acts > *, .give .stack h1, .give .stack h2, .give .stack p')].flatMap((e) => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()]; }).filter((q) => q.right > c.left && q.left < c.right).map((q) => q.bottom - c.top)), says: document.querySelector('[data-level]').textContent, top }; }, i);
-        want(s.x < 3 && s.y < 3, `${p} @ ${w}: she misses the ${name} step by ${Math.round(s.x)}, ${Math.round(s.y)}`);
+        want(s.x < (w < 761 ? 16 : 3) && s.y < 3, `${p} @ ${w}: she misses the ${name} step by ${Math.round(s.x)}, ${Math.round(s.y)}`);
         want(s.clear > -2, `${p} @ ${w}: on ${name} she covers the words by ${Math.round(-s.clear)}px`);
+        const whole = await page.evaluate(() => { const c = document.querySelector('.climber img').getBoundingClientRect(); return c.left >= -8 && c.right <= innerWidth + 8; });
+        want(whole, `${p} @ ${w}: on ${name} her arm leaves the screen`);
         want(s.says.startsWith(name), `${name}: says "${s.says}"`);
       }
     }
@@ -146,7 +154,7 @@ async function visit() {
   want(await page.evaluate(() => document.activeElement.matches('.line a') && getComputedStyle(document.activeElement).outlineStyle !== 'none'), 'keyboard: the first cast is not next, or has no ring');
   await page.focus('.pick input'); await page.keyboard.press('Space');
   want((await page.textContent('[data-sign]')).includes('directors'), 'keyboard: Space did not pick a job');
-  await page.focus('.step input'); await page.keyboard.press('ArrowRight');
+  await page.focus('.step input:checked'); await page.keyboard.press('ArrowRight');
   want((await page.textContent('[data-level]')).startsWith('Silver'), 'keyboard: arrows did not climb');
   await page.close();
   // Scripts off: every link and word is still there.

@@ -39,6 +39,8 @@ const MOVED = {
   '/latest-news-2/': ['/news/', 'The news list'],
   '/hunt-for-the-missing-diamond/': ['/the-hunt-is-on/', 'The hunt is over. This is the news post about it'],
   '/terms-and-conditions/': ['/privacy-policy/', 'Merged with the privacy policy'],
+  // Five posts, one for each lead. Their names are left out here.
+  '/meet-the-cast-of-next-to-normal-:who/': ['/shows/next-to-normal/', 'Five posts about the cast, one pattern'],
   '/feed/': ['/news/', 'The news list'],
   '/101-in-the-shade/': ['/shows/', 'Every show is listed there'],
   '/flagallery/les-miserables/': ['/shows/les-miserables/', 'The photos are on the show’s page'],
@@ -64,6 +66,7 @@ const [head, ...lines] = fs.readFileSync(CSV, 'utf8').trim().split(/\r?\n/);
 const rows = lines.map((line) => {
   const [old, , , type, title] = parse(line);
   const slug = old.replace(/^\/|\/$/g, '');
+  if (MOVED[old] && kept.has(old)) { console.error(`redirects: a post or page can't take the moved address ${old}`); process.exit(1); }
   if (kept.has(old)) return [old, 'kept', old, type, title, 'Same address'];
   if (GONE[old]) return [old, '410', '', type, title, GONE[old]];
   const to = MOVED[old] || (held[slug] && [held[slug], held[slug].startsWith('/shows/') && held[slug] !== '/shows/' ? 'Mostly a cast list. The show has a page' : 'Mostly a list of names']) || archive(old);
@@ -83,7 +86,7 @@ const kv = (a) => a.map(([key, value]) => ({ key, value }));
 fs.writeFileSync('routing.json', JSON.stringify({
   headers: [
     { source: '/(.*)', headers: kv(always) },
-    { source: '/(fonts|cast|photos|images)/(.*)', headers: kv([['Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400']]) },
+    { source: '/(fonts|cast|photos|images)/(.*)', headers: kv([['Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400']]) },
     // Preview hosts stay out of search even after cutover.
     { source: '/(.*)', has: [{ type: 'host', value: '(.*\\.)?(elf\\.rolln\\.ai|vercel\\.app)' }], headers: kv([['X-Robots-Tag', 'noindex, nofollow']]) },
   ],

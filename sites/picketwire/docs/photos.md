@@ -4,7 +4,7 @@ Every file in `photos/` is Picketwire's own, downloaded from its media library o
 
 ## Handle with care
 
-- **Young people.** `cast-first-rehearsal-young-company.jpg` is mostly children and teens; `stage-living-room-family.jpg`, `stage-crowd-on-steps.jpg`, `stage-violinist-in-spotlight.jpg`, and `parade-banner-group.jpg` include some. Picketwire publishes all of them. Never name, single out, or crop to one child, and never set text over a child's face.
+- **Young people.** `cast-first-rehearsal-young-company.jpg` is mostly children and teens; `stage-living-room-family.jpg`, `stage-crowd-on-steps.jpg`, and `parade-banner-group.jpg` include some. Picketwire publishes all of them. Never name, single out, or crop to one child, and never set text over a child's face.
 - **Name only the shows we can source.** The `stage-` photos dated 2014 are from Les Misérables (the site's own gallery is named for it), `cast-pirates-and-passengers-group.jpg` is the 2026 cast of Lost in the Bermuda Triangle, `stage-three-dancers-blue-light.jpg` is Footloose (2026), the two black and white photos are The Wisdom of Eve (2025), `cast-first-rehearsal-young-company.jpg` is Matilda the Musical (2022), and the leg-lamp and living-room photos are A Christmas Story (2019). Give the show and year if you caption a photo.
 - **Rights.** Don't use any show's logo or poster art. `posters-in-the-lobby.jpg` shows Matilda posters: a small photo of the lobby is fine, a crop of the artwork is not.
 - `stage-red-light-tableau.jpg` is a brothel scene. Fine small and low on the page, wrong for a first screen.
@@ -24,7 +24,7 @@ Every file in `photos/` is Picketwire's own, downloaded from its media library o
 
 ## More from the stage
 
-`stage-ensemble-blue-kerchiefs` (2560×1700, factory scene), `stage-crowd-on-steps` (2560×1700, crowded street scene), `stage-innkeepers-lamplight` (2560×1700, three people in warm light), `stage-tricorn-top-hat-trio` (2560×1700), `stage-singer-garden-gate` and `stage-singer-with-flower` (2560×1700, violet light, a woman at a rose gate), `stage-young-man-red-flag` (2560×1700, dark left side), `stage-woman-in-cap` (2560×1700, close), `stage-singer-white-apron-tall` (1700×2560, on black), `stage-red-light-tableau` (2560×1700, see above), `stage-window-shadow-tall` (1920×2560, a figure at a moonlit window, violet floor), `stage-bw-woman-with-book` (2560×2048, black and white, large black area at right), `stage-bw-two-women-seated` (2560×2048), `stage-living-room-family` (2560×1918), `stage-leg-lamp` (1008×1280), `stage-violinist-in-spotlight` (2560×1920; the slide behind reads "Picketwire's Got Talent, April 11-13, 2019").
+`stage-ensemble-blue-kerchiefs` (2560×1700, factory scene), `stage-crowd-on-steps` (2560×1700, crowded street scene), `stage-innkeepers-lamplight` (2560×1700, three people in warm light), `stage-tricorn-top-hat-trio` (2560×1700), `stage-singer-garden-gate` and `stage-singer-with-flower` (2560×1700, violet light, a woman at a rose gate), `stage-young-man-red-flag` (2560×1700, dark left side), `stage-woman-in-cap` (2560×1700, close), `stage-singer-white-apron-tall` (1700×2560, on black), `stage-red-light-tableau` (2560×1700, see above), `stage-window-shadow-tall` (1920×2560, a figure at a moonlit window, violet floor), `stage-bw-woman-with-book` (2560×2048, black and white, large black area at right), `stage-bw-two-women-seated` (2560×2048), `stage-living-room-family` (2560×1918), `stage-leg-lamp` (1008×1280).
 
 ## Making it: rehearsals, backstage, and front of house
 

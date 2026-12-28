@@ -33,7 +33,7 @@ for (let i = 0; i < rows.length; i += BATCH) {
   const chunk = rows.slice(i, i + BATCH);
   await Promise.all(
     chunk.map(async (r) => {
-      const url = `${BASE}${r.old_path}`;
+      const url = `${BASE}${r.old_path.replace(':who', 'someone')}`;
       const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
       const robots = (res.headers.get('x-robots-tag') || '').toLowerCase();
       if (robots.includes('noindex')) counts.noindex++;

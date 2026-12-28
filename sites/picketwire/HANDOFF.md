@@ -7,10 +7,10 @@ A volunteer-built rebuild of https://www.picketwireplayers.org/ for Elf Days, Da
 
 ## What changed
 
-- **It opens with people.** The first screen says "New faces are always welcome" over a line of cast members from five shows. Press a group, and the same people walk onto that show's page. The blank figure is you, and it opens Get involved.
+- **It opens with people.** The first screen says "New faces are always welcome" over a line of cast members from four shows. Press a group, and the same people walk onto that show's page. The blank figure is you, and it opens Get involved.
 - **Four things in the menu:** See a show, Get involved, Become a Patron, and Visit. On a phone they stay under your thumb.
 - **Pick a job, and it goes up on the sign.** The button opens an email to Picketwire that already says what you picked.
-- **A page for each of 48 shows since 2014,** with the story, dates, news, and photos.
+- **A page for each of 45 shows since 2014,** with the story, dates, news, and photos.
 - **One typeface (Anek Latin), four text sizes, four colors, and one spacing scale,** all at the top of `src/styles/site.css`. `pnpm check:browser` fails if a page uses a fifth size or a second typeface.
 
 ## Put the next show on the site
@@ -19,7 +19,8 @@ Edit `src/content/season.json`:
 
 ```json
 {
-  "quiet": "Nothing is on sale right now. ...",
+  "quiet": "Nothing is on sale right now.",
+  "soon": { "text": "The 2027 season will be announced on January 30, after the Mickie Awards.", "until": "2027-01-31T00:00:00-07:00" },
   "next": [
     {
       "title": "Name of the show",
@@ -32,7 +33,9 @@ Edit `src/content/season.json`:
 }
 ```
 
-It appears on the home page and on See a show with a Get tickets button. It comes down by itself after `until`, and the "quiet" words come back. `about` and `tickets` can be left out.
+It appears on the home page and on See a show with a Get tickets button. It comes down by itself after `until`, and the "quiet" words come back. `soon` is one sentence of news that also takes itself down. `soon`, `about`, and `tickets` can be left out.
+
+**On January 31, 2027:** announce the season here, and update Auditions on `src/pages/get-involved.astro`, Show times on `src/pages/visit.astro`, and the next date on `src/pages/awards.astro`.
 
 ## Edit the rest
 
@@ -46,7 +49,7 @@ It appears on the home page and on See a show with a Get tickets button. It come
 
 **Each year:** update the board, the awards night date in `src/pages/awards.astro` and `src/pages/shows/index.astro`, and the show times on `src/pages/visit.astro`.
 
-`scripts/import-content.mjs` built the shows and news once from Picketwire's old site. Don't run it again: it would undo later edits.
+The shows and news were copied once from Picketwire's old site on December 28, 2026. The copy isn't kept in this repository.
 
 ## Run it
 
@@ -94,7 +97,7 @@ The homepage concepts are a separate project, `elf-picketwire-concepts`, deploye
 
 ## Old addresses
 
-All 402 addresses found on the old site are in [docs/url-map.csv](docs/url-map.csv), decided in `scripts/redirects.mjs`. 164 stay where they were, 237 go straight to the page that replaced them, and 1 is gone. The live check is in [docs/redirect-check.md](docs/redirect-check.md). After cutover, run `node scripts/check-redirects.mjs https://www.picketwireplayers.org`.
+All 402 addresses found on the old site are covered in [docs/url-map.csv](docs/url-map.csv), decided in `scripts/redirects.mjs`. 164 stay where they were, 237 go straight to the page that replaced them, and 1 is gone. (Five posts about one cast share a single line, so the file has 398.) The live check is in [docs/redirect-check.md](docs/redirect-check.md). After cutover, run `node scripts/check-redirects.mjs https://www.picketwireplayers.org`.
 
 129 old posts aren't republished because they are mostly names, and some cast members are minors. Their addresses go to the show's page. They're listed in `src/content/held-posts.json`.
 
@@ -102,11 +105,12 @@ All 402 addresses found on the old site are in [docs/url-map.csv](docs/url-map.c
 
 Until this is done, edit the files on GitHub. [docs/cms/config.yml](docs/cms/config.yml) has Decap CMS settings for What's on and News.
 
-1. Copy `sites/picketwire/` into Picketwire's own GitHub repository, and connect the Vercel project to it so a saved change publishes.
+1. Copy only `src/`, `public/`, `scripts/`, the files in the top folder, `docs/url-map.csv`, and `docs/cms/` into Picketwire's own GitHub repository, without this repository's history. Connect the Vercel project to it so a saved change publishes.
 2. Create a GitHub App installed only on that repository, with read and write access to its contents and pull requests.
-3. Host a pinned copy of Decap CMS at `/admin/`, with a Content-Security-Policy of its own. Don't loosen the site-wide one.
-4. Protect the main branch, so a second person approves each change.
-5. News posts can hold raw HTML. Before more people can write posts, limit the allowed tags in `src/lib/content.ts`.
+3. Add a small sign-in function at `/api/auth` and `/api/callback` that keeps the App's secret on the server and checks `state`. Without it, Decap sends people through another company and asks for access to every repository they have.
+4. Host a pinned copy of Decap CMS at `/admin/`, with a Content-Security-Policy of its own. Don't loosen the site-wide one.
+5. Protect the main branch, so a second person has to approve each change.
+6. News posts can hold raw HTML. Before more people can write posts, keep only a list of allowed tags, as the last step in `tidy()` in `src/lib/content.ts`.
 
 ## Cutover to picketwireplayers.org
 
@@ -114,13 +118,15 @@ Only with Picketwire's written go-ahead.
 
 1. Keep a full backup of the WordPress site, including its media library.
 2. Settle the first table in [docs/suggested-edits.md](docs/suggested-edits.md), starting with permission from the people in the cut-outs.
-3. Move the participation list and past award winners here, because this site links to them on the old one. The build stops until those links change.
+3. The site links to the participation list and past award winners on the old site, so the build stops until that changes. Both may name people who were minors. Have Picketwire review them before moving them here, or remove the links. If the PDF moves to `public/`, also remove its line from `MOVED` in `scripts/redirects.mjs`.
 4. Attach `www.picketwireplayers.org` and `picketwireplayers.org` to the Vercel project. Change only the website records, and leave the email (MX) records alone.
 5. Set `SITE_URL=https://www.picketwireplayers.org` and `INDEXABLE=1`, then build and deploy. That removes the noindex and the preview note.
 6. Run the redirect check, then submit `/sitemap-index.xml` in Google Search Console.
+7. Delete the Vercel project `elf-picketwire-concepts`, which shows the same people's photos.
 
 ## Maintain it
 
-- **Photos:** add a JPEG to `docs/photos/`, name it in `scripts/photos.mjs`, and run `pnpm photos`. Cut-outs are made with `scripts/trim-cast.py`.
-- **Updates:** versions are pinned and the lockfile is committed. Run `pnpm audit` and `pnpm outdated` every few months.
+- **Photos:** add a JPEG to `docs/photos/`, name it in `scripts/photos.mjs`, and run `pnpm photos`. Cut-outs are made with `scripts/trim-cast.py` and `scripts/make-groups.py`.
+- **If someone asks to have a photo taken down,** remove it from `public/photos/`, `public/cast/`, `docs/photos/`, `docs/cutouts/`, and `concepts/`, check `public/og.jpg`, delete old deployments and the concepts project, and remember that Git keeps old versions.
+- **Updates:** versions are pinned and the lockfile is committed. Run `pnpm audit` and `pnpm outdated` every few months. On December 28, 2026, the audit listed problems in `tar`, `domutils`, and `css-what`. They come with the build tools and aren't on the live site. Update the parent packages when fixes are out.
 - **Backups:** the Git repository is the whole site.

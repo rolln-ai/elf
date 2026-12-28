@@ -1,6 +1,6 @@
 # Picketwire Players (La Junta, Colorado): shared brief for Day 28
 
-Crawled from https://www.picketwireplayers.org/ on December 28, 2026 (37 pages, 280 posts, 513 media items). Every fact below has its source. Exact page text is in `crawl/pages/*.md` and `crawl/posts/*.md`. Photos are in `photos/` and described in `photos.md`. Cast lists, cast profiles, donor lists, and personal phone numbers and emails were left out of the committed crawl on purpose (some cast members are minors); don't go looking for them.
+Crawled from https://www.picketwireplayers.org/ on December 28, 2026 (37 pages, 280 posts, 513 media items). Every fact below has its source. The page text we copied (`crawl/`) isn't kept in the repository. Photos are in `photos/` and described in `photos.md`. Cast lists, cast profiles, donor lists, and personal phone numbers and emails were left out of the committed crawl on purpose (some cast members are minors); don't go looking for them.
 
 ## 1. Who they are and why they exist, in their words
 

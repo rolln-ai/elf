@@ -5,7 +5,7 @@ import Next from '../../components/Next.astro';
 import site from '../../content/site.json';
 import { past, shows, mail } from '../../lib/content';
 const years = [...new Set(past.map((s) => s.year))];
-const early = shows.filter((s) => !s.page && s.year);
+const early = shows.filter((s) => !s.page && s.year && s.year < Math.min(...past.map((p) => p.year!)));
 ---
 <Base title="See a show" description="What’s on at the Picketwire Center in La Junta, how to get tickets, and every show since 2014." menu="shows">
   <Top title="See a show" cast={[['inn', 1101, 1200, 'A woman in a kerchief gasps beside an innkeeper in an apron and a man in rags']]}>
@@ -20,7 +20,7 @@ const early = shows.filter((s) => !s.page && s.year);
     <section class="split">
       <h2>Tickets</h2>
       <dl class="rows">
-        <div data-until="2027-01-30T21:00:00-07:00"><dt>Next on the calendar</dt><dd>Annual Meeting & Mickie Awards, January 30, 2027 at 6:00 PM. <a href="/awards/">About the Mickies</a></dd></div>
+        <div data-until="2027-01-31T00:00:00-07:00"><dt>Next on the calendar</dt><dd>Annual Meeting & Mickie Awards, January 30, 2027. Social hour at 6:00 PM, meeting at 7:00 PM, and the awards right after. <a href="/awards/">About the Mickies</a></dd></div>
         <div><dt>Price</dt><dd>{site.price} a person.</dd></div>
         <div><dt>When shows open</dt><dd>Buy on the <a href={site.links.tickets}>ticket page</a>, or call the box office at <a href={`tel:${site.tel}`}>{site.phone}</a>. The box office is open 5:30 to 7:00 PM, Monday through Friday, one week before opening night.</dd></div>
         <div><dt>Refunds, late seating, and children</dt><dd><a href="/faq/">Box office policies</a></dd></div>
@@ -32,7 +32,7 @@ const early = shows.filter((s) => !s.page && s.year);
         {years.map((y) => (
           <div class="year">
             <h3>{y}</h3>
-            <ul>{past.filter((s) => s.year === y).map((s) => <li><a href={`/shows/${s.id}/`}>{s.title}</a><span>{s.when.replace(/,? ?\d{4}$/, '') || ''}</span></li>)}</ul>
+            <ul>{shows.filter((s) => s.year === y).reverse().map((s) => <li>{s.page ? <a href={`/shows/${s.id}/`}>{s.title}</a> : <b>{s.title}</b>}<span>{s.when.replace(/,? ?\d{4}$/, '') || ''}</span></li>)}</ul>
           </div>
         ))}
         <div class="year">

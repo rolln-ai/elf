@@ -1,11 +1,12 @@
 """Take the white paper edge off the concept's hand-trimmed cut-outs, and tighten the raw ones.
-Usage: python3 scripts/trim-cast.py  (needs pillow, numpy, and scipy)"""
+Usage: python3 scripts/trim-cast.py  (needs pillow, numpy, and scipy)
+It writes two sizes of each. Delete the ones no page uses."""
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 
-EDGED = 'gown coat lamp gazer book martini hammerL hammerR officer inn pianists trio house pirates hands dancers sign ball'.split()
-RAW = {'dancers': 'docs/cutouts/stage-three-dancers-blue-light-all.webp', 'pianists': 'docs/cutouts/orchestra-pit-two-pianists-all.webp', 'pirates': 'docs/cutouts/cast-pirates-and-passengers-group-all.webp', 'sign': 'docs/cutouts/putting-up-the-sign-tall-all.webp', 'inn': 'docs/cutouts/stage-innkeepers-lamplight-all.webp', 'lamp': 'docs/cutouts/stage-leg-lamp-all.webp', 'book': 'docs/cutouts/stage-bw-woman-with-book-all.webp'}
+EDGED = 'gown coat lamp gazer book martini hammerL hammerR inn trio house pirates'.split()
+RAW = {'pirates': 'docs/cutouts/cast-pirates-and-passengers-group-all.webp', 'inn': 'docs/cutouts/stage-innkeepers-lamplight-all.webp', 'lamp': 'docs/cutouts/stage-leg-lamp-all.webp', 'book': 'docs/cutouts/stage-bw-woman-with-book-all.webp'}
 PAPER = np.array([255, 253, 246])
 for name in EDGED:
     raw = RAW.get(name)
@@ -25,7 +26,6 @@ for name in EDGED:
     keep = solid & ~gone
     # Paper trapped between arms and legs is one flat color; a white shirt never is.
     flat = (np.abs(im[..., :3] - PAPER).max(-1) < 7) & solid & (raw is None) & (name not in ('gazer', 'martini', 'house'))
-    if name == 'hands': flat[:int(flat.shape[0] * .45), int(flat.shape[1] * .35):int(flat.shape[1] * .75)] = False
     core = nd.binary_opening(flat, iterations=3)
     pockets, n = nd.label(core)
     if n:
@@ -34,9 +34,6 @@ for name in EDGED:
         near = (np.abs(im[..., :3] - PAPER).max(-1) < 60)
         core = nd.binary_dilation(core, iterations=9, mask=near | core)
         keep &= ~nd.binary_dilation(core, iterations=2)
-    if name == 'dancers':  # a wedge of stage light beside the first dancer's hair
-        h, w = keep.shape; box = np.zeros_like(keep); box[:int(h * .2), int(w * .07):int(w * .12)] = True
-        keep &= ~(box & (im[..., :3].min(-1) > 150))
     keep = nd.binary_opening(keep, iterations=2)
     lab, n = nd.label(keep)
     if n > 1:

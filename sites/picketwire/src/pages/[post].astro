@@ -13,7 +13,8 @@ export async function getStaticPaths() {
 }
 const { post, newer, older } = Astro.props;
 const news = 'date' in post.data ? (post.data as { date: string; show?: string }) : undefined;
-const show = news?.show ? shows.find((s) => s.id === news.show) : undefined;
+const show = news?.show ? shows.find((s) => s.id === news.show && s.page) : undefined;
+const old = news && Date.now() - Date.parse(news.date) > 90 * 864e5;
 const html = tidy(post.rendered?.html ?? '');
 const plain = html.replace(/<[^>]+>/g, ' ').replace(/&#x3C;|&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
 const description = plain.length > 60 ? `${plain.slice(0, 150).replace(/\s+\S*$/, '')}...` : `${post.data.title}, from Picketwire Players.`;
@@ -21,11 +22,12 @@ const description = plain.length > 60 ? `${plain.slice(0, 150).replace(/\s+\S*$/
 <Base title={post.data.title} description={description} menu={news ? 'shows' : 'visit'}>
   <Top title={post.data.title} theirs long>
     {news && <p><time datetime={news.date}>{day(news.date)}</time></p>}
+    {old && <p>This is an older post. Its dates have passed, and some of its forms and videos are gone.</p>}
     {show && <div class="acts"><a class="link" href={`/shows/${show.id}/`}>About {show.title}</a></div>}
     {!news && <div class="acts"><a class="link" href="/history/">History</a></div>}
   </Top>
   <div class="wrap sec">
-    <div class="split"><div class="prose" data-verbatim set:html={html} /></div>
+    <div class="split"><div class="prose post" data-verbatim set:html={html} /></div>
     {news && <nav class="pager full" aria-label="More news" data-verbatim>{older && <a class="link" href={`/${older.id}/`}>Older: {older.data.title}</a>}{newer && <a class="link" href={`/${newer.id}/`}>Newer: {newer.data.title}</a>}</nav>}
   </div>
 </Base>

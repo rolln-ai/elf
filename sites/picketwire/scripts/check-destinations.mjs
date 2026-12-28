@@ -39,7 +39,7 @@ export function checkHtml(html, page) {
     try { u = new URL(raw, `${origin}/${page.replace(/index\.html$/, '')}`); } catch { return problems.push(`${where}: unreadable address "${raw}"`); }
     if (u.origin === origin && u.protocol === 'https:' && !u.username && !u.password) return;
     const ok = ALLOWED.has(raw) || TICKETS.test(raw) || raw === `tel:${site.tel}`
-      || (u.protocol === 'mailto:' && PEOPLE.has(decodeURIComponent(u.pathname).toLowerCase()) && [...u.searchParams.keys()].every((k) => k === 'subject' || k === 'body'));
+      || (u.protocol === 'mailto:' && PEOPLE.has(decodeURIComponent(u.pathname).toLowerCase()) && [...u.searchParams].every(([k, v]) => k === 'subject' ? !/[\r\n]/.test(v) : k === 'body' && !/https?:|www\./i.test(v)));
     if (!ok) return problems.push(`${where}: address is not on the approved list "${raw}"`);
     outside.add(raw);
   };
@@ -54,11 +54,20 @@ export function checkHtml(html, page) {
     }
     if (['iframe', 'embed', 'object', 'set', 'animate', 'base'].includes(node.nodeName)) problems.push(`${page}: <${node.nodeName}> is not used on this site`);
     if (node.nodeName === 'script' && attrs.get('src') !== '/js/site.js' && attrs.get('type') !== 'application/ld+json') problems.push(`${page}: script that isn't this site's own`);
+    if (node.nodeName === 'form' && !attrs.has('data-jobs')) problems.push(`${page}: a form this site doesn't have`);
+    if (node.nodeName === 'input' && !(attrs.get('type') === 'checkbox' && attrs.get('name') === 'job') && !(attrs.get('type') === 'radio' && attrs.get('name') === 'level')) problems.push(`${page}: an input that asks for something`);
+    if (['textarea', 'select'].includes(node.nodeName)) problems.push(`${page}: <${node.nodeName}> asks for something`);
     if (node.nodeName === 'form' && attrs.has('action')) problems.push(`${page}: form that goes to ${attrs.get('action')}`);
     if (node.nodeName === 'meta' && /^refresh$/i.test(attrs.get('http-equiv') || '')) problems.push(`${page}: meta refresh`);
     const href = attrs.get('href') || '';
-    const says = node.nodeName === 'a' && /^https:/.test(href) && !href.startsWith(origin) ? text(node).trim() : '';
-    if (/\b(donate|give online|give through)\b/i.test(says) && ![PINNED.get('donate'), PINNED.get('coloradoGives'), `${PINNED.get('coloradoGives')}/`].includes(href)) problems.push(`${page}: "${says}" goes to ${href}`);
+    const says = node.nodeName === 'a' ? text(node).replace(/\s+/g, ' ').trim() : '';
+    const giving = [PINNED.get('donate'), PINNED.get('coloradoGives'), `${PINNED.get('coloradoGives')}/`];
+    for (const [words, ok] of [
+      [/^(donate|give (online|through)|make a gift)\b/i, giving],
+      [/^become a patron$/i, ['/patron/', ...giving]],
+      [/^get tickets\b/i, [href.match(TICKETS)?.[0]]],
+      [/^(buy|give) a gift certificate$/i, ['/gift-certificates/', PINNED.get('gift')]],
+    ]) if (words.test(says) && !ok.includes(href)) problems.push(`${page}: "${says}" goes to ${href}`);
     (node.childNodes || []).forEach(walk);
     if (node.content) walk(node.content);
   };
@@ -68,7 +77,7 @@ export function checkHtml(html, page) {
 /** The site's script may write a mailto link, and nothing else that leaves the site. */
 export function checkScript(js, name) {
   const code = js.replace(/^\s*\/\/.*$/gm, '');
-  return /https?:|["'`]\s*\/\/|\blocation\b|\bopen\s*\(|\.\s*(?:action|formAction)\s*=|\.\s*submit\s*\(|\bfetch\b|\bimport\b|innerHTML|\beval\b/.test(code) ? [`${name}: script that can leave the site or write HTML`] : [];
+  return /https?:|["'`]\s*\/\/|\blocation\b|\bopen\s*\(|\.\s*(?:action|formAction)\s*=|\.\s*submit\s*\(|\bfetch\b|\bimport\b|innerHTML|outerHTML|insertAdjacent|setAttribute|document\s*\.\s*write|requestSubmit|sendBeacon|WebSocket|\beval\b/.test(code) ? [`${name}: script that can leave the site or write HTML`] : [];
 }
 
 const evil = 'evil.example/x';
@@ -80,8 +89,10 @@ const SELF_TEST = [
   `<a href="mailto:someone@evil.example">x</a>`, `<a href="mailto:${site.email}?bcc=someone@evil.example">x</a>`, `<a href="mailto:${site.email},someone@evil.example">x</a>`, `<a href="tel:19005550100">x</a>`, `<a href="https://github.com/someone/else">x</a>`,
   `<a href="https://picketwireplayers.thundertix.com/campaigns/1">x</a>`, `<a href="https://picketwireplayers.thundertix.com.evil.example/">x</a>`, `<a href="https://www.coloradogives.org/organization/Other">x</a>`, `<a href="${origin}:8443/">x</a>`,
   `<a href="${PINNED.get('facebook')}">Donate now</a>`, `<a href="${PINNED.get('tickets')}">Give online</a>`, `<a href="${PINNED.get('facebook')}"><img src="/a.webp" alt="Donate"></a>`, `<a href="/" onclick="x()">x</a>`, `<script src="/images/x.js"></script>`, `<script>x()</script>`,
+  `<a href="${PINNED.get('facebook')}">Get tickets</a>`, `<a href="${PINNED.get('facebook')}">Buy a gift certificate</a>`, `<a href="${PINNED.get('facebook')}">Become a Patron</a>`, `<a href="mailto:${site.email}">Donate</a>`, `<a href="/concepts/x/">Donate</a>`,
+  `<form><input name="card"></form>`, `<input type="password">`, `<a href="mailto:${site.email}?body=https%3A%2F%2F${evil}">x</a>`, `<a href="mailto:${site.email}?subject=a%0D%0Ab">x</a>`,
 ];
-const SCRIPT_TEST = [`location.href = 'https://${evil}'`, `location = "/x"`, `window.location.assign('/x')`, `fetch('//${evil}')`, `window.open(x)`, `form.action = x`, `form.submit()`, `el.innerHTML = x`];
+const SCRIPT_TEST = [`location.href = 'https://${evil}'`, `location = "/x"`, `window.location.assign('/x')`, `fetch('//${evil}')`, `window.open(x)`, `form.action = x`, `form.submit()`, `el.innerHTML = x`, `el.outerHTML = x`, `document.write(x)`, `a.setAttribute('href', x)`, `form.requestSubmit()`, `navigator.sendBeacon(x)`];
 
 const failures = [];
 for (const bad of SELF_TEST) if (!checkHtml(bad, 'self-test/index.html').problems.length) failures.push(`self-test: not caught: ${bad}`);
@@ -93,6 +104,8 @@ for (const s of season.next) if (!s.title || !s.dates || Number.isNaN(Date.parse
 if (process.env.INDEXABLE === '1') for (const u of LIST) if (u.startsWith(PINNED.get('official')) && !fs.existsSync(`public${decodeURIComponent(new URL(u).pathname)}`)) failures.push(`INDEXABLE=1: ${u} will be this site. Move the file into public/, or change the link.`);
 
 const dir = path.resolve('.vercel/output/static');
+// Only the kinds of file this site uses. A stray .htm or .svg would be a page nobody checked.
+for (const f of fs.readdirSync(dir, { recursive: true }).map(String)) if (!fs.statSync(path.join(dir, f)).isDirectory() && !/\.(html|webp|png|jpg|woff2|xml|txt)$/.test(f) && f !== 'js/site.js') failures.push(`${f}: a kind of file this site doesn't use`);
 const files = fs.readdirSync(dir, { recursive: true }).map(String), pages = files.filter((f) => f.endsWith('.html')), found = new Map();
 for (const f of pages) {
   const { problems, outside } = checkHtml(fs.readFileSync(path.join(dir, f), 'utf8'), f);

@@ -8,12 +8,12 @@ const name = (t: string) => t.replace(/^The /, '').replace(/ [Cc]ommittee$/, '')
 ---
 <Base title="Committees and board" description="The six committees and twelve board members who keep Picketwire running, and how to join them." menu="join">
   <Top title="Committees and board">
-    <p>The committees of the Picketwire are the backbone of our theater. Committees meet six times a year. So, choose an area that fits your personality and help make Picketwire a great organization.</p>
+    <p>The committees of the Picketwire are the backbone of our theater. Committees meet six times a year, each with specific objectives and focus. So, choose an area that fits your personality and help make Picketwire a great organization.</p>
     <div class="acts"><a class="btn" href={mail(site.email, 'I’d like to serve on a committee', 'Hello,\n\nI’d like to serve on this committee:\n\nMy name:\nHow to reach me:\n')}>Email about a committee</a></div>
   </Top>
   <div class="wrap sec">
     <section class="split"><h2>Committees</h2><div data-verbatim>{data.committees.map(([t, about]) => <details><summary><b>{name(t)}</b></summary><p>{about}</p></details>)}</div></section>
     <section class="split"><h2>Board of Directors</h2><div data-verbatim>{data.board.map((b) => (b.bio ? <details><summary><span><b>{b.name}</b>{b.role && `, ${b.role}`}</span></summary><p>{b.bio}</p></details> : <p style="padding-block:14px"><b>{b.name}</b></p>))}</div></section>
-    <section class="split"><h2>Serving on the board</h2><p>Picketwire Players are governed by a 12-member board of directors elected to staggered, three-year terms at the annual membership meeting. <a href="/picketwire-board-nominations-2027-2029-submit-your-letter-of-intent/">What the board does, and who can run</a></p></section>
+    <section class="split"><h2>Serving on the board</h2><p>Picketwire Players are governed by a 12-member board of directors elected to staggered, three-year terms at the annual membership meeting. <a href="/picketwire-board-nominations-2027-2029-submit-your-letter-of-intent/">What the board does, and who can run</a>. Letters for 2027 to 2029 closed on December 11, 2026.</p></section>
   </div>
 </Base>

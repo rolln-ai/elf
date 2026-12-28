@@ -13,7 +13,7 @@ Crews from Vanhook’s brought in newly purchased rock and spread it around wher
 
 The Statue Project was designed to represent live theatre productions that were produced throughout Picketwire’s fifty year history. The statues, from 8th Street to 9th Street are: a drama mask, a comedy mask, a well-dressed lady to represent all the wonderful costumes designed, a cowboy to represent melodramas and locally written plays about farms and ranches, a couple dancing to represent choreography in our musicals, children to represent the many young people who have participated in our Picketwire family, a man to represent a variety of plays, and a treble clef to represent all the wonderful music heard in our building during plays and concerts.
 
-Funding the project were eight Picketwire Patrons: Cameron and Tracey Salzbrenner, La Junta Trading Co., Lindy and R.J. Nelson, the Kolomitz Family, the Mark Sarlo family, Barbra Hjelmstad, the Lagergren family, and the Carmen and Lydia Sarlo children. These donations and all the volunteer labor represent the great history that is the Picketwire Players: 50 years of volunteers taking care of an historic WPA building and producing fantastic live theatre!
+Funding the project were eight Picketwire Patrons. These donations and all the volunteer labor represent the great history that is the Picketwire Players: 50 years of volunteers taking care of an historic WPA building and producing fantastic live theatre!
 
 Look for future news about additional building projects such as these that are underway: new carpeting in the building and our fantastic, newly constructed light booth, funded through memorials honoring Ken Scroll.
 

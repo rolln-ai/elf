@@ -12,4 +12,4 @@ const next = season.next as Show[];
     <div class="acts"><a class="btn" href={s.tickets || site.links.tickets}>Get tickets<span class="sr"> for {s.title}</span></a></div>
   </div>
 ))}
-<div class="stack" data-quiet hidden={next.length > 0}><p>{season.quiet}</p><slot /></div>
+<div class="stack" data-quiet hidden={next.length > 0}><p>{season.quiet}{season.soon && <span data-until={season.soon.until}> {season.soon.text}</span>}</p><slot /></div>

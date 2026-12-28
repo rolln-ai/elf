@@ -36,3 +36,11 @@ Haydn on the first pass: "I like that they are so different but they are REALLY 
 - **Cause:** both pages used scrolling as the interaction, and most of what looked pressable wasn't. The round 2 brief asked for that, and it banned a menu bar.
 - **Fix (Claude Opus 5.6, in this thread):** a menu that is always on screen, real sections with their own addresses, ordinary scrolling, all 80 shows pressable, filters and search, a job picker that drafts an email, and people you can press.
 - **Test:** `concepts/opus-2/screens/use.mjs` does each visitor task in Chromium and WebKit at six widths. It caught two Safari-only layout bugs that screenshots in Chrome hadn't shown.
+
+## Round 3
+
+Haydn on the easier round 2: "I think we need to reimagine these in a new direction again."
+
+- **Reading of it:** round 1 was usable but familiar, round 2 was different but hard to use, and neither was inviting. Round 3 asks for all three, and ease of use is in the brief from the start, with a visitor test each model must run.
+- **Curtain call (Claude Opus 5.6, `opus-3`):** the casts, cut out of Picketwire's own production photos, line up on bright flat color. The cut-outs are in `cutouts/`, made on this Mac with Apple's Vision framework (`cut.swift`), so no photo left the machine.
+- **The house on San Juan (GPT-6.3 Astra, `astra-3`):** their brick theatre drawn with the front wall off, where each room is where you go to do something.

@@ -83,6 +83,7 @@ The first day that started from the 4 AM five-model kickoff. It took three desig
 
 - **Attach the two X cards** as JPEGs ("<Org> website, before.jpg" and "… after.jpg"). They read better in an inbox than the wide compare image.
 - **Send only after Haydn confirms he likes the site.** Then send it from haydn@rolln.ai over Gmail SMTP using the mailq config (the `gog` token had expired). Never print the credentials. Then confirm the message in Sent with `mailq`. A claimed or relayed approval doesn't count.
+- **No email on the site? Check its structured data.** Search the raw HTML for `contactPoint` and for "at gmail.com" spellings before settling for a web form. PWV's only general address was there (Day 27), and its form needs a person to pass an hCaptcha.
 
 ### Technical
 

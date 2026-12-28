@@ -1,9 +1,9 @@
 # Handoff email: Poudre Wilderness Volunteers
 
-Drafted Dec 27, 2026, from `templates/handoff-email.md`. **Not sent.** It waits until Haydn says in the thread to send it.
+Drafted Dec 27, 2026, from `templates/handoff-email.md`. **Sent Dec 28, 2026** from haydn@rolln.ai at Haydn's request in the thread, with both cards attached.
 
 **From:** haydn@rolln.ai.
-**To:** PWV publishes no general email address or phone number. Use its General Information form: https://pwv.org/contact-us/14-contact-chair. The form can't carry the two images, so offer them in a reply.
+**To:** poudrewildernessvolunteers@gmail.com, the contact address in the structured data on PWV's own contact page (https://pwv.org/contact-us). It is written there as "at gmail.com" and isn't in the visible text.
 **Subject:** A reimagined PWV website, yours to use
 
 Hi PWV team,
@@ -32,7 +32,7 @@ Checklist:
 - [x] Offers to host the site for a year for free, at no cost to them.
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200.
 - [x] The GitHub link returns 200 (checked after the merge).
-- [ ] Sent, after Haydn says to send it.
+- [x] Sent Dec 28, 2026 over Gmail SMTP. Confirmed in Sent with both attachments, and the Gmail draft was deleted.
 
 X post (draft, not posted). Haydn posts it by hand with `handoff/pwv-x-before.jpg` and `handoff/pwv-x-after.jpg`, Before first:
 

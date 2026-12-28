@@ -74,7 +74,7 @@ Secondary: groups and schools asking for a Kids in Nature outing (https://pwv.or
 ## 5. Contacts
 
 - Mailing address: 2519 S. Shields St. Ste 1K #202, Fort Collins, CO 80526 (https://pwv.org/contact-us)
-- PWV publishes no phone number and no public email; its contact page routes to forms by topic (General Information, Request Membership Information, Board of Directors, Donations, Kids in Nature, PWV Web Team, Supplemental Training, Trail Information, Trail Restoration, and Request a Trail Workday). Link to https://pwv.org/contact-us.
+- PWV shows no phone number or public email in its visible text (its structured data has both; see `handoff/pwv-email.md`); its contact page routes to forms by topic (General Information, Request Membership Information, Board of Directors, Donations, Kids in Nature, PWV Web Team, Supplemental Training, Trail Information, Trail Restoration, and Request a Trail Workday). Link to https://pwv.org/contact-us.
 - USFS Fort Collins Visitor Center (for trail questions): 2150 Centre Avenue, Building E, Fort Collins, CO 80526, 970-295-6600, "open by appointment Monday thru Friday" (https://pwv.org/us-forest-service-clrd)
 - Facebook: https://www.facebook.com/PoudreWildernessVolunteers/ · Instagram: https://instagram.com/poudre_wilderness_volunteers
 - EIN 84-1333391 (ProPublica link on how-to-get-involved: https://projects.propublica.org/nonprofits/organizations/841333391)

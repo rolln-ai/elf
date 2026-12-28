@@ -71,6 +71,12 @@ Each line comes from the organization's own site, and every URL loaded (HTTP 200
 | --- | --- | --- | --- |
 | La Puente | Alamosa | https://www.lapuentehome.org/ | Meets families "with shelter, food, and the support that rebuilds lives" in the San Luis Valley (home page). **Published Dec 15, 2026 (Day 15)** |
 
+## Eastern Plains
+
+| Organization | City | Official site | What they do (from their site) |
+| --- | --- | --- | --- |
+| Picketwire Players | La Junta | https://www.picketwireplayers.org/ | "The Picketwire Players provide live theatre to audiences in the Arkansas Valley, as they have for almost 60 years" (/join-colorados-biggest-day-of-giving/). **Started Dec 28, 2026 (Day 28)** |
+
 ## Southern Colorado
 
 | Organization | City | Official site | What they do (from their site) |

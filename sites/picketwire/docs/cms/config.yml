@@ -1,0 +1,34 @@
+# Decap CMS settings for Picketwire's own GitHub repository. Not active: see HANDOFF.md, "Turn on the editor".
+backend: { name: github, repo: OWNER/REPO, branch: main, auth_type: pkce, app_id: GITHUB_APP_CLIENT_ID }
+publish_mode: editorial_workflow
+media_folder: public/images/uploads
+public_folder: /images/uploads
+collections:
+  - name: season
+    label: What's on
+    files:
+      - name: season
+        label: This season
+        file: src/content/season.json
+        fields:
+          - { name: quiet, label: What to say when nothing is on sale, widget: text }
+          - name: next
+            label: Shows on sale
+            widget: list
+            required: false
+            fields:
+              - { name: title, label: Show, widget: string }
+              - { name: dates, label: Dates and times, widget: string }
+              - { name: until, label: When the last performance ends, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", hint: The show comes down by itself after this }
+              - { name: about, label: One sentence about it, widget: text, required: false }
+              - { name: tickets, label: Its own ThunderTix page, widget: string, required: false, pattern: ["^https://picketwireplayers\\.thundertix\\.com/", "Must be a Picketwire ThunderTix address"] }
+  - name: news
+    label: News
+    folder: src/content/news
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - { name: show, label: Show page it belongs to, widget: string, required: false }
+      - { name: body, label: Post, widget: markdown, sanitize_preview: true }

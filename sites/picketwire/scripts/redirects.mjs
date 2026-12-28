@@ -87,7 +87,11 @@ fs.writeFileSync('routing.json', JSON.stringify({
     // Preview hosts stay out of search even after cutover.
     { source: '/(.*)', has: [{ type: 'host', value: '(.*\\.)?(elf\\.rolln\\.ai|vercel\\.app)' }], headers: kv([['X-Robots-Tag', 'noindex, nofollow']]) },
   ],
-  redirects: rows.filter((r) => r[1] === '301').map((r) => ({ source: `${r[0].replace(/\/$/, '')}{/}?`, destination: r[2], statusCode: 301 })),
+  redirects: [
+    // Links shared on Day 28 to the homepage concepts, which moved to their own archive.
+    ...(INDEXABLE ? [] : [{ source: '/concepts/:key{/}?', destination: 'https://elf-picketwire-concepts.vercel.app/concepts/:key/', statusCode: 301 }]),
+    ...rows.filter((r) => r[1] === '301').map((r) => ({ source: `${r[0].replace(/\/$/, '')}{/}?`, destination: r[2], statusCode: 301 })),
+  ],
   gone: rows.filter((r) => r[1] === '410').map((r) => r[0].replace(/\/$/, '')),
 }, null, 1) + '\n');
 const n = (s) => rows.filter((r) => r[1] === s).length;

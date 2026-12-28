@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Top from '../components/Top.astro';
+import Photo from '../components/Photo.astro';
+import site from '../content/site.json';
+import { mail } from '../lib/content';
+---
+<Base title="Visit" description="The Picketwire Center is at 802 San Juan Ave, La Junta. Show times, box office hours, seating, and wheelchair access." menu="visit">
+  <Top title="Visit" cast={[['house', 837, 572, 'The brick front of the Picketwire Center, with its name lettered in the arch over the doors']]}>
+    <p>Picketwire Center for Performing and Visual Arts<br>{site.street}, {site.city}</p>
+    <div class="acts"><a class="btn" href={site.links.directions}>Get directions</a><a class="link" href={`tel:${site.tel}`}>Call {site.phone}</a></div>
+  </Top>
+  <div class="wrap sec">
+    <section class="split"><h2>Show times</h2><p>In 2026, shows were Thursday, Friday, and Saturday at 7:30 PM, and Sunday at 2:30 PM. Dates for 2027 are still to be announced.</p></section>
+    <section class="split" id="box-office"><h2>Box office</h2><p>Open 5:30 to 7:00 PM, Monday through Friday, one week before opening night of each show. Tickets can be purchased <a href={site.links.tickets}>online</a> or reserved by calling <a href={`tel:${site.tel}`}>{site.phone}</a>. <a href="/faq/">Read the policies</a></p></section>
+    <section class="split" id="seats"><h2>Seats and access</h2><div class="prose"><p>The main floor section is accessible to all patrons, with four wheelchair seats. The balcony is not accessible by wheelchair. There is no elevator to the second floor.</p><p>If you need special seating arrangements, please advise our box office representatives at the time of purchase.</p></div></section>
+    <section class="split" id="contact"><h2>Contact</h2><ul class="prose-list"><li><a href={`tel:${site.tel}`}>{site.phone}</a></li><li><a href={`mailto:${site.email}`}>{site.email}</a></li><li><a href={mail(site.email, 'Please add me to the email list', 'Hello,\n\nPlease add me to your email list.\n\nMy name:\n')}>Join the email list</a></li><li><a href={site.links.facebook}>Facebook</a></li><li>Mail: {site.mail}</li></ul></section>
+  </div>
+  <div class="wrap sec after"><Photo name="rehearsal-facing-red-seats" alt="Four people stand on the stage with their scripts, looking out at rows of empty red seats" /></div>
+</Base>

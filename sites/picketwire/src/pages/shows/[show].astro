@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import Top from '../../components/Top.astro';
+import Photo from '../../components/Photo.astro';
+import { past, posts, day } from '../../lib/content';
+export async function getStaticPaths() {
+  const news = await posts();
+  return past.map((show, i) => ({ params: { show: show.id }, props: { show, next: past[(i + 1) % past.length], news: news.filter((p) => p.data.show === show.id) } }));
+}
+const { show, next, news } = Astro.props;
+// From the line on the home page, "next" walks along the line.
+const LINE = ['footloose', 'a-christmas-story', 'les-miserables', 'the-wisdom-of-eve', 'lost-in-the-bermuda-triangle', 'the-sneaky-citizens-of-saddlesore-city'];
+const at = LINE.indexOf(show.id);
+const on = at < 0 ? next : past.find((s) => s.id === LINE[(at + 1) % LINE.length])!;
+const about = show.about ?? [];
+---
+<Base title={`${show.title} (${show.year})`} description={`${show.title} at the Picketwire Center, La Junta. ${show.when}.${show.fact ? ` ${show.fact}` : ''}`} wall={show.wall} menu="shows">
+  <Top title={show.title} long={show.title.length > 22} cast={show.cast} names={show.id}>
+    <p><b>{show.when}</b>{show.director && <><br>Directed by {show.director}</>}</p>
+    {show.fact && <p>{show.fact}</p>}
+    <div class="acts"><a class="btn" href={`/shows/${on.id}/`}>Next: {on.title}</a><a class="link" href="/shows/#past">All past shows</a></div>
+  </Top>
+  {(about.length > 0 || news.length > 0) && (
+    <div class="wrap sec">
+      {about.length > 0 && <section class="split"><h2>The story</h2><div class="prose" data-verbatim>{about.map((t) => <p>{t}</p>)}</div></section>}
+      {news.length > 0 && <section class="split"><h2>News</h2><ul class="prose-list" data-verbatim>{news.map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a><br><span class="small">{day(p.data.date)}</span></li>)}</ul></section>}
+    </div>
+  )}
+  {show.photos && show.photos.length > 0 && (
+    <section class="wrap sec after" aria-label="Photos">
+      <div class="photos">{show.photos.map((p) => <div class={p.h > p.w ? 'tall' : undefined}><Photo name={p.name} alt={p.alt} sizes="(min-width: 760px) 45vw, 90vw" /></div>)}</div>
+    </section>
+  )}
+</Base>

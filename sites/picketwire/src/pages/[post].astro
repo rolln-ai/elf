@@ -1,0 +1,31 @@
+---
+// Picketwire's news posts and three older pages, at the addresses they have always had.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Top from '../components/Top.astro';
+import { posts, day, tidy, shows } from '../lib/content';
+export async function getStaticPaths() {
+  const all = await posts(), pages = await getCollection('pages');
+  return [
+    ...all.map((post, i) => ({ params: { post: post.id }, props: { post, newer: all[i - 1], older: all[i + 1] } })),
+    ...pages.map((post) => ({ params: { post: post.id }, props: { post } })),
+  ];
+}
+const { post, newer, older } = Astro.props;
+const news = 'date' in post.data ? (post.data as { date: string; show?: string }) : undefined;
+const show = news?.show ? shows.find((s) => s.id === news.show) : undefined;
+const html = tidy(post.rendered?.html ?? '');
+const plain = html.replace(/<[^>]+>/g, ' ').replace(/&#x3C;|&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+const description = plain.length > 60 ? `${plain.slice(0, 150).replace(/\s+\S*$/, '')}...` : `${post.data.title}, from Picketwire Players.`;
+---
+<Base title={post.data.title} description={description} menu={news ? 'shows' : 'visit'}>
+  <Top title={post.data.title} theirs long>
+    {news && <p><time datetime={news.date}>{day(news.date)}</time></p>}
+    {show && <div class="acts"><a class="link" href={`/shows/${show.id}/`}>About {show.title}</a></div>}
+    {!news && <div class="acts"><a class="link" href="/history/">History</a></div>}
+  </Top>
+  <div class="wrap sec">
+    <div class="split"><div class="prose" data-verbatim set:html={html} /></div>
+    {news && <nav class="pager full" aria-label="More news" data-verbatim>{older && <a class="link" href={`/${older.id}/`}>Older: {older.data.title}</a>}{newer && <a class="link" href={`/${newer.id}/`}>Newer: {newer.data.title}</a>}</nav>}
+  </div>
+</Base>

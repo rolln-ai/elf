@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Top from '../components/Top.astro';
+import Jobs from '../components/Jobs.astro';
+import Photo from '../components/Photo.astro';
+import site from '../content/site.json';
+const FACES: [string, string][] = [
+  ['portrait-leather-chair-01', 'A person in a pink shirt smiles, hair piled on top'],
+  ['portrait-leather-chair-09', 'A person with a white goatee, round glasses, and a wide-brimmed hat'],
+  ['portrait-leather-chair-13', 'A person in a black cap and glasses grins'],
+  ['portrait-leather-chair-11', 'A person with silver-streaked hair and glasses smiles'],
+  ['portrait-by-the-mantel-07', 'A person with a gray beard smiles by a wooden mantel'],
+];
+---
+<Base title="Get involved" description="New faces are always welcome at Picketwire Players. Previous theater experience not required. Pick a job, and we’ll write the email." menu="join">
+  <Top title="Get involved">
+    <p>Previous theater experience not required. New faces are always welcome. To volunteer, contact the box office or just show up at any audition.</p>
+  </Top>
+  <div class="wrap sec">
+    <section aria-labelledby="h-jobs">
+      <h2 id="h-jobs">What would you like to do?</h2>
+      <Jobs />
+    </section>
+    <div class="faces full">{FACES.map(([name, alt]) => <Photo name={name} alt={alt} sizes="(min-width: 760px) 18vw, 45vw" />)}</div>
+    <div class="full">
+      <section class="split"><h2>Auditions</h2><p>Dates for the 2027 season are still to be announced. Questions? Call <a href={`tel:${site.tel}`}>{site.phone}</a>.</p></section>
+      <section class="split"><h2>Membership</h2><p>There are no membership dues. Bylaws specify the only requirement for membership is “willingness to work.” Anyone whose name has appeared in a program of a Picketwire Players production during the preceding three years is considered to be an “active” member, eligible to vote.</p></section>
+      <section class="split"><h2>More ways in</h2><ul class="prose-list"><li><a href="/committees/">Serve on a committee, or the board</a></li><li><a href="/costume-shop/">Give clothes, costumes, and fabric</a></li><li><a href="/education/">Take a class</a></li></ul></section>
+    </div>
+  </div>
+  <div class="wrap sec after"><Photo name="orchestra-pit-two-pianists" alt="Two pianists, one with white hair and one in a soccer jersey, grin at a keyboard in the orchestra pit" /></div>
+</Base>

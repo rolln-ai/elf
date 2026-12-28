@@ -205,8 +205,10 @@ Every finding was worked on, on December 28, 2026. The same reviewer hasn't look
 
 - **The one idea.** A curtain call: the cast lines up at the front of the stage, and there's a place in the row for you. Picketwire's own words are "New faces are always welcome," and it runs on volunteers.
 - **Type.** Anek Latin, one variable face, wide and heavy for headings and lighter for reading. It has the warmth of a hand-painted sign and stays clear at small sizes. Four sizes for the whole site, and the browser check fails on a fifth.
-- **Color.** Stage-light yellow, paper, ink, and a curtain red kept for giving. Each show in the line has one color of its own.
+- **Color.** Stage-light yellow, paper, ink, and a curtain red for the header and for giving. Each show in the line has one color of its own.
 - **Layout.** People stand on the stage edge, and the words stay out of their way. One spacing scale, with large gaps between sections.
+- **The header.** The top of every page is the edge of a stage curtain: red swags with a gold hem, which pull up a little as you scroll. A follow spot marks the page you're on, and moves to the link you point at. On the home page the curtain opens once when you arrive, the company steps up, and everyone bows. It takes about three seconds, never blocks a click, doesn't replay when you come back from another page, and doesn't run with reduced motion. *(Added December 28, 2026, after the review. The reviewer hasn't seen it.)*
+- **Motion elsewhere.** People step up onto the edge of each section, and the lights come up on the production photos as you reach them.
 - **Interaction.** People in the line open their shows. Picking a job changes the sign two men are hammering up. Picking a patron level walks a performer up the stairs.
 - **Photos.** Only Picketwire's own productions and building. Nobody pictured is named.
 - **Swap test.** The type and yellow could move to another theatre. The cast, the sign, the stairs, and the past shows couldn't.

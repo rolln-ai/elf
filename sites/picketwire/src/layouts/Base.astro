@@ -52,6 +52,7 @@ const ld = JSON.stringify({
   <meta property="og:image:alt" content={ogAlt}>
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <slot name="head" />
   <script is:inline src="/js/site.js" defer></script>
   <script is:inline type="application/ld+json" set:html={ld} />
 </head>
@@ -61,7 +62,7 @@ const ld = JSON.stringify({
     <div class="wrap">
       <a class="brand" href="/"><img src="/images/badge.webp" width="160" height="169" alt="">Picketwire Players</a>
       <nav class="menu" aria-label="Main">
-        {MENU.map(([key, text, href]) => <a href={href} aria-current={path === href ? 'page' : menu === key ? 'true' : undefined}>{text}</a>)}
+        {MENU.map(([key, text, href]) => <a href={href} aria-current={path === href ? 'page' : menu === key ? 'true' : undefined}><span>{text}</span></a>)}
       </nav>
     </div>
   </header>

@@ -24,6 +24,8 @@ if (form) {
   form.addEventListener('submit', e => e.preventDefault());
   // On a phone the picks also show in a bar, until the sign itself comes into view.
   new IntersectionObserver(([e]) => { bar.style.visibility = e.isIntersecting || e.boundingClientRect.top < innerHeight / 2 ? 'hidden' : ''; }, { rootMargin: '0px 0px -128px' }).observe(mail);
+  // The hammers fall once when the sign comes into view.
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { hang.classList.add('knock'); o.disconnect(); } }, { threshold: .6 }).observe(sign);
   show(false); // the browser may restore earlier picks
 }
 

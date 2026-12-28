@@ -18,6 +18,7 @@ const PINNED = new Map(Object.entries({
   official: 'https://www.picketwireplayers.org/',
 }));
 // Everything else, one by one. Open a new address in a browser before adding it.
+const OWN_JS = ['/js/site.js', '/js/curtain.js'];
 const LIST = JSON.parse(fs.readFileSync('scripts/approved-links.json', 'utf8'));
 const season = JSON.parse(fs.readFileSync('src/content/season.json', 'utf8'));
 const ALLOWED = new Set([...PINNED.values(), ...LIST]);
@@ -53,7 +54,7 @@ export function checkHtml(html, page) {
       if (name === 'srcdoc') problems.push(`${where}: srcdoc`);
     }
     if (['iframe', 'embed', 'object', 'set', 'animate', 'base'].includes(node.nodeName)) problems.push(`${page}: <${node.nodeName}> is not used on this site`);
-    if (node.nodeName === 'script' && attrs.get('src') !== '/js/site.js' && attrs.get('type') !== 'application/ld+json') problems.push(`${page}: script that isn't this site's own`);
+    if (node.nodeName === 'script' && !OWN_JS.includes(attrs.get('src')) && attrs.get('type') !== 'application/ld+json') problems.push(`${page}: script that isn't this site's own`);
     if (node.nodeName === 'form' && !attrs.has('data-jobs')) problems.push(`${page}: a form this site doesn't have`);
     if (node.nodeName === 'input' && !(attrs.get('type') === 'checkbox' && attrs.get('name') === 'job') && !(attrs.get('type') === 'radio' && attrs.get('name') === 'level')) problems.push(`${page}: an input that asks for something`);
     if (['textarea', 'select'].includes(node.nodeName)) problems.push(`${page}: <${node.nodeName}> asks for something`);
@@ -105,7 +106,7 @@ if (process.env.INDEXABLE === '1') for (const u of LIST) if (u.startsWith(PINNED
 
 const dir = path.resolve('.vercel/output/static');
 // Only the kinds of file this site uses. A stray .htm or .svg would be a page nobody checked.
-for (const f of fs.readdirSync(dir, { recursive: true }).map(String)) if (!fs.statSync(path.join(dir, f)).isDirectory() && !/\.(html|webp|png|jpg|woff2|xml|txt)$/.test(f) && f !== 'js/site.js') failures.push(`${f}: a kind of file this site doesn't use`);
+for (const f of fs.readdirSync(dir, { recursive: true }).map(String)) if (!fs.statSync(path.join(dir, f)).isDirectory() && !/\.(html|webp|png|jpg|woff2|xml|txt)$/.test(f) && !OWN_JS.includes(`/${f}`)) failures.push(`${f}: a kind of file this site doesn't use`);
 const files = fs.readdirSync(dir, { recursive: true }).map(String), pages = files.filter((f) => f.endsWith('.html')), found = new Map();
 for (const f of pages) {
   const { problems, outside } = checkHtml(fs.readFileSync(path.join(dir, f), 'utf8'), f);

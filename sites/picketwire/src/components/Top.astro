@@ -11,7 +11,7 @@ const { title, theirs = false, long = false, cast = [], names, photo } = Astro.p
       <slot />
     </div>
     {cast.length > 0 && (
-      <div class:list={['lead-people', cast.length === 1 && cast[0][1] / cast[0][2] > 1.2 && 'broad']}>
+      <div class:list={['lead-people', !names && 'enter', cast.length === 1 && cast[0][1] / cast[0][2] > 1.2 && 'broad']}>
         {cast.map(([src, w, h, alt], i) => <img src={`/cast/${src}.webp`} width={w} height={h} alt={alt} style={names ? `view-transition-name:cast-${names}${cast.length > 1 && names === 'les-miserables' && i === 0 ? '-2' : i === 1 && names !== 'les-miserables' ? '-2' : ''}` : undefined}>)}
       </div>
     )}

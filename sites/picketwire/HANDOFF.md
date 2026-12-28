@@ -37,6 +37,13 @@ It appears on the home page and on See a show with a Get tickets button. It come
 
 **On January 31, 2027:** announce the season here, and update Auditions on `src/pages/get-involved.astro`, Show times on `src/pages/visit.astro`, and the next date on `src/pages/awards.astro`.
 
+
+## The curtain
+
+The red header is drawn in `src/styles/site.css` (look for "The curtain's top edge"). The opening on the home page is in the same file, under "The curtain opens". `public/js/curtain.js` keeps it open for people coming back from another page. To turn the opening off, delete the `curtain` line in `src/pages/index.astro`.
+
+The three production photos on the home page are in `src/pages/index.astro`, under "On our stage". The three newest posts appear there by themselves.
+
 ## Edit the rest
 
 | File | What it controls |

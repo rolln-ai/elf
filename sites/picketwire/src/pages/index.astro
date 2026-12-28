@@ -4,18 +4,23 @@ import Line from '../components/Line.astro';
 import Jobs from '../components/Jobs.astro';
 import Stairs from '../components/Stairs.astro';
 import Next from '../components/Next.astro';
+import Photo from '../components/Photo.astro';
+import { posts, day } from '../lib/content';
 import site from '../content/site.json';
+const news = (await posts()).slice(0, 3);
 ---
 <Base title="Picketwire Players: community theatre in La Junta, Colorado" description="Picketwire Players is La Junta’s all-volunteer community theatre, on stage since 1968.">
-  <section class="wall">
+  <script is:inline slot="head" src="/js/curtain.js"></script>
+  <section class="wall house">
     <div class="wrap hello">
       <h1>New faces are always welcome</h1>
       <p>Picketwire Players is La Junta’s all-volunteer community theatre, on stage since 1968.</p>
     </div>
     <Line />
+    <div class="curtain" aria-hidden="true"><i></i><i></i></div>
   </section>
 
-  <section class="sec wrap duo" aria-labelledby="h-shows">
+  <section class="sec edge wrap duo" aria-labelledby="h-shows">
     <div class="stack">
       <h2 id="h-shows">See a show</h2>
       <Next />
@@ -25,7 +30,22 @@ import site from '../content/site.json';
     <div class="stand"><img src="/cast/inn-s.webp" width="477" height="520" alt="A woman in a kerchief gasps beside an innkeeper in an apron and a man in rags" loading="lazy"></div>
   </section>
 
-  <section class="sec after wrap" aria-labelledby="h-join">
+  <section class="sec dark" aria-labelledby="h-stage">
+    <div class="wrap">
+      <div class="stack">
+        <h2 id="h-stage">On our stage</h2>
+        <p>From 1968 to December 2023, 2,080 people took part in 169 Picketwire productions.</p>
+      </div>
+      <ul class="stage">
+        <li><a href="/shows/les-miserables/"><Photo name="les-mis-2" alt="Three singers hold hands at the front of a full stage, with the company behind them" sizes="(min-width: 1360px) 1200px, 90vw" /><b>Les Misérables</b></a>2014</li>
+        <li><a href="/shows/the-wisdom-of-eve/"><Photo name="wisdom-2" alt="In black and white, two women in 1950s dress talk over a cocktail table" sizes="(min-width: 760px) 45vw, 90vw" /><b>The Wisdom of Eve</b></a>2025</li>
+        <li><a href="/shows/lost-in-the-bermuda-triangle/"><Photo name="bermuda-1" alt="Ten smiling people dressed as pirates, a ship’s captain, and tourists" sizes="(min-width: 760px) 45vw, 90vw" /><b>Lost in the Bermuda Triangle</b></a>2026</li>
+      </ul>
+      <div class="acts"><a class="btn" href="/shows/#past">See past shows</a></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="h-join">
     <div class="stack">
       <h2 id="h-join">Get involved</h2>
       <p>Previous theater experience not required. Pick what you’d like to do, and we’ll start the email.</p>
@@ -44,7 +64,24 @@ import site from '../content/site.json';
     </div>
   </section>
 
-  <section class="sec wrap duo flip" aria-labelledby="h-visit">
+  <section class="sec wrap duo" aria-labelledby="h-home">
+    <div class="stack">
+      <h2 id="h-home">A theatre volunteers saved</h2>
+      <p>In 1975, the Picketwire Center was an abandoned school auditorium. It took volunteers a full year of hard work to bring it new life.</p>
+      <div class="acts"><a class="btn" href="/history/">Read the history</a></div>
+    </div>
+    <Photo name="rehearsal-facing-red-seats" alt="Four people read from scripts on the stage, facing rows of red seats and a balcony" sizes="(min-width: 760px) 40vw, 90vw" />
+  </section>
+
+  <section class="sec after wrap split" aria-labelledby="h-news">
+    <h2 id="h-news">News</h2>
+    <div>
+      <ul class="prose-list" data-verbatim>{news.map((p) => <li><a href={`/${p.id}/`}><b>{p.data.title}</b></a><br><span class="small">{day(p.data.date)}</span></li>)}</ul>
+      <div class="acts"><a class="link" href="/news/">All news</a></div>
+    </div>
+  </section>
+
+  <section class="sec after edge wrap duo flip" aria-labelledby="h-visit">
     <div class="stack">
       <h2 id="h-visit">Visit</h2>
       <p>{site.street}, {site.city}. The main floor is accessible to all patrons, with four wheelchair seats.</p>

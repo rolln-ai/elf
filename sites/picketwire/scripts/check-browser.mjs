@@ -104,6 +104,19 @@ async function visit() {
       want(await page.getAttribute(`.menu a[href="${href}"]`, 'aria-current') === 'page', `${href}: not marked in the menu`);
       await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
     }
+    // The curtain opens by itself, never blocks a click, and stays open when you come back.
+    const curtain = () => page.evaluate(() => { const c = getComputedStyle(document.querySelector('.curtain')); return c.display !== 'none' && c.visibility !== 'hidden'; });
+    await page.goto('about:blank'); await page.goto(base + '/', { waitUntil: 'commit' }); await page.waitForSelector('.curtain', { state: 'attached' });
+    want(await curtain(), `curtain @ ${w}: not there on arrival`);
+    want(await page.evaluate(() => !document.elementFromPoint(innerWidth / 4, innerHeight / 2)?.closest('.curtain')), `curtain @ ${w}: blocks clicks`);
+    await page.waitForTimeout(2600);
+    want(!await curtain(), `curtain @ ${w}: still closed after 2.6 seconds`);
+    want(await page.evaluate(() => [...document.querySelectorAll('.line .cast > *')].every((e) => Math.abs(e.getBoundingClientRect().bottom - e.parentElement.getBoundingClientRect().bottom) < 2)), `curtain @ ${w}: someone didn't step up`);
+    await page.click('.menu a[href="/visit/"]'); await page.waitForURL('**/visit/'); await page.click('.brand'); await page.waitForURL(base + '/');
+    want(!await curtain(), `curtain @ ${w}: closes again on the way back`);
+    // The spot is on the page you're on, and moves to the link you point at.
+    await go('/visit/');
+    want(await page.evaluate(() => [...document.querySelectorAll('.menu a')].filter((a) => getComputedStyle(a, '::before').scale !== '0').map((a) => a.textContent).join() === 'Visit'), `menu @ ${w}: the spot isn't on Visit alone`);
     // Jobs go up on the sign and into the email.
     for (const p of ['/', '/get-involved/']) {
       await go(p);
@@ -164,6 +177,11 @@ async function visit() {
     want(await plain.locator('h1').isVisible() && await plain.locator('main a.btn').first().isVisible(), `${p}: broken without scripts`);
   }
   want((await plain.goto(base + '/get-involved/')) && (await plain.getAttribute('[data-mail]', 'href')).startsWith('mailto:info@'), 'no scripts: email button is dead');
+  // Less motion: no curtain, and nothing moves.
+  const still = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  await still.goto(base + '/', { waitUntil: 'load' });
+  want(await still.evaluate(() => getComputedStyle(document.querySelector('.curtain')).display === 'none' && !document.getAnimations().length), 'reduced motion: something still moves');
+  await still.close();
   // Text at twice the size.
   const big = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   for (const p of ['/', '/shows/', '/patron/', '/visit/']) {

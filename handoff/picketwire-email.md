@@ -1,6 +1,6 @@
 # Handoff email: Picketwire Players
 
-Drafted Dec 28, 2026, from `templates/handoff-email.md`. Haydn asked in the thread for it to be sent once the site is merged and on the hub.
+Drafted Dec 28, 2026, from `templates/handoff-email.md`. **Sent Dec 28, 2026** from haydn@rolln.ai at Haydn's request in the thread, with both cards attached.
 
 **From:** haydn@rolln.ai.
 **To:** info@picketwireplayers.org, the address on Picketwire's own site.
@@ -29,8 +29,8 @@ Checklist:
 - [x] Says there's no pressure, that Haydn isn't selling anything, and that it's a small way to give back.
 - [x] Offers to host the site for a year for free, at no cost to them.
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200.
-- [ ] The GitHub link returns 200 (after the merge).
-- [ ] Sent.
+- [x] The GitHub link returns 200 (checked after the merge).
+- [x] Sent Dec 28, 2026 over Gmail SMTP. Confirmed in Sent with both attachments.
 
 X post (draft, not posted). Haydn posts it by hand with `handoff/picketwire-x-before.jpg` and `handoff/picketwire-x-after.jpg`, Before first:
 

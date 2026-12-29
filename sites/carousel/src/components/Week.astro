@@ -7,7 +7,7 @@ const week = [...hours.week.slice(1), hours.week[0]];
 ---
 <div class="week">
   <Head class="h3" data-today>Hours</Head>
-  <p data-special={hours.special.at(-1)!.to}>{hours.specialText}</p>
+  {hours.special.length > 0 && hours.specialText && <p data-special={hours.special.at(-1)!.to}>{hours.specialText}</p>}
   <table>
     <caption>Regular hours</caption>
     <tbody>{week.map((d) => <tr data-day={d.day}><th scope="row">{d.day}</th><td>{d.open && d.close ? `${t(d.open)} to ${t(d.close)}` : 'Closed'}</td></tr>)}</tbody>

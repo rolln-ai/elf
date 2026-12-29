@@ -174,6 +174,7 @@ async function others() {
       await big.goto(base + p, { waitUntil: 'load' });
       await big.addStyleTag({ content: 'html{font-size:200%}' });
       want(await big.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${p} @ ${width}: scrolls sideways with text at 200%`);
+      want(await big.evaluate(() => { const box = (e) => e.getBoundingClientRect(), names = [...document.querySelectorAll('h1.paint, h1 .paint')].map(box); return document.querySelector('.skip').getBoundingClientRect().bottom <= 0 && ![...document.querySelectorAll('.cover p')].map(box).some((b) => names.some((a) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1)); }), `${p} @ ${width}: words over the headline with text at 200%`);
     }
     await big.close();
   }

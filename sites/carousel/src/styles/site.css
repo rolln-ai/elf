@@ -8,8 +8,8 @@
   --paper: var(--wood) url(/images/grain.webp);
   --gutter: clamp(16px, 4vw, 64px);
   --gap: clamp(16px, 2vw, 32px);
-  /* Five sizes in all, and no page uses more. */
-  --small: 1.125rem;
+  /* Text sizes: body, sub, title, and cover. Phones and small screens add one for the footer and menu. */
+  --small: var(--body);
   --body: clamp(1.125rem, .35rem + 1.1vw, 1.375rem);
   --sub: clamp(1.5rem, .9rem + 1.05vw, 2rem);
   --title: clamp(2.5rem, 1.2rem + 3vw, 4.25rem);
@@ -20,6 +20,7 @@ html { scroll-padding-top: calc(var(--nav) + 16px); -webkit-text-size-adjust: 10
 * { box-sizing: border-box }
 body, p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0 }
 ul, ol { margin: 0; padding: 0; list-style: none }
+@media (max-width: 950px) { :root { --small: 1.125rem } }
 body { background: var(--paper); color: var(--ink); font: 480 var(--body)/1.5 Bitter, Georgia, serif; overflow-wrap: anywhere }
 img { display: block; width: 100%; height: auto }
 h2, h3 { font-weight: 780; letter-spacing: -.025em; line-height: 1.08; text-wrap: balance; margin-bottom: 24px }
@@ -63,13 +64,13 @@ a:hover { color: var(--red); text-decoration-thickness: 3px }
 a[href^="tel"] { white-space: nowrap }
 .acts + p { margin-top: 24px }
 p + .action, ul + .action, p + .button { margin-top: 16px }
-.skip { position: absolute; left: 16px; top: -100px; z-index: 5 }
+.skip { position: absolute; left: 16px; top: -100vh; z-index: 5 }
 .skip:focus { top: 16px }
 
 header { background: var(--paper); position: sticky; top: 0; z-index: 3 }
-header nav { display: flex; gap: clamp(16px, 3vw, 48px); align-items: center; height: var(--nav); position: relative }
+header nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px clamp(16px, 3vw, 48px); align-items: center; min-height: var(--nav); position: relative }
 header nav::after, .cover::after { content: ""; position: absolute; inset: auto var(--gutter) 0; border-bottom: 2px solid }
-header nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; text-decoration: none; font-size: var(--small); font-weight: 670; letter-spacing: -.025em }
+header nav a { overflow-wrap: normal; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; text-decoration: none; font-size: var(--small); font-weight: 670; letter-spacing: -.025em }
 header nav a:not(.button):hover, header nav [aria-current]:not(.button) { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .4em }
 header nav .button[aria-current] { background: var(--red) }
 header nav .brand { gap: 12px; margin-right: auto; font-size: var(--sub); font-weight: 780; text-decoration: none !important }
@@ -116,6 +117,10 @@ main > .cover:last-child { margin-bottom: 64px }
 .long .top, .long .lede { margin: 0 }
 .long .top { grid-row: 1 / 3 }
 
+.edge .stand { margin-right: calc(-1 * var(--gutter)) }
+.edge .stand img { object-position: 100% 100% }
+.inside { display: grid; gap: clamp(48px, 5vw, 80px) }
+
 /* A brass pole, twisted, and two gallops. */
 .pole { position: absolute; width: 20px; top: -16px; bottom: 0; border-radius: 10px; background: linear-gradient(90deg, #5a3a0c99, #fff6cf66 38%, #0000 55%, #4a2c0899), repeating-linear-gradient(28deg, #c98f2b 0 9px, #8a5a14 9px 13px, #f1cf73 13px 18px) }
 .ride .stand img { height: 86%; inset: 5% 0 auto }
@@ -127,17 +132,25 @@ main > .cover:last-child { margin-bottom: 64px }
 /* Home */
 .home { isolation: isolate; padding-top: min(4vw, 64px) }
 .home h1 { display: flex; flex-wrap: wrap; justify-content: space-between; text-align: center; font-size: var(--cover) }
-.home h1 span { font-size: 1em; padding-bottom: .1em; margin-bottom: -.1em }
-.home h1 span:first-child { width: 100% }
-.home h1 span:nth-child(2)::after { animation-delay: .12s }
-.home h1 span:last-child { --at: 60% 82%; background-position: 60% 82% }
-.home h1 span:last-child::after { animation-delay: .24s }
-.home h1 b { position: absolute; width: 10%; height: 50%; background: url(/images/sprig.svg) center / contain no-repeat; left: 0; top: 0 }
-.home h1 b + b { left: auto; right: 0; transform: scaleX(-1) }
-.bear { width: 50%; margin: -8% auto 0 }
-.intro, .today { position: absolute; width: 21.5%; bottom: 9% }
-.intro { left: var(--gutter) }
-.today { right: var(--gutter); text-align: center }
+.home h1 .paint { font-size: 1em; padding-bottom: .1em; margin-bottom: -.1em }
+.home .line { display: flex; justify-content: center; align-items: center; gap: .16em; width: 100% }
+.home .paint:nth-of-type(2)::after { animation-delay: .12s }
+.home .paint:nth-of-type(3) { background-position: 60% 82% }
+.home .paint:nth-of-type(3)::after { animation-delay: .24s }
+.home h1 b { flex: none; width: .84em; height: .7em; background: url(/images/sprig.svg) center / contain no-repeat }
+.home h1 .paint + b { transform: scaleX(-1) }
+.bear { width: 100% }
+@media (min-width: 951px) {
+  .home { display: grid; grid-template-columns: 1fr 2.2fr 1fr; column-gap: var(--gap); align-items: end }
+  .home h1 { grid-column: 1 / -1 }
+  .bear { grid-column: 2; grid-row: 2; margin-top: max(-7vw, -112px) }
+  .intro, .today { grid-row: 2; padding-block: 24px 48px }
+  .intro { grid-column: 1 }
+  .today { grid-column: 3 }
+  .intro p { font-size: var(--sub); font-weight: 600; line-height: 1.25; letter-spacing: -.02em }
+}
+.today { text-align: center }
+.today .button { margin-top: 16px }
 .today .action { justify-content: center }
 .today svg { width: 48px; stroke: var(--red); stroke-width: 3; fill: none; stroke-linecap: round }
 .today p { font-size: var(--sub); font-weight: 740; letter-spacing: -.018em; line-height: 1.25 }
@@ -189,11 +202,12 @@ main > .cover:last-child { margin-bottom: 64px }
 .three { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 48px clamp(32px, 4vw, 64px); align-items: start }
 .beside { align-items: center }
 .beside > img { max-height: 620px; object-fit: cover }
+.beside > img.whole { object-fit: contain }
 .mayors img { aspect-ratio: 1; object-fit: cover; object-position: 50% 0 }
-.beside > img:first-child { grid-column: 1 / 7 }
-.beside > img:first-child + div { grid-column: 8 / -1 }
+.beside > :is(img, figure):first-child { grid-column: 1 / 7 }
+.beside > :is(img, figure):first-child + div { grid-column: 8 / -1 }
 .beside > div:first-child { grid-column: 1 / 6 }
-.beside > div:first-child + img { grid-column: 7 / -1 }
+.beside > div:first-child + :is(img, figure) { grid-column: 7 / -1 }
 .rule { border-top: 3px double; margin-top: 0 }
 .rule.spread + .rule.spread, .rule.spread { padding-top: clamp(56px, 7vw, 112px) }
 .price { font-size: var(--sub); font-weight: 740; letter-spacing: -.02em; line-height: 1.25 }
@@ -245,7 +259,7 @@ details > div { padding-bottom: 24px }
 .prose > * + * { margin-top: 20px }
 .prose h2, .prose h3 { font-size: var(--sub); margin-top: 40px; margin-bottom: 0 }
 .sheets { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 56px var(--gap) }
-.sheets img { background: #fff; aspect-ratio: 4 / 3; object-fit: contain; padding: 16px; margin-bottom: 16px; mix-blend-mode: multiply }
+.sheets img { background: #fff; aspect-ratio: 4 / 3; object-fit: contain; padding: 16px; margin-bottom: 16px }
 .boards { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 40px var(--gap); align-items: end }
 .boards li { max-width: none }
 .boards img { height: min(14vw, 220px); object-fit: contain; object-position: 50% 100%; margin-bottom: 12px }
@@ -255,7 +269,15 @@ details > div { padding-bottom: 24px }
 .h3 { font-size: var(--sub); margin-bottom: 16px }
 .after { margin-top: 48px }
 .animals .plain { text-decoration: none; text-align: center; font-weight: 740 }
-.gifts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 40px var(--gap) }
+.gifts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 40px var(--gap); max-width: 1000px }
+.ways { border-top: 1px solid }
+.ways > div { display: grid; grid-template-columns: 5fr 7fr; gap: 4px var(--gap); padding-block: 24px; border-bottom: 1px solid }
+.ways dt { font-size: var(--sub); font-weight: 780; letter-spacing: -.025em; line-height: 1.15 }
+.ways .action { margin-top: 8px }
+.still .paint::after { display: none }
+/* Hanging animals hang from the rail. Beams run to the edges. */
+.animals .hang { border-bottom: 0; border-top: 6px solid var(--red) }
+.animals .hang img { padding-top: 0; object-position: 50% 0 }
 .gifts dt { font-size: var(--title); font-weight: 850; letter-spacing: -.03em; line-height: 1.1; color: var(--red) }
 .votes { max-width: 34em; margin-top: 0 }
 .press li + li, .when li + li { margin-top: 12px }
@@ -276,7 +298,6 @@ footer .note p { max-width: 62em }
   :root { --nav: 80px }
   header nav .brand { font-size: var(--body) }
   .brand img { width: 52px }
-  .intro, .today { bottom: 5%; width: 22% }
   .workshop div { grid-column: 3 / 8 }
   .workshop img:last-child { grid-column: 8 / -1 }
   .frame div { grid-column: 1 / 6 }
@@ -290,11 +311,12 @@ footer .note p { max-width: 62em }
   .animals.small .rider { height: 19vw }
 }
 @media (max-width: 950px) {
+  .home h1 b { display: none }
   header nav { justify-content: space-between; gap: 8px }
-  header nav .brand { line-height: 1.1; max-width: 164px; margin: 0; justify-content: start }
+  header nav .brand { white-space: normal; line-height: 1.1; max-width: 164px; margin: 0; justify-content: start }
   .home { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 var(--gap); padding-block: 48px }
   .home h1, .bear { grid-column: 1 / -1 }
-  .bear { width: 53%; margin-top: -7% }
+  .bear { width: 53%; margin: -7% auto 0 }
   .intro::before { content: ""; position: absolute; left: var(--gutter); right: var(--gutter); margin-top: -32px; border-top: 2px solid }
   .intro, .today { position: static; width: auto; padding-top: 32px }
   .intro { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start }
@@ -307,21 +329,26 @@ footer .note p { max-width: 62em }
   .help section { grid-column: span 6; align-self: start }
   .animals { grid-template-columns: repeat(3, minmax(0,1fr)) }
   .animals .rider { height: 25vw }
-  .foot, .gifts { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .foot { grid-template-columns: repeat(2, minmax(0,1fr)) }
   .news, .sheets { grid-template-columns: repeat(2, minmax(0,1fr)) }
   .boards { grid-template-columns: repeat(3, minmax(0,1fr)) }
   .boards img { height: 19vw }
 }
 @media (max-width: 700px) {
-  :root { --nav: 120px }
-  header nav { flex-wrap: wrap; height: auto; min-height: var(--nav); padding-block: 8px; align-content: center; gap: 4px }
-  header nav .brand { flex: 1 0 70%; max-width: calc(100% - 56px); gap: 8px }
+  :root { --nav: 104px }
+  header nav { padding-block: 4px 6px; align-content: center; gap: 0 4px }
+  header nav .brand { flex: 1 0 calc(100% - 120px); max-width: none; gap: 8px }
+  header nav .button { order: 1 }
+  header nav a:not(.brand, .button) { order: 2; flex: 1 0 auto }
   .cover h1 { overflow-wrap: anywhere }
-  .brand img { width: 44px }
+  /* At this size one or two colors to a word read as paint, and more read as mud. */
+  .paint { background-size: auto 320%; -webkit-text-stroke: .6px var(--ink) }
+  .paint::after { -webkit-text-stroke: 0 }
+  .brand img { width: 40px }
   header nav .button { padding: 8px 12px; min-height: 44px }
   .home { display: block; padding-block: 32px }
   .home h1 { font-size: min(11.5vw, 64px); justify-content: center; column-gap: .22em; line-height: 1.04 }
-  .home h1 b { display: none }
+  .home .line { display: contents }
   .bear { width: min(95%, 380px); margin-top: 24px }
   .intro { display: block }
   .intro::before { margin-top: -24px }
@@ -335,7 +362,7 @@ footer .note p { max-width: 62em }
   .grid > * { grid-area: auto !important }
   .music img { width: 48% }
   .music p { font-size: var(--body); line-height: 1.5; letter-spacing: 0 }
-  .frame img, .beside > img:first-child:not(.lead) { order: 1 }
+  .frame img, .beside > :is(img, figure):first-child:not(.lead) { order: 1 }
   .workshop img:first-child { height: 36vw }
   .town { margin-bottom: 32px; gap: 16px }
   .panorama { height: 64vw; object-fit: cover }
@@ -348,6 +375,7 @@ footer .note p { max-width: 62em }
   .ride .stand { height: 70vw }
   .pole { width: 14px }
   .cover .top { height: auto; max-height: 90vw; margin-top: 0 }
+  .ways > div { grid-template-columns: minmax(0,1fr) }
   .two, .three, .levels, .prints, .news { grid-template-columns: minmax(0,1fr) }
   .levels .stool { height: 44vw }
   .animals, .animals.small, .sheets, .boards { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 32px }

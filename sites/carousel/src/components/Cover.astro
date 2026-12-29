@@ -15,12 +15,15 @@ interface Props {
   pole?: boolean;
   /** Long headlines (news posts) use the smaller size. */
   long?: boolean;
+  /** No carving animation. */
   still?: boolean;
+  /** The picture runs off the right side, for an animal on a beam. */
+  edge?: boolean;
   verbatim?: boolean;
 }
-const { title, animal, alt = '', photo, whole = false, paint, pole = false, long = false, still = false, verbatim = false } = Astro.props;
+const { title, animal, alt = '', photo, whole = false, paint, pole = false, long = false, still = false, edge = false, verbatim = false } = Astro.props;
 ---
-<div class:list={['cover', 'page', { ride: pole, still, long, pictured: photo }]}>
+<div class:list={['cover', 'page', { ride: pole, still, long, edge, pictured: photo }]}>
   <h1 class="paint" data-t={title} data-verbatim={verbatim ? '' : undefined} style={paint ? `--fill:url(/paint/${paint}.webp)` : undefined}>{title}</h1>
   <div class="lede"><slot /></div>
   {animal && <div class="stand">{pole && <span class="pole" />}<Pic name={`animals/${animal}`} alt={alt} sizes="(max-width: 700px) 80vw, 45vw" eager /></div>}

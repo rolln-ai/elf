@@ -10,7 +10,7 @@ const later = [['Three-toed sloth', '/the-three-toed-sloth-her-two-butterflies/'
 <Base menu="animals" title="Meet the animals" description="Every hand-carved animal you can ride on the Carousel of Happiness, each with its own portrait and story.">
   <Cover title="Meet the animals" animal="pony" alt="The Navajo pony, cantering" pole>
     <p>There is one horse, a Navajo pony. The rest? Well, check them out.</p>
-    <p>Scott Harrison carved them all from basswood between 1986 and 2006. Choose one to see its portrait and read about it.</p>
+    <p>Scott Harrison carved them all from basswood, starting in 1986. Choose one to see its portrait and read about it.</p>
   </Cover>
   <section class="page spread" aria-label="Animals you can ride">
     <Animals list={animals.map((a) => ({ name: a.name, art: a.slug, alt: a.alt, pole: a.pole, href: `/about/animals/${a.slug}/` }))}>
@@ -21,7 +21,7 @@ const later = [['Three-toed sloth', '/the-three-toed-sloth-her-two-butterflies/'
     <h2>Watching from the rafters</h2>
     <p>These carved animals live around the building. They aren’t for riding.</p>
     <ul class="animals small still">
-      {small.map(([name, art, alt]) => <li><span class="rider bare"><img src={`/animals/${art}-360.webp`} alt={alt} width="360" height="300" loading="lazy"></span><span class="name plain">{name}</span></li>)}
+      {small.map(([name, art, alt]) => <li><span class:list={['rider', 'bare', { hang: ['orangutan', 'lemur'].includes(art) }]}><img src={`/animals/${art}-360.webp`} alt={alt} width="360" height="300" loading="lazy"></span><span class="name plain">{name}</span></li>)}
     </ul>
     <h3 class="after">Newer arrivals</h3>
     <ul class="links">{later.map(([name, href]) => <li><a class="action" href={href}>{name}</a></li>)}</ul>

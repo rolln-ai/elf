@@ -14,6 +14,8 @@ The rebuild uses the Carousel's own words. These are the slips and mismatches we
 
 ## Dates and facts to confirm
 
+- **When it's open.** The Visit page says 7 days a week from Memorial Day through Labor Day and weekends the rest of the year. The posted hours also include Monday and Thursday. The rebuild shows only the posted hours. Please confirm the summer ones.
+- **The carving years.** One page says 1986 to 2006. Others say 26 years. The rebuild says he started in 1986, and that it took 26 years.
 - **The patent.** The exhibition says 1905. The patent drawing beside it says 1907.
 - **The carousel's year.** It's called a 1910 Looff carousel, and also said to have been delivered in 1917. The rebuild says "1910" for the machine and "1917" for its arrival at Saltair.
 - **St. Joseph.** The Adopt an Animal page puts Silver Beach in St. Joseph, Missouri in one place and Michigan in another. The rebuild says Michigan, like the other pages.
@@ -38,6 +40,7 @@ The rebuild uses the Carousel's own words. These are the slips and mismatches we
 ## Things the rebuild shortened
 
 - **News posts** are trimmed. Fire relief and matching-gift posts leave out the dates and amounts that have passed.
+- **"A Cozy Season Party"** invites people to listen to the podcast, so the rebuild links those words to it.
 - **Scott's shed diary** is one page of selected entries in his own words.
 - **The history exhibition** leaves out the entry titled "The Nederland community builds its carousel house."
 - **A campaign post's** partner names are left out.

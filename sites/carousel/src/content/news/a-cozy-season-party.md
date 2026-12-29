@@ -4,7 +4,7 @@ date: 2025-12-18
 photo: board-church-photo
 alt: "A painting from the carousel of a small church in snow"
 ---
-Don’t want to read it?  Listen to the Podcast!
+Don’t want to read it?  [Listen to the Podcast!](/carousel-podcast/)
 
 There’s a special party that happens every year. It’s not the Met Gala or a White House state dinner. It’s not Coachella or Burning Man or even Uncle Ira’s Annual Chili Cook Off. The party isn’t featured in Page Six, and there’s no mention of it in the New York Times. In fact, no invitations are sent out, no public event listed on a calendar anywhere. Because every single year, for the last 15 years, invited guests know exactly when the party will be. At dusk. On an even numbered day in December. Between the first and third snowfalls. Every year. Just like clockwork.  As the day approaches, guests know it is coming. They can feel it. First, the days become shorter and shorter, then the temperature drops. Next, the winds begin to howl and and howl and howl and…with every gale and every gust, the anticipation for what’s coming builds and builds. The anticipation for what’s coming builds and builds as the barometric pressure goes down, down, down.
 

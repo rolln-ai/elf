@@ -11,7 +11,7 @@ const PHOTOS = {
   gears: ['gears'], rafters: ['maintenance-in-the-rafters'], 'ring-work': ['volunteers-repairing'],
   garden: ['garden-volunteer'], parade: ['parade-volunteers'], ramp: ['ramp-and-wheelchair'], rider: ['rider-hugging-rooster'], 'workshop-wall': ['workshop-wall'], aspens: ['aspens-nederland'],
   'party-table': ['party-table'], 'pig-mayor': ['pig-mayor'], 'giraffe-mayor': ['giraffe-mayor'], 'moose-close-up': ['moose-close-up'], 'zebra-on-carousel': ['zebra-on-carousel'],
-  'staff-and-board': ['staff-and-board-2022'], 'butterfly-outside': ['butterfly-outside'], 'fire-morning': ['fire-morning'], 'podcast-cover': ['podcast-cover'],
+  'peacock-close-up': ['peacock-close-up'], 'staff-and-board': ['staff-and-board-2022'], 'butterfly-outside': ['butterfly-outside'], 'fire-morning': ['fire-morning'], 'podcast-cover': ['podcast-cover'],
   tortoise: ['tortoise'], sloth: ['sloth'], beehive: ['beehive'], cherubs: ['cherubs'], 'wolf-owl': ['wolf-owl'], 'moose-tools': ['moose-tools'], wall: ['somewhere-else-giraffe'],
   'giraffe-sketch': ['shed-giraffe-sketch'], 'window-ocean': ['window-ocean', [0.02, 0.12, 0.96, 0.8]],
   'board-church-photo': ['board-church', [0.02, 0.05, 0.96, 0.9]], 'board-boat': ['board-boat', [0.02, 0.05, 0.96, 0.9]], 'board-milkmaid': ['board-milkmaid', [0.02, 0.05, 0.96, 0.9]], 'board-lighthouse': ['rounding-board-lighthouse', [0.03, 0.06, 0.94, 0.84]],

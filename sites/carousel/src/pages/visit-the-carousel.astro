@@ -25,7 +25,7 @@ import { file, site, store } from '../lib/site';
           </tbody>
         </table>
         <div class="acts"><a class="action" href={store('/product/10-ride-punch-card/')}>Buy a punch card</a><a class="action" href="/join/">See memberships</a></div>
-        <p>The carousel is generally open 7 days a week from Memorial Day through Labor Day. To check before a long drive, call <a href={`tel:${site.tel}`}>{site.phone}</a>.</p>
+        <p>To check before a long drive, call <a href={`tel:${site.tel}`}>{site.phone}</a>.</p>
       </div>
     </div>
   </section>
@@ -47,17 +47,26 @@ import { file, site, store } from '../lib/site';
 
   <section class="page rule spread">
     <h2>More to do inside</h2>
-    <div class="three">
-      <div><h3>Puppet theater</h3><p>Upstairs, in the front of a restored band organ, with animal puppets to borrow. Kids run the show.</p></div>
-      <div><h3>The gears window</h3><p>Watch the carousel’s 100-year-old gears turn from above.</p></div>
-      <div><h3>The Wonder Box</h3><p>Write a message or draw a picture about what brings wonder to your life.</p></div>
-      <div>
-        <h3>Story Catcher</h3>
-        <p>Record a story with a friend or family member in a sound booth, up to 20 minutes. The recording is yours. The suggested $10 donation includes a USB drive.</p>
-        <a class="action" href={file('How-to-Catch-a-Story.pdf')}>Tips for telling a story (PDF)</a>
+    <div class="inside">
+      <div class="grid beside">
+        <Pic name="gears" alt="The big iron gears that turn the carousel" />
+        <div><h3>The gears window</h3><p>Watch the carousel’s 100-year-old gears turn from above.</p></div>
       </div>
-      <div><h3>History exhibit</h3><p>Photos in the carousel room, from an 1876 Coney Island ride to this one.</p><a class="action" href="/carousel-history-exhibition/">See the photos</a></div>
-      <div><h3>Gift shop</h3><p>Books, puppets, posters, and the work of local artists.</p><a class="action" href={store('/shop/')}>Shop online</a></div>
+      <div class="grid beside">
+        <div><h3>History exhibit</h3><p>Photos in the carousel room, from an 1876 Coney Island ride to this one.</p><a class="action" href="/carousel-history-exhibition/">See the photos</a></div>
+        <Pic name="ex-looff-first" alt="An old photograph of riders on Looff’s first carousel" />
+      </div>
+      <div class="two">
+        <div>
+          <h3>Story Catcher</h3>
+          <p>Record a story with a friend or family member in a sound booth, up to 20 minutes. The recording is yours. The suggested $10 donation includes a USB drive.</p>
+          <a class="action" href={file('How-to-Catch-a-Story.pdf')}>Tips for telling a story (PDF)</a>
+        </div>
+        <div>
+          <h3>And there’s more</h3>
+          <p>A puppet theater upstairs, in the front of a restored band organ, has gently used animal puppets for creative play. At the Wonder Box, write a message or draw a picture about what brings wonder to your life. The gift shop has books, puppets, posters, and the work of local artists, and you can <a href={store('/shop/')}>shop online</a>.</p>
+        </div>
+      </div>
     </div>
   </section>
 

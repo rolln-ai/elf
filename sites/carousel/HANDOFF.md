@@ -12,7 +12,7 @@ A volunteer-built rebuild of https://carouselofhappiness.org/ for Elf Days, Day 
 - **A shorter menu.** It had about 40 items.
 - **A page for each of 33 animals,** with its name filled in with its own paint.
 - **Scott's shed diary in one place.** 48 short posts became one page about the Somewhere Else Wall.
-- **One typeface (Bitter), four text sizes plus the cover, and one spacing scale,** all at the top of `src/styles/site.css`.
+- **One typeface (Bitter), a short set of text sizes, and one spacing scale,** all at the top of `src/styles/site.css`.
 
 ## Change the hours
 

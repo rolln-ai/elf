@@ -1,6 +1,6 @@
 # Handoff email: Carousel of Happiness
 
-From `templates/handoff-email.md`. Haydn approved the site on December 29, 2026 and asked for this to be queued. It's saved in haydn@rolln.ai's Gmail Drafts with both cards and the private note attached. **Not sent.**
+From `templates/handoff-email.md`. **Sent Dec 29, 2026** from haydn@rolln.ai at Haydn's request in the thread, with both cards and the private note attached.
 
 **From:** haydn@rolln.ai.
 **To:** info@carouselofhappiness.org, the address on the Carousel's own site.
@@ -22,7 +22,7 @@ Haydn
 
 Notes for Haydn:
 
-- **Private note:** attached to the draft as a PDF. The original is on Haydn's Mac. It stays out of this public repository.
+- **Private note:** attached as a PDF. The original is on Haydn's Mac. It stays out of this public repository.
 - **Cards:** both X cards are attached as JPEGs.
 - **Nothing on the preview takes a payment or sends a message.** Tickets, gifts, memberships, and forms open the Carousel's own pages.
 - **Things only the Carousel can settle** are in `sites/carousel/docs/suggested-edits.md`.
@@ -33,7 +33,7 @@ Checklist:
 - [x] Offers to host the site for a year for free, at no cost to them.
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200.
 - [x] The GitHub link returns 200 (checked after the merge).
-- [ ] Sent.
+- [x] Sent Dec 29, 2026 over Gmail SMTP. Confirmed in Sent with all three attachments, and the Gmail draft was moved to Trash.
 
 X post (draft, not posted). Haydn posts it by hand with `handoff/carousel-x-before.jpg` and `handoff/carousel-x-after.jpg`, Before first:
 

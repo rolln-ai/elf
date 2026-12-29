@@ -102,7 +102,7 @@ vercel build --prod --yes --scope rolln
 vercel deploy --prebuilt --prod --yes --scope rolln
 ```
 
-The homepage concepts are a separate project, `elf-picketwire-concepts`, deployed the same way from `sites/picketwire/gallery/`.
+The homepage concepts are a separate project, `elf-picketwire-concepts`, deployed the same way from `sites/picketwire/gallery/`. Keep it disconnected from Git: linking the folder can connect it, and then a merge to `main` would replace the gallery.
 
 ## Old addresses
 

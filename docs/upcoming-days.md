@@ -55,6 +55,7 @@ Each line comes from the organization's own site, and every URL loaded (HTTP 200
 | --- | --- | --- | --- |
 | Full Circle of Lake County | Leadville | https://www.fullcircleleadville.org/ | "Full Circle of Lake County empowers our community through youth development, family supports, immigrant services, and resource connection" (home page). **Started Dec 8, 2026 (Day 8)** |
 | Colorado Farm to Table | Salida | https://www.coloradofarmtotable.org/ | "Our Mission is to sustainably grow nutritious vegetables for donation to those in need of healthy food throughout Colorado" (home page). **Started Dec 20, 2026 (Day 20)** |
+| Carousel of Happiness | Nederland (Boulder County) | https://carouselofhappiness.org/ | "A magical menagerie featuring 57 whimsical, hand-carved animals on a restored 1910 Looff carousel, turning to the music of a 1913 Wurlitzer band organ" (home page). **Started Dec 29, 2026 (Day 29)** |
 
 ## Western Slope
 

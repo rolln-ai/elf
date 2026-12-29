@@ -8,17 +8,17 @@ const FRAME = [0.085, 0.09, 0.83, 0.81]; // the prints on display are photograph
 const PHOTOS = {
   portrait: ['scott-as-marine', [0.03, 0.02, 0.94, 0.96]], 'scott-carving': ['coyote-being-carved'], 'carving-dust': ['shed-bear-dust'], 'carousel-panorama': ['carousel-panorama'],
   'carousel-warm': ['carousel-wide-warm'], 'carousel-at-night': ['carousel-at-night'], maker: ['../../concepts/gpt/assets/maker'], 'building-and-sign': ['building-and-sign'], 'first-rabbit': ['first-rabbit'],
-  'giraffe-bare': ['giraffe-in-bare-wood'], 'giraffe-painted': ['giraffe-painted'], gears: ['gears'], rafters: ['maintenance-in-the-rafters'], 'ring-work': ['volunteers-repairing'],
+  gears: ['gears'], rafters: ['maintenance-in-the-rafters'], 'ring-work': ['volunteers-repairing'],
   garden: ['garden-volunteer'], parade: ['parade-volunteers'], ramp: ['ramp-and-wheelchair'], rider: ['rider-hugging-rooster'], 'workshop-wall': ['workshop-wall'], aspens: ['aspens-nederland'],
-  'party-table': ['party-table'], 'story-booth': ['story-booth'], 'pig-mayor': ['pig-mayor'], 'giraffe-mayor': ['giraffe-mayor'], 'moose-close-up': ['moose-close-up'], 'zebra-on-carousel': ['zebra-on-carousel'],
-  'peacock-close-up': ['peacock-close-up'], 'staff-and-board': ['staff-and-board-2022'], 'butterfly-outside': ['butterfly-outside'], 'fire-morning': ['fire-morning'], 'podcast-cover': ['podcast-cover'],
-  tortoise: ['tortoise'], sloth: ['sloth'], beehive: ['beehive'], cherubs: ['cherubs'], 'wolf-owl': ['wolf-owl', [0.13, 0.04, 0.74, 0.92]], macaw: ['macaw'], 'moose-tools': ['moose-tools'], wall: ['somewhere-else-giraffe'],
-  'giraffe-sketch': ['shed-giraffe-sketch'], 'window-ocean': ['window-ocean', [0.02, 0.12, 0.96, 0.8]], 'window-scarlet': ['window-scarlet', [0.02, 0.05, 0.96, 0.85]],
+  'party-table': ['party-table'], 'pig-mayor': ['pig-mayor'], 'giraffe-mayor': ['giraffe-mayor'], 'moose-close-up': ['moose-close-up'], 'zebra-on-carousel': ['zebra-on-carousel'],
+  'staff-and-board': ['staff-and-board-2022'], 'butterfly-outside': ['butterfly-outside'], 'fire-morning': ['fire-morning'], 'podcast-cover': ['podcast-cover'],
+  tortoise: ['tortoise'], sloth: ['sloth'], beehive: ['beehive'], cherubs: ['cherubs'], 'wolf-owl': ['wolf-owl'], 'moose-tools': ['moose-tools'], wall: ['somewhere-else-giraffe'],
+  'giraffe-sketch': ['shed-giraffe-sketch'], 'window-ocean': ['window-ocean', [0.02, 0.12, 0.96, 0.8]],
   'board-church-photo': ['board-church', [0.02, 0.05, 0.96, 0.9]], 'board-boat': ['board-boat', [0.02, 0.05, 0.96, 0.9]], 'board-milkmaid': ['board-milkmaid', [0.02, 0.05, 0.96, 0.9]], 'board-lighthouse': ['rounding-board-lighthouse', [0.03, 0.06, 0.94, 0.84]],
   ...Object.fromEntries(['patent', 'looff-first', 'saltair', 'arriving', 'mirrors', '1986', 'disassemble', 'assembled', 'animals-await'].map((n) => [`ex-${n}`, [`ex-${n}`, FRAME]])),
-  ...Object.fromEntries(fs.readdirSync('docs/photos').filter((f) => /^shed-(?!bear-dust|giraffe-sketch)/.test(f)).map((f) => [f.slice(0, -5), [f.slice(0, -5)]])),
+  ...Object.fromEntries(fs.readdirSync('docs/photos').filter((f) => /^shed-(?!bear-dust|giraffe-sketch|giraffe-head)/.test(f)).map((f) => [f.slice(0, -5), [f.slice(0, -5)]])),
 };
-const OVALS = ['board-gorillas', 'board-rhinos', 'board-whales', 'rounding-board-elephants', 'rounding-board-leopards'];
+const OVALS = ['board-gorillas', 'board-rhinos', 'board-whales', 'rounding-board-elephants'];
 const SIZES = [480, 900, 1500];
 for (const d of ['photos', 'animals', 'paint', 'images']) fs.mkdirSync(`public/${d}`, { recursive: true });
 const dims = {};

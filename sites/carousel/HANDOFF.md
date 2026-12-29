@@ -69,7 +69,8 @@ The browser check and the share picture use Playwright from the Elf Days folder 
 | Tickets, punch cards, gift certificates, and the shop | Links to the same shop |
 | One-time and monthly donation forms | Links to the same forms |
 | Memberships (four levels, online and at the register) | Links to the same sign-up forms |
-| Account, cart, login, and donation history | Old addresses go to the same pages |
+| Account, cart, checkout, login, and donation history | Old addresses, and everything below them, go to the same place on the store |
+| Thank-you, confirmation, and cancelled-order pages | Old addresses go to the same pages on the store |
 | Group visit and rental forms | Links to the same forms |
 | Painting (rounding board) adoption form | Link to the same form |
 | Animal adoption and memorial bench forms | Their old addresses still go there, but no page links to them. The site says every animal is adopted |
@@ -80,9 +81,11 @@ The browser check and the share picture use Playwright from the Elf Days folder 
 | Coloring pages (PDF) | Links to the Carousel's own files |
 | Annual reports and board papers (PDF) | Links to the Carousel's own files |
 | Podcast player | Links to Apple Podcasts, Spotify, YouTube, and Amazon Music |
-| Guestbook | Left out. Visitors' comments include children's names |
+| Guestbook | Not moved |
 
-`scripts/check-output.mjs` runs in every build. An outside address that isn't in `scripts/approved-links.json`, or a gift or payment button that goes anywhere but its own page, stops the build. Open a new address in a browser first, then add it.
+`scripts/check-output.mjs` runs in every build. Every outside link is saved in `scripts/links.json` as its page, its words, and its address. A new, moved, or swapped link stops the build, and so does a link to a page that isn't there, a wrong phone number or P.O. box, or HTML in a news post.
+
+**To add or change an outside link:** open it in a browser, add the address to `scripts/approved-links.json` if it's new, run `pnpm build`, then `node scripts/check-output.mjs --approve`. Read what changed in `scripts/links.json` before you save it.
 
 ## Deploy
 
@@ -93,26 +96,44 @@ cd sites/carousel
 vercel link --yes --project elf-carousel --scope rolln
 vercel build --prod --yes --scope rolln
 vercel deploy --prebuilt --prod --yes --scope rolln
+rm -f .vercel/.env.*.local .env.local      # Vercel leaves a private token here
 ```
 
 The homepage concepts are a separate project, `elf-carousel-concepts`, deployed with `gallery/deploy.sh`.
 
 ## Old addresses
 
-All 350 addresses found on the old site are covered in [docs/url-map.csv](docs/url-map.csv), decided in `scripts/redirects.mjs`. 35 stay where they were, 196 go straight to the page that replaced them, 104 go to the shop, forms, and accounts on the current site, and 15 are gone. The live check is in [docs/redirect-check.md](docs/redirect-check.md).
+All 353 addresses found on the old site are covered in [docs/url-map.csv](docs/url-map.csv), decided in `scripts/redirects.mjs`. 35 stay where they were, 196 go straight to the page that replaced them, 114 go to the shop, forms, and accounts on the current site, and 8 are gone. The live check is in [docs/redirect-check.md](docs/redirect-check.md).
 
 ## Cutover to carouselofhappiness.org
 
 Only with the Carousel's written go-ahead. **The order matters,** because the shop, gifts, and memberships live on the same address today.
 
-1. Keep a full backup of the WordPress site: files, database, and media library.
-2. Settle the first table in [docs/suggested-edits.md](docs/suggested-edits.md).
-3. Move WordPress to its own address, such as `shop.carouselofhappiness.org`. Then test a ticket, a gift, a membership, and each form there. Update the payment service's allowed addresses, receipts, and emails. Ask whoever runs WordPress to do this.
-4. Set `STORE_ORIGIN=https://shop.carouselofhappiness.org`, `SITE_URL=https://carouselofhappiness.org`, and `INDEXABLE=1`, then build and deploy. The build stops if the shop and the site have the same address, because every ticket link would loop.
-5. Attach `carouselofhappiness.org` and `www.carouselofhappiness.org` to the Vercel project. Change only the website records, and leave the email (MX, SPF, and DKIM) records alone.
-6. Run `node scripts/check-redirects.mjs https://carouselofhappiness.org` with `STORE_ORIGIN` set, buy one ticket, and submit `/sitemap-index.xml` in Google Search Console.
-7. Hide the old pages on the WordPress address from search, except the shop, so there aren't two of everything.
-8. Delete the Vercel project `elf-carousel-concepts`.
+**Before the day**
+
+1. Keep a full backup of the WordPress site: files, database, and media library. Export every DNS record.
+2. Settle the first table in [docs/suggested-edits.md](docs/suggested-edits.md), and the private notes sent with it.
+3. Write down who can get into each account: the domain registrar, DNS, WordPress hosting, WordPress itself, the payment services, the volunteer Google Form, Every.org, the podcast, and social media. Turn on two-step sign-in, and remove people who have left.
+4. List every address the payment services report to, every page donors return to, and every link in receipts. If any of them uses the main address, a gift or renewal could be charged and never recorded once the site moves.
+5. A day ahead, lower the wait time (TTL) on the website's DNS records, and save the old values so the change can be undone.
+
+**Move WordPress first**
+
+6. Give WordPress its own address, such as `shop.carouselofhappiness.org`, with its own HTTPS certificate. **Change both address settings inside WordPress** (WordPress Address and Site Address) and any links saved with the old one. If they still say `carouselofhappiness.org`, every ticket and gift link will go around in a circle, and this site's build can't see it.
+7. Move every payment notice address, return page, and receipt link from step 4 to the new address.
+8. In a private window, open the shop, a donation form, a membership, a booking form, the cart, and the sign-in page on `shop.`. Each must open without passing through the main address.
+9. Make one small gift, one renewal, one refund, and one cancelled order. Check that each is recorded. Send a receipt and a password reset to an outside mailbox, and check that both arrive.
+10. Give staff the new WordPress sign-in address. `/wp-admin/` on the main address will stop working.
+
+**Then this site**
+
+11. Set `STORE_ORIGIN=https://shop.carouselofhappiness.org`, `SITE_URL=https://carouselofhappiness.org`, and `INDEXABLE=1`, then build and deploy. This was test-built on December 29, 2026, and passed.
+12. Attach `carouselofhappiness.org` and `www.carouselofhappiness.org` to the Vercel project. Change only the website records. Leave the email (MX, SPF, DKIM, and DMARC) and verification records alone.
+13. Run `node scripts/check-redirects.mjs https://carouselofhappiness.org` with `STORE_ORIGIN` set. Repeat step 8 from the live site, and buy one ticket. If anything loops, put the old DNS values back.
+14. Submit `/sitemap-index.xml` in Google Search Console. Hide the old pages on the WordPress address from search, except the shop, so there aren't two of everything.
+15. Delete the Vercel project `elf-carousel-concepts`.
+
+WordPress, its plugins, customer accounts, and payment data still need updates and backups. This site doesn't make them safer.
 
 ## Maintain it
 
@@ -120,6 +141,8 @@ Only with the Carousel's written go-ahead. **The order matters,** because the sh
 - **If someone asks to have a photo taken down,** remove it from `public/photos/`, `docs/photos/`, and `concepts/`, check `public/og.jpg`, delete old deployments and the concepts project, and remember that Git keeps old versions.
 - **Updates:** versions are pinned and the lockfile is committed. Run `pnpm audit` and `pnpm outdated` every few months.
 - **Editing without code:** the files above can be edited on GitHub. There's no editor or login on this site, so there's nothing to hack. If staff want forms to fill in, add Decap CMS the way [Day 28 describes](../picketwire/HANDOFF.md#turn-on-the-editor).
-- **The Carousel should own:** its domain, its GitHub repository, and its Vercel project, each with two people who can get in.
+- **The Carousel should own:** its domain, its GitHub repository, and its Vercel project, each with two people who can get in. Agree on who pays for hosting after the free year, and remove our access then.
+- **Copying the project out:** leave `.vercel` behind. It can hold a private token.
+- **Good to know:** browsers remember to use HTTPS on this address for 30 days. `/gone/` opens as a normal page when visited directly, and search engines are told to skip it.
 - **Backups:** the Git repository is the whole site.
 - **Typeface:** Bitter, under the SIL Open Font License ([docs/bitter-OFL.txt](docs/bitter-OFL.txt)).

@@ -18,7 +18,7 @@ const news = fs.readdirSync('src/content/news').map((f) => `/${f.slice(0, -3)}/`
 const pages = fs.readdirSync('src/pages', { recursive: true }).map(String).filter((f) => f.endsWith('.astro') && !/\[|404|gone/.test(f)).map((f) => `/${f.replace(/(^|\/)index\.astro$/, '$1').replace(/\.astro$/, '/')}`);
 const kept = new Set([...pages, ...news, ...animals]);
 
-const STORE_PATHS = /^\/(shop|product|product-category|register|plans|login|account|payments|auction-payments|once-donate|monthly-donate|recurring-donations|adoption-donation-form|adoptions-availability|animal-adoption-form|inner-rounding-board-adoption-form|outer-rounding-board-adoption-form|schedule-a-rental|schedule-a-group-visit|donation-history|donor-dashboard(-\d)?|carousel-newsletter|feedback|memorial-bench-donations|shopping-cart|digital-downloads)(\/|$)/;
+const STORE_PATHS = /^\/(shop|product|product-category|register|plans|login|account|payments|auction-payments|once-donate|monthly-donate|recurring-donations|adoption-donation-form|adoptions-availability|animal-adoption-form|inner-rounding-board-adoption-form|outer-rounding-board-adoption-form|schedule-a-rental|schedule-a-group-visit|donation-history|donor-dashboard(-\d)?|carousel-newsletter|feedback|memorial-bench-donations|shopping-cart|digital-downloads|cart|checkout|my-account|donation-complete|donation-confirmation|donation-failed|order-cancelled|thank-you|thanks|thank-you-for-your-support)(\/|$)/;
 const VISIT = '/visit-the-carousel/', NEAR = `${VISIT}#nearby`, SHED = '/about/somewhere-else-wall/', GIVE = '/getinvolved/', ADOPT = '/getinvolved/adopt-an-animal/', NEWS = '/carousel-blog/', STORY = '/about/the-story-of-the-carousel/', MAYOR = '/mayor-of-the-carousel/', YEAR = '/events/';
 // [new address, why, old addresses]
 const GROUPS = [
@@ -45,10 +45,8 @@ const GROUPS = [
 ];
 const TO_STORE = { 'pre-order-your-t-shirt-15-years-of-smiles': '/shop/', 'shop-in-our-expanded-online-store': '/shop/', store: '/shop/', 'shopping-cart': '/shop/' };
 const GONE = {
-  'carousel-guestbook': 'Visitors’ comments, with children’s names', 'covid-19-impact': 'Closure notice from 2020', 'covid-19-plan-latest-update': 'Rules from the pandemic',
-  'donation-complete': 'Only shown after a gift', 'donation-confirmation': 'Only shown after a gift', 'donation-failed': 'Only shown after a failed gift', 'order-cancelled': 'Only shown after a cancelled order',
-  'thank-you-for-your-support': 'Only shown after a gift', 'thank-you': 'Only shown after a form', thanks: 'Only shown after a form',
-  'front-admin': 'Staff page', 'operator-resources': 'Staff page', 'staff-calendar': 'Staff page', 'proofed-images': 'Staff page', test: 'Test page',
+  'carousel-guestbook': 'Not moved', 'covid-19-impact': 'Closure notice from 2020', 'covid-19-plan-latest-update': 'Rules from the pandemic',
+  'front-admin': 'Not moved', 'operator-resources': 'Not moved', 'staff-calendar': 'Not moved', 'proofed-images': 'Not moved', test: 'Not moved',
 };
 const MOVED = new Map(GROUPS.flatMap(([to, why, olds]) => olds.split(' ').map((o) => [o, [to, why]])));
 
@@ -64,7 +62,7 @@ const key = (p) => p.split('#')[0].replace(/^\/|\/$/g, '');
 const [, ...lines] = fs.readFileSync(CSV, 'utf8').trim().split(/\r?\n/);
 const undecided = [];
 const rows = lines.map((line) => {
-  const [old, , , source, type] = parse(line), k = key(old), path = old.split('#')[0];
+  const [old, , , source, kind] = parse(line), type = kind.split(';')[0], k = key(old), path = old.split('#')[0];
   if (kept.has(path)) return [old, 'kept', path, source, type, 'Same address'];
   if (GONE[k]) return [old, '410', '', source, type, GONE[k]];
   if (TO_STORE[k]) return [old, '301', `store:${TO_STORE[k]}`, source, type, 'The shop stays on the current site'];
@@ -96,8 +94,8 @@ fs.writeFileSync('routing.json', JSON.stringify({
     // Links to the homepage concepts from Day 29, which moved to their own archive.
     ...(INDEXABLE ? [] : [{ source: '/concepts/:key{/}?', destination: 'https://elf-carousel-concepts.vercel.app/concepts/:key/', statusCode: 301 }]),
     ...rows.filter((r) => r[1] === '301' && !seen.has(key(r[0])) && seen.add(key(r[0]))).map((r) => ({ source: `/${key(r[0])}{/}?`, destination: r[2].replace(/^store:/, STORE), statusCode: 301 })),
-    // Pages added to the store after this map was made.
-    ...['product', 'product-category', 'register'].map((p) => ({ source: `/${p}/:rest(.*)`, destination: `${STORE}/${p}/:rest`, statusCode: 301 })),
+    // Pages below these, such as an order, a password reset, or a product added after this map was made. The query string carries over.
+    ...['product', 'product-category', 'product-tag', 'register', 'plans', 'shop', 'cart', 'checkout', 'my-account', 'account', 'login'].map((p) => ({ source: `/${p}/:rest(.*)`, destination: `${STORE}/${p}/:rest`, statusCode: 301 })),
     // PDFs and photos people have linked to still live with the old site.
     { source: '/wp-content/uploads/:rest(.*)', destination: `${STORE}/wp-content/uploads/:rest`, statusCode: 301 },
   ],

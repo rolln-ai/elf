@@ -14,7 +14,7 @@ It opens with bare wood turning to paint, puts today's hours and the $3 ride up 
 
 There's no pressure to use any of it. I'm not selling anything; I just wanted to do a little something to give back. If any of it is useful, the code is open source on GitHub (https://github.com/rolln-ai/elf/tree/main/sites/carousel), and I'm happy to help refine it, or to host it for you for a year for free, at no cost to you. The other sites in the series are at https://elf.rolln.ai/.
 
-One thing worth fixing on your current site either way: the Bldrfly link on your "On the web" page now goes to a gambling site.
+I've also attached a short private note with a few things worth fixing on your current site either way.
 
 Haydn
 
@@ -22,6 +22,7 @@ Haydn
 
 Notes for Haydn:
 
+- **Attach the private note:** `~/.local/share/elf-days/private/carousel-notes-for-the-org.md`, on this Mac. It stays out of this public repository.
 - **Attach:** `handoff/carousel-before-after.png`, or the two X cards as JPEGs.
 - **Nothing on the preview takes a payment or sends a message.** Tickets, gifts, memberships, and forms open the Carousel's own pages.
 - **Things only the Carousel can settle** are in `sites/carousel/docs/suggested-edits.md`.

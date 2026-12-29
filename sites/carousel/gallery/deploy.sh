@@ -5,3 +5,4 @@ cd "$(dirname "$0")"
 vercel build --yes --prod --scope rolln
 rm -f .env.local
 vercel deploy --prebuilt --prod --scope rolln
+rm -f .vercel/.env.*.local

@@ -1,0 +1,251 @@
+@font-face {
+  font-family: Bitter;
+  src: url(assets/bitter.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --wood: #f0c18f;
+  --ink: #251912;
+  --red: #942019;
+  --paint: #d11f2f;
+  --paper: var(--wood) url(assets/grain.webp);
+  --gutter: clamp(16px, 4vw, 64px);
+  --gap: clamp(16px, 2vw, 32px);
+  --small: 18px;
+  --body: clamp(18px, 1.55vw, 22px);
+  --sub: clamp(24px, 2.1vw, 32px);
+  --title: clamp(40px, 4.4vw, 72px);
+  --cover: min(9.1vw, 145px);
+  --nav: 88px;
+  scroll-padding-top: calc(var(--nav) + 16px);
+}
+* { box-sizing: border-box }
+body, p, h1, h2, h3 { margin: 0 }
+body { background: var(--paper); color: var(--ink); font: 480 var(--body)/1.45 Bitter, Georgia, serif }
+img { display: block; width: 100%; height: auto }
+h2, h3 { font-weight: 780; letter-spacing: -.025em; line-height: 1.05; text-wrap: balance; margin-bottom: 24px }
+h2 { font-size: var(--title) }
+h3 { font-size: var(--sub) }
+p + p { margin-top: 16px }
+a, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 670;
+  letter-spacing: -.025em;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  color: inherit;
+  cursor: pointer;
+}
+a:hover, button:hover { color: var(--red); text-decoration-thickness: 3px }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+button { background: transparent; border: 0 }
+.page { width: min(100%, 1600px); padding-inline: var(--gutter); margin-inline: auto }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: var(--gap); align-items: center }
+.spread { padding-block: clamp(64px, 8vw, 128px) }
+.button { background: var(--paint); color: white; text-decoration: none; padding: 8px 24px; border-radius: 6px; min-height: 48px }
+.button:hover { background: var(--red); color: white }
+.button:focus-visible { outline-color: var(--ink) }
+.action { color: var(--red); gap: 12px; margin-top: 16px; font-weight: 740 }
+.action::after, .gallery span::after {
+  content: "";
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  clip-path: polygon(43% 0,57% 0,57% 74%,89% 42%,99% 52%,50% 100%,1% 52%,11% 42%,43% 74%);
+}
+.out::after { transform: rotate(-135deg) }
+header { background: var(--paper); position: sticky; top: 0; z-index: 2 }
+nav { display: flex; gap: clamp(16px, 3vw, 48px); align-items: center; height: var(--nav); position: relative }
+nav::after, .cover::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--gutter) 0;
+  border-bottom: 2px solid;
+}
+nav a { text-decoration: none; font-size: var(--small) }
+nav a:hover:not(.button) { text-decoration: underline }
+.brand { gap: 12px; margin-right: auto; font-size: var(--sub); font-weight: 780; letter-spacing: -.025em }
+.brand img { width: 64px; border-radius: 50% }
+
+/* The two lower words make room for the bear's ears. */
+.cover { position: relative; isolation: isolate; padding-top: min(4vw,64px) }
+h1 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: var(--cover);
+  line-height: .99;
+  font-weight: 850;
+  letter-spacing: .005em;
+  text-align: center;
+}
+h1 span { position: relative }
+h1 span:first-child { width: 100% }
+h1 i { display: none; user-select: none }
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  h1 span, h1 i {
+    background: var(--ink) url(assets/paint.webp) center 48% / cover;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  h1 span:last-child { background-position: 60% 82% }
+  h1 i {
+    position: absolute;
+    inset: 0;
+    font-style: normal;
+    background-image: url(assets/wood.webp);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    h1 i { display:block; animation: carve 1.15s cubic-bezier(.55,0,.15,1) both }
+    h1 span:nth-child(2) i { animation-delay: .12s }
+    h1 span:last-child i { animation-delay: .24s }
+  }
+}
+@keyframes carve {
+  from { background-size: 185% auto; clip-path: inset(0) }
+  18% { clip-path: inset(0) }
+  to { background-size: 110% auto; clip-path: inset(0 0 0 100%) }
+}
+.bear { width: 50%; margin: -8% auto 0 }
+.intro, .today { position: absolute; width: 21.5%; bottom: 11% }
+.intro { left: var(--gutter) }
+.today { right: var(--gutter); text-align: center }
+.today svg { width: 48px; stroke: var(--red); stroke-width: 3; fill: none; stroke-linecap: round }
+.today p { font-size: var(--sub); font-weight: 740; letter-spacing: -.018em; line-height: 1.25 }
+.today strong { display: block; font-weight: 500 }
+.music img { grid-column: 2 / 5 }
+.music div { grid-column: 6 / 12 }
+.music p { font-size: var(--sub); letter-spacing: -.025em }
+.frame img { grid-column: 6 / -1; grid-row: 1 }
+.frame div { grid-column: 1 / 5; grid-row: 1 }
+.workshop img:first-child { grid-column: span 2; height: 100%; object-fit: cover; object-position: 62% }
+.workshop div { grid-column: 4 / 8 }
+.workshop img:last-child { grid-column: 9 / -1 }
+.town { align-items: start; margin-bottom: 48px }
+.town h2, .town p { grid-column: span 4; margin: 0 }
+.gallery { display: grid; grid-template-columns: repeat(4,1fr); gap: 48px var(--gap); margin-top: 48px }
+.gallery a { width: 100%; flex-direction: column; gap: 16px }
+.gallery img { height: min(17vw,272px); object-fit: contain }
+.gallery span { display: flex; gap: 8px; align-items: center; min-height: 44px }
+.gallery span::after { transform: rotate(-90deg); color: var(--red) }
+.enhanced .gallery q { display: none }
+dialog { color: inherit; background: var(--paper); border: 3px solid; width: min(560px,94vw); text-align: center; padding: 16px 24px; max-height: 94dvh }
+dialog::backdrop { background: #251912cd }
+html:has(dialog[open]) { overflow: hidden }
+.close { display: flex; margin-left: auto }
+dialog q { display: block; min-height: 4.35em; text-wrap: balance }
+dialog img { height: min(38dvh,360px); object-fit: contain; margin-block: 8px 24px }
+.controls { display:flex; justify-content:space-between; margin-top: 24px }
+#visit, footer { border-block: 3px double }
+#visit { align-items: start; row-gap: 40px; grid-template-rows: auto 1fr }
+#visit div:first-child, .access { grid-column: span 6 }
+.schedule { grid-column: 8 / -1; grid-row: 1 / 3 }
+#visit a + h3 { margin-top: 40px }
+table { width: 100%; border-collapse: collapse; margin-block: 24px }
+caption, th { text-align: left }
+caption { font-weight: 740; padding-bottom: 8px }
+td { text-align: right }
+td, th { border-bottom: 1px solid; padding-block: 8px }
+.help { row-gap: 64px }
+.help img { grid-column: 1 / 7; grid-row: 1 / 3 }
+.help section { grid-column: 8 / -1 }
+.help .button { margin-top: 24px }
+footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; padding-block: 40px; font-size: var(--small) }
+
+@media (max-width: 1100px) {
+  :root { --nav: 80px }
+  .brand { font-size: var(--body) }
+  .brand img { width: 52px }
+  .intro, .today { bottom: 6%; width: 22% }
+  .workshop div { grid-column: 3 / 8 }
+  .workshop img:last-child { grid-column: 8 / -1 }
+  .frame div { grid-column: 1 / 6 }
+  .town h2 { grid-column: span 12 }
+  .town p { grid-column: span 6 }
+  .help img { grid-column: 1 / 6 }
+  .help section { grid-column: 6 / -1 }
+}
+@media (max-width: 950px) {
+  .brand { line-height: 1.1; max-width: 164px }
+  nav { justify-content: space-between; gap: 8px }
+  .brand { margin: 0 }
+  .cover { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 var(--gap); padding-block: 48px }
+  .cover h1, .bear { grid-column: 1 / -1 }
+  .bear { width: 53%; margin-top: -7% }
+  .intro::before { content: ""; position: absolute; left: var(--gutter); right: var(--gutter); margin-top: -32px; border-top: 2px solid }
+  .intro, .today { position: static; width: auto; padding-top: 32px }
+  .intro { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start }
+  .music img { grid-column: 1 / 5 }
+  .music div { grid-column: 5 / -1 }
+  .frame img { grid-column: 7 / -1 }
+  .frame div { grid-column: 1 / 7 }
+  .gallery { grid-template-columns: repeat(3,1fr) }
+  .gallery img { height: 22vw }
+  .schedule { grid-column: 7 / -1 }
+  .help img { grid-column: 2 / 12; grid-row: 1 }
+  .help section { grid-column: span 6; align-self: start }
+}
+@media (max-width: 700px) {
+  :root { --nav: 120px }
+  nav { display: grid; grid-template-columns: repeat(4,auto); grid-template-rows: 56px 48px; align-content: center; gap: 0 4px }
+  .brand { grid-column: span 3; justify-content: start; max-width: none; gap: 8px }
+  .brand img { width: 44px }
+  nav .button { padding: 8px 12px; min-height: 44px }
+  .cover { display: block; padding-block: 32px }
+  h1 { font-size: min(11.5vw,64px); justify-content: center; column-gap: .22em; line-height: 1.04 }
+  .bear { width: min(95%, 380px); margin-top: 24px }
+  .intro { display: block }
+  .intro::before { margin-top: -24px }
+  .intro, .today { text-align: center; padding-top: 24px }
+  .today { border: none; padding-top: 16px }
+  .today svg { display: none }
+  .today p { font-size: var(--body) }
+  .today strong { display: inline }
+  .action { margin-top: 8px }
+  .grid { grid-template-columns: 1fr; gap: 32px }
+  .grid > * { grid-area: auto !important }
+  .music img { width: 48% }
+  .music p { font-size: var(--body) }
+  .frame img { order: 1 }
+  .workshop img:first-child { height: 36vw }
+  .town { margin-bottom: 32px }
+  .panorama { height: 64vw; object-fit: cover }
+  .gallery { grid-template-columns: repeat(2,1fr); row-gap: 32px }
+  .gallery img { height: 36vw }
+  .access { order: 1 }
+  #visit { grid-template-rows: auto }
+  .help { gap: 48px }
+  dialog q { min-height: 5.8em }
+  dialog img { height: min(36dvh, 332px) }
+  footer { display: block }
+  footer a { display: flex; justify-content: flex-start }
+  footer p:last-of-type { margin: 24px 0 8px }
+}
+@media (max-width: 359px) {
+  .brand img { width: 36px }
+  nav a { letter-spacing: -.05em }
+  nav .button { padding-inline: 6px }
+}
+@media (forced-colors: active) {
+  h1 span { color: CanvasText }
+  h1 i { display: none }
+}
+@media (min-width: 701px) {
+  h1 span:first-child::before, h1 span:first-child::after {
+    content: "";
+    position: absolute;
+    width: 10%;
+    height: 100%;
+    background: url(assets/sprig.svg) center / contain no-repeat;
+    left: 0;
+    top: 0;
+  }
+  h1 span:first-child::after { left: auto; right: 0; transform: scaleX(-1) }
+}

@@ -53,3 +53,11 @@ Coloring pages: pig, alpaca, and zebra from `drawings/`. Cut-outs: pig, alpaca, 
 - Part names follow the drawing's true regions, even where that is less tidy: the pig's body, head, and front legs are one enclosed area, and the zebra paints one stripe at a time, so its buttons say so.
 - The story drops "with the help of a friend" for length. Nothing else was paraphrased across a fact boundary, and every quote, price, hour, and role comes from the shared brief.
 - Winter break hours are coded as dated exceptions ahead of the regular week, in `America/Denver` time, and the winter line hides itself after January 3, 2027.
+
+## Edits made after hand-in
+
+The orchestrator (Opus 5.6) made three small fixes after Muse finished, and retook the screenshots:
+
+- Today's row in the hours table now shows the winter-break hours when they apply. It had said "Closed" beside a bar that said "Open now."
+- A sentence tying the $3 price to donations was removed, because the carousel does not say that.
+- The giraffe's alt text now matches the carving's colors.

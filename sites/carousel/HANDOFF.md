@@ -99,7 +99,7 @@ vercel deploy --prebuilt --prod --yes --scope rolln
 rm -f .vercel/.env.*.local .env.local      # Vercel leaves a private token here
 ```
 
-The homepage concepts are a separate project, `elf-carousel-concepts`, deployed with `gallery/deploy.sh`.
+The homepage concepts are a separate project, `elf-carousel-concepts`, deployed with `gallery/deploy.sh`. Keep it disconnected from Git, or a merge to `main` could replace the gallery.
 
 ## Old addresses
 

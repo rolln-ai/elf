@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Carousel of Happiness, Nederland, Colorado: paint an animal, then come ride it</title>
+<meta name="description" content="The Carousel of Happiness is a nonprofit carousel of hand-carved animals in Nederland, Colorado. Rides are $3. Paint a coloring page, meet the animals, and plan a visit.">
+<link rel="icon" href="assets/badge.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the paint table</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="Carousel of Happiness, back to top">
+      <img src="assets/badge.webp" alt="Carousel of Happiness badge: a rider waving a hat on a zebra" width="320" height="306">
+      <span>Carousel of Happiness</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#visit">Visit</a>
+      <a href="#animals">Animals</a>
+      <a class="nav-story" href="#story">Story</a>
+      <a href="#volunteer">Volunteer</a>
+      <a class="btn-donate" href="#donate">Donate</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap" id="top">
+
+  <!-- First screen: the bench -->
+  <section class="bench" aria-labelledby="h1text">
+    <div class="bench-copy">
+      <h1>
+        <span class="sr" id="h1text">A magical menagerie of carved basswood animals</span>
+        <span class="h1vis" aria-hidden="true">A <span class="paint-word" data-paint>magical</span> <span class="paint-word" data-paint>menagerie</span> of carved basswood animals</span>
+      </h1>
+      <p class="plain">The Carousel of Happiness is a nonprofit carousel of hand-carved animals in Nederland, Colorado. Rides are $3.</p>
+      <p class="today" id="todayLine">Open Monday and Thursday 11am to 5pm, and Friday, Saturday, and Sunday 10am to 5pm. Closed Tuesday and Wednesday.</p>
+      <p class="bench-actions">
+        <a class="btn-solid" href="#visit">Plan a visit</a>
+        <a class="btn-line" href="#animals">Meet the animals</a>
+      </p>
+      <p class="bench-note">Every animal here started as bare carved wood, and paint came after carving. The carousel gives away coloring pages of its animals. Here is one.</p>
+    </div>
+
+    <div class="paintbox" id="paint">
+      <div class="paintbox-head">
+        <h2 class="paint-title">Paint <span id="paintName" class="paint-name">the Pig</span></h2>
+        <div class="animal-pick" role="group" aria-label="Choose an animal to paint">
+          <button type="button" data-animal="pig" aria-pressed="true">Pig</button>
+          <button type="button" data-animal="alpaca" aria-pressed="false">Alpaca</button>
+          <button type="button" data-animal="zebra" aria-pressed="false">Zebra</button>
+        </div>
+      </div>
+
+      <div class="paint-stage" id="paintStage">
+        <canvas id="fillCanvas" width="1000" height="759" aria-hidden="true"></canvas>
+        <img id="lineArt" src="assets/draw-pig.webp" alt="Coloring page line drawing of the carved pig, unpainted" width="1000" height="759">
+        <img id="paintedImg" src="assets/pig.webp" alt="The real carved pig, painted pink with a brown saddle" width="700" height="352" hidden>
+        <p class="paint-status sr" id="paintStatus" aria-live="polite"></p>
+      </div>
+
+      <p class="paint-how" id="paintHow">Pick a paint, then press part of the animal. Keyboard: tab to a part below, then press Enter.</p>
+
+      <div class="pots" role="group" aria-label="Choose a paint color">
+        <button type="button" class="pot" data-color="#EE9CA7" aria-pressed="true"><span class="sw" style="--c:#EE9CA7"></span>Pig pink</button>
+        <button type="button" class="pot" data-color="#E85D1F" aria-pressed="false"><span class="sw" style="--c:#E85D1F"></span>Rooster orange</button>
+        <button type="button" class="pot" data-color="#1D6FB8" aria-pressed="false"><span class="sw" style="--c:#1D6FB8"></span>Peacock blue</button>
+        <button type="button" class="pot" data-color="#2E9E5B" aria-pressed="false"><span class="sw" style="--c:#2E9E5B"></span>Dragon green</button>
+        <button type="button" class="pot" data-color="#FDCD0D" aria-pressed="false"><span class="sw" style="--c:#FDCD0D"></span>Ring yellow</button>
+        <button type="button" class="pot" data-color="#D11F2F" aria-pressed="false"><span class="sw" style="--c:#D11F2F"></span>Letter red</button>
+        <button type="button" class="pot" data-color="#7B76B7" aria-pressed="false"><span class="sw" style="--c:#7B76B7"></span>Carousel violet</button>
+        <button type="button" class="pot" data-color="#D9B380" aria-pressed="false"><span class="sw" style="--c:#D9B380"></span>Bare wood</button>
+      </div>
+
+      <div class="parts" id="partButtons" role="group" aria-label="Paint a named part"></div>
+
+      <p class="paint-actions">
+        <button type="button" id="showPainted" aria-pressed="false">Show me how Scott painted it</button>
+        <button type="button" id="startOver">Start over</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section id="visit" class="sect" aria-labelledby="visit-h">
+    <h2 id="visit-h">Visit and ride</h2>
+    <div class="visit-grid">
+      <div class="hours">
+        <p class="today-big" id="todayBig">Today: see the week below.</p>
+        <table class="week">
+          <caption class="sr">Regular opening hours</caption>
+          <tbody>
+            <tr data-day="1"><th scope="row">Monday</th><td>11am to 5pm</td></tr>
+            <tr data-day="2"><th scope="row">Tuesday</th><td>Closed</td></tr>
+            <tr data-day="3"><th scope="row">Wednesday</th><td>Closed</td></tr>
+            <tr data-day="4"><th scope="row">Thursday</th><td>11am to 5pm</td></tr>
+            <tr data-day="5"><th scope="row">Friday</th><td>10am to 5pm</td></tr>
+            <tr data-day="6"><th scope="row">Saturday</th><td>10am to 5pm</td></tr>
+            <tr data-day="0"><th scope="row">Sunday</th><td>10am to 5pm</td></tr>
+          </tbody>
+        </table>
+        <p id="winterLine">Winter break: Monday, December 28 to Thursday, December 31, 11am to 5pm, and Friday, January 1 to Sunday, January 3, 10am to 5pm.</p>
+        <p>Last ride of the day at 4:45pm. Hours can change with the season, so call <a href="tel:+13032583457">303-258-3457</a> before a long drive.</p>
+      </div>
+      <div class="visit-facts">
+        <p class="price">$3 a ride. Infants under 9 months ride free, and a 10-ride punch card is $25. Coming in is free: "All are welcome to come see the carousel and hear our staff tell our story, free of charge."</p>
+        <p><strong>Find it:</strong> 20 Lakeview Dr, Nederland, CO 80466, in the Caribou Village Shopping Center. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Carousel+of+Happiness+20+Lakeview+Dr+Nederland+CO+80466">Get directions</a>, or <a href="https://carouselofhappiness.org/product/tickets-to-ride/">buy ride tickets ahead</a>.</p>
+        <p><strong>Access help:</strong> a wheelchair ramp, step stools, a walker-friendly floor, stationary benches, headphones for sensitive ears, and staff who can "turn off the music entirely for riders with special needs." Pets are not allowed in the building. See the official site for the service animal policy.</p>
+        <p><strong>Also inside:</strong> a puppet theater, a window for watching the 100-year-old gears turn, and a gift shop.</p>
+      </div>
+    </div>
+    <img class="wide-photo" src="assets/carousel-wide.webp" alt="The carousel turning indoors, with carved animals and riders" width="1100" height="837" loading="lazy">
+  </section>
+
+  <!-- Animals -->
+  <section id="animals" class="sect" aria-labelledby="animals-h">
+    <h2 id="animals-h">Meet the animals</h2>
+    <p class="sect-lead">"Horses populate most carousels, but on the Carousel of Happiness the carver went for variety." Press an animal to see it up close and read its line. More than 50 animals were carved, and 35 of them can be ridden.</p>
+    <ul class="animal-grid" id="animalGrid"></ul>
+    <p><a href="https://carouselofhappiness.org/about/animals/">See every animal on the official site</a>. The Pig is Mayor of the Carousel from May 2025 to May 2027, elected with 1,627 votes on the slogan "Life's Short: Pig Out!"</p>
+  </section>
+
+  <!-- Story -->
+  <section id="story" class="sect" aria-labelledby="story-h">
+    <h2 id="story-h">Bare wood first, then paint</h2>
+    <div class="story-grid">
+      <div class="story-copy">
+        <p>As a young Marine in Vietnam, Scott Harrison held a tiny music box to his ear. Chopin's "Tristesse" brought him "a peaceful image of a carousel in a mountain meadow."</p>
+        <p>Years later he learned that the empty frame of a 1910 Looff carousel was still standing in Utah, and he trucked it to Nederland. Scott had never carved before. Starting with a rabbit, he spent 26 years hand-carving more than 50 animals to bring it back to life.</p>
+        <p>His town, then with a population of 1,500, raised the $700,000 needed to build the carousel a home. It opened on Memorial Day 2010 with a silent memorial for fallen veterans, including two of Scott's Marine Corps friends. Every Memorial Day at noon, it still turns slowly, silently, and without riders.</p>
+        <p>The giraffe shown here is the same carving before and after paint.</p>
+      </div>
+      <figure class="giraffe">
+        <img id="giraffeImg" src="assets/giraffe-bare.webp" alt="The carved giraffe neck in bare pale wood, resting in the workshop" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <span id="giraffeCap">The giraffe in bare wood, before paint.</span>
+          <button type="button" id="giraffeToggle" aria-pressed="false">Show it painted</button>
+        </figcaption>
+      </figure>
+    </div>
+    <figure class="maker">
+      <img src="assets/rooster-maker.webp" alt="Nederland carver Scott Harrison stares down one of his creations, the rooster, in his workshop" width="772" height="612" loading="lazy">
+      <figcaption>Nederland carver Scott Harrison stares down one of his creations in his workshop.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Volunteer -->
+  <section id="volunteer" class="sect" aria-labelledby="vol-h">
+    <h2 id="vol-h">Volunteer</h2>
+    <div class="vol-grid">
+      <div>
+        <p class="sect-lead">Neighbors keep this carousel turning. Roles on the official site include:</p>
+        <ul class="roles">
+          <li><strong>Carousel Ambassador</strong>, the first face visitors see</li>
+          <li><strong>Art Ambassador</strong></li>
+          <li><strong>Local Expert</strong></li>
+          <li><strong>Compassionate Listening</strong></li>
+          <li><strong>Gardening</strong></li>
+          <li><strong>The maintenance crew</strong>, "lovingly called the 'Grease Monkeys'"</li>
+        </ul>
+        <p class="one-btn"><a class="btn-solid blue" href="https://carouselofhappiness.org/volunteer/">Volunteer on the official site</a></p>
+      </div>
+      <img class="vol-photo" src="assets/volunteers.webp" alt="Volunteers repairing part of the carousel together" width="900" height="675" loading="lazy">
+    </div>
+  </section>
+
+  <!-- Donate -->
+  <section id="donate" class="sect" aria-labelledby="donate-h">
+    <h2 id="donate-h">Donate</h2>
+    <p class="sect-lead">Each of these gifts supports a named piece of the work:</p>
+    <div class="gifts">
+      <p class="gift"><span class="gift-amt orange">$50</span><span>supports free rides for a classroom</span></p>
+      <p class="gift"><span class="gift-amt blue">$100</span><span>supports supplies for the Wonder Box</span></p>
+      <p class="gift"><span class="gift-amt green">$500</span><span>supports re-painting of the animals</span></p>
+    </div>
+    <p>Monthly gifts are welcome too.</p>
+    <p class="one-btn"><a class="btn-solid" href="https://carouselofhappiness.org/once-donate/">Donate on the official site</a> <a class="btn-line" href="https://carouselofhappiness.org/monthly-donate/">Give monthly</a></p>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p><a href="https://elf.rolln.ai/">A volunteer-built concept for the Carousel of Happiness, not their official site.</a></p>
+    <p>20 Lakeview Dr, Nederland, CO 80466. <a href="tel:+13032583457">303-258-3457</a>. <a href="mailto:info@carouselofhappiness.org">info@carouselofhappiness.org</a>. Photos: Carousel of Happiness.</p>
+  </div>
+</footer>
+
+<dialog id="animalDialog" aria-labelledby="dialogName">
+  <div class="dialog-in">
+    <p class="dialog-top">
+      <button type="button" id="dlgPrev">Previous animal</button>
+      <button type="button" id="dlgNext">Next animal</button>
+      <button type="button" id="dlgClose">Close</button>
+    </p>
+    <img id="dialogImg" src="" alt="" width="700" height="500">
+    <h2 id="dialogName"><span class="sr" id="dialogNameSr"></span><span id="dialogNameVis" aria-hidden="true"></span></h2>
+    <p id="dialogLine"></p>
+    <p><a href="https://carouselofhappiness.org/about/animals/">All the animals on the official site</a></p>
+  </div>
+</dialog>
+<script src="app.js" defer></script>
+</body>
+</html>

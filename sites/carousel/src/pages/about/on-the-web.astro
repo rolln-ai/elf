@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import press from '../../content/press.json';
+---
+<Base menu="story" title="In the news" description="Films, radio, and articles about Scott Harrison and the Carousel of Happiness.">
+  <Cover title="In the news" animal="ostrich" alt="The black ostrich, running with its head up" pole>
+    <p>Start with Steve Hartman’s “On the Road.”</p>
+    <a class="action" href={press['Watch and listen'][0][2]}>Watch it at CBS News</a>
+  </Cover>
+  <section class="page spread">
+    <div class="three">
+      {Object.entries(press).map(([head, list]) => <div><h2 class="h3">{head}</h2><ul class="press">{list.map(([title, who, href]) => <li><a href={href}>{title}</a><br>{who}</li>)}</ul></div>)}
+    </div>
+  </section>
+</Base>

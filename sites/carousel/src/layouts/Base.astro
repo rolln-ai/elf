@@ -1,0 +1,93 @@
+---
+import hours from '../content/hours.json';
+import { indexable, origin, site, store } from '../lib/site';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  /** The picture shown when someone shares the page. */
+  image?: string;
+  imageAlt?: string;
+  /** Which of the five menu items this page belongs to. */
+  menu?: 'story' | 'visit' | 'animals' | 'volunteer' | 'donate';
+}
+const { title, description, noindex = false, menu, image = '/og.jpg', imageAlt = 'Scott had never carved before. An unpainted wooden bear rests its chin on crossed paws.' } = Astro.props;
+const path = Astro.url.pathname;
+const full = title.includes('Carousel of Happiness') ? title : `${title} | Carousel of Happiness`;
+const MENU = [['story', 'Story', '/about/the-story-of-the-carousel/'], ['visit', 'Visit', '/visit-the-carousel/'], ['animals', 'Animals', '/about/animals/'], ['volunteer', 'Volunteer', '/volunteer/'], ['donate', 'Donate', '/getinvolved/']];
+const FOOT: [string, [string, string][]][] = [
+  ['Come and ride', [['Visit', '/visit-the-carousel/'], ['Parties', '/party/'], ['Group visits', '/group-visits/'], ['Memorial services', '/memorial-services/'], ['Through the year', '/events/'], ['Coloring pages', '/coloring-pages/'], ['Gift shop', store('/shop/')]]],
+  ['About the carousel', [['Scott’s story', '/about/the-story-of-the-carousel/'], ['The animals', '/about/animals/'], ['Somewhere Else', '/about/somewhere-else-wall/'], ['History exhibit', '/carousel-history-exhibition/'], ['The Mayor', '/mayor-of-the-carousel/'], ['Podcast', '/carousel-podcast/'], ['News', '/carousel-blog/']]],
+  ['Keep it turning', [['Donate', '/getinvolved/'], ['Become a member', '/join/'], ['Adopt a painting', '/getinvolved/adopt-an-animal/'], ['Volunteer', '/volunteer/'], ['Board and staff', '/board/'], ['In the news', '/about/on-the-web/'], ['Contact', '/contact/']]],
+];
+const pad = (h: number) => `${String(h).padStart(2, '0')}:00`;
+const ld = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'TouristAttraction', name: site.name, url: origin, telephone: `+1-${site.phone}`, email: site.email, isAccessibleForFree: true,
+  address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: 'Nederland', addressRegion: 'CO', postalCode: '80466', addressCountry: 'US' }, sameAs: [site.facebook, site.instagram],
+  openingHoursSpecification: hours.week.filter((d) => d.open && d.close).map((d) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: d.day, opens: pad(d.open!), closes: pad(d.close!) })),
+}).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {(!indexable || noindex) && <meta name="robots" content="noindex, nofollow">}
+  <title>{full}</title>
+  <meta name="description" content={description}>
+  {!noindex && <link rel="canonical" href={`${origin}${path}`}>}
+  <meta name="theme-color" content="#f0c18f">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Carousel of Happiness">
+  <meta property="og:title" content={full}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content={origin + image}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={imageAlt}>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
+  <slot name="head" />
+  <script is:inline src="/js/site.js" defer></script>
+  <script is:inline type="application/json" id="hours" set:html={JSON.stringify({ week: hours.week, special: hours.special }).replace(/</g, '\\u003c')} />
+  <script is:inline type="application/ld+json" set:html={ld} />
+</head>
+<body>
+  <a class="skip button" href="#main">Skip to main content</a>
+  <header>
+    <nav class="page" aria-label="Main">
+      <a class="brand" href="/"><img src="/images/badge.webp" alt="" width="64" height="64">Carousel of Happiness</a>
+      {MENU.map(([key, text, href]) => <a href={href} class:list={[{ button: key === 'donate' }]} aria-current={path === href ? 'page' : menu === key ? 'true' : undefined}>{text}</a>)}
+    </nav>
+  </header>
+  <main id="main" tabindex="-1"><slot /></main>
+  <footer class="page">
+    <div class="foot">
+      <div>
+        <p class="now" data-today>Open all year</p>
+        <p>{site.street}<br>{site.city}</p>
+        <ul>
+          <li><a href={`tel:${site.tel}`}>{site.phone}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.directions}>Get directions</a></li>
+          <li><a href={site.facebook}>Facebook</a></li>
+          <li><a href={site.instagram}>Instagram</a></li>
+        </ul>
+      </div>
+      {FOOT.map(([head, links]) => (
+        <nav aria-label={head}>
+          <h2>{head}</h2>
+          <ul>{links.map(([text, href]) => <li><a href={href}>{text}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+    <div class="note">
+      <p>The Carousel of Happiness is a 501(c)(3) nonprofit. Federal tax ID 20-3584335. Photos: Carousel of Happiness. <a href="/privacy-policy/">Privacy</a></p>
+      {!indexable && <p>This is a volunteer-built rebuild of the Carousel’s website, not their official site (<a href={site.official + '/'}>carouselofhappiness.org</a>). The code is open source on <a href={site.demo.repo}>GitHub</a>, and I’m happy to help refine it at <a href={`mailto:${site.demo.email}`}>{site.demo.email}</a>. <a href={site.demo.hub}>See the other Colorado nonprofit sites in this series.</a></p>}
+    </div>
+  </footer>
+</body>
+</html>

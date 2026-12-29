@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import Pic from '../components/Pic.astro';
+import events from '../content/events.json';
+import { site } from '../lib/site';
+---
+<Base menu="visit" title="Through the year" description="The silent turn on Memorial Day, free rides in August, the Carousel of Spookiness, and Animals After Dark.">
+  <Cover title="Through the year" animal="frog" alt="The green frog, wearing a wristwatch">
+    <p>Four events to plan around.</p>
+    <ul class="when">{events.map((e) => <li><a href={`#${e.id}`}>{e.when}</a>, {e.head}</li>)}</ul>
+  </Cover>
+  {events.map((e, i) => (
+    <section class:list={['page', 'spread', { rule: i }]} id={e.id}>
+      <div class="grid beside">
+        {i % 2 === 0 && <figure><Pic name={e.photo} alt={e.alt} />{e.credit && <figcaption>Photo: {e.credit}</figcaption>}</figure>}
+        <div><p class="price">{e.when}</p><h2>{e.head}</h2>{e.text.map((t) => <p>{t}</p>)}</div>
+        {i % 2 === 1 && <figure><Pic name={e.photo} alt={e.alt} />{e.credit && <figcaption>Photo: {e.credit}</figcaption>}</figure>}
+      </div>
+    </section>
+  ))}
+  <section class="page rule spread">
+    <div class="two">
+      <h2>Check the date</h2>
+      <div><p>Dates move from year to year. Call <a href={`tel:${site.tel}`}>{site.phone}</a> or look on <a href={site.facebook}>Facebook</a> before you drive up.</p><div class="acts"><a class="button" href="/visit-the-carousel/">Plan your visit</a></div></div>
+    </div>
+  </section>
+</Base>

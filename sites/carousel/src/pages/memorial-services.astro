@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import { site, store } from '../lib/site';
+---
+<Base menu="visit" title="Memorial services" description="Remember someone with a silent spin of the Carousel of Happiness. Free for groups of 7 or fewer.">
+  <Cover title="A silent spin" animal="heron" alt="The white and green heron, rising" paint="heron" still>
+    <p>The carousel can turn slowly, silently, and without riders, for someone you love.</p>
+    <p>Imagine them riding. Our founder, Scott Harrison, has led a spin like this every Memorial Day, and families have held their own.</p>
+    <div class="acts"><a class="button" href={`tel:${site.tel}`}>Call {site.phone}</a><a class="action" href={store('/schedule-a-rental/')}>Ask online</a></div>
+  </Cover>
+  <section class="page spread">
+    <div class="three">
+      <div><h2 class="h3">7 people or fewer</h2><p class="price">Free</p><p>Ask the staff, ahead of time or the same day, for a silent spin of up to 10 minutes. The building stays open to the public, and paying riders go first, so you may wait a little.</p></div>
+      <div><h2 class="h3">8 people or more</h2><p class="price">$25 for 15 minutes</p><p>Please schedule ahead. Staff will tell visitors and stop selling rides 5 minutes before you begin.</p></div>
+      <div><h2 class="h3">After hours</h2><p class="price">$75 for 30 minutes</p><p>Best for more than 30 people, or a longer service. Plan it as you wish, with rides or without, and with music or in silence.</p></div>
+    </div>
+  </section>
+</Base>

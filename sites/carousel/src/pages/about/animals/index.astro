@@ -1,0 +1,29 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Cover from '../../../components/Cover.astro';
+import Animals from '../../../components/Animals.astro';
+import animals from '../../../content/animals.json';
+import mermaid from '../../../content/mermaid.txt?raw';
+const small = [['Tiger', 'tiger', 'A seated carved tiger'], ['Fox', 'fox', 'A carved red fox lying down'], ['Raccoon', 'raccoon', 'A carved raccoon on a beam'], ['Skunk', 'skunk', 'A carved skunk wearing a beaded necklace'], ['Seal', 'seal', 'A carved seal'], ['Orangutan', 'orangutan', 'A carved orangutan hanging by one arm'], ['Ring-tailed lemur', 'lemur', 'A carved lemur with a striped tail'], ['Mira the butterfly', 'butterfly', 'A blue carved butterfly']];
+const later = [['Three-toed sloth', '/the-three-toed-sloth-her-two-butterflies/'], ['Tortoise and ladybug', '/the-tortoise-ladybug/'], ['Wolf Owl', '/meet-wolf-owl/'], ['Beehive', '/the-beehive/'], ['Three cherubs', '/the-three-cherubs/']];
+---
+<Base menu="animals" title="Meet the animals" description="Every hand-carved animal you can ride on the Carousel of Happiness, each with its own portrait and story.">
+  <Cover title="Meet the animals" animal="pony" alt="The Navajo pony, cantering" pole>
+    <p>There is one horse, a Navajo pony. The rest? Well, check them out.</p>
+    <p>Scott Harrison carved them all from basswood, starting in 1986. Choose one to see its portrait and read about it.</p>
+  </Cover>
+  <section class="page spread" aria-label="Animals you can ride">
+    <Animals list={animals.map((a) => ({ name: a.name, art: a.slug, alt: a.alt, pole: a.pole, href: `/about/animals/${a.slug}/` }))}>
+      <li class="words"><h2 class="h3">And the mermaid</h2><p data-verbatim>{mermaid}</p></li>
+    </Animals>
+  </section>
+  <section class="page rule spread">
+    <h2>Watching from the rafters</h2>
+    <p>These carved animals live around the building. They aren’t for riding.</p>
+    <ul class="animals small still">
+      {small.map(([name, art, alt]) => <li><span class:list={['rider', 'bare', { hang: ['orangutan', 'lemur'].includes(art) }]}><img src={`/animals/${art}-360.webp`} alt={alt} width="360" height="300" loading="lazy"></span><span class="name plain">{name}</span></li>)}
+    </ul>
+    <h3 class="after">Newer arrivals</h3>
+    <ul class="links">{later.map(([name, href]) => <li><a class="action" href={href}>{name}</a></li>)}</ul>
+  </section>
+</Base>

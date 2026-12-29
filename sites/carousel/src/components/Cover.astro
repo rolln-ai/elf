@@ -1,0 +1,31 @@
+---
+// The top of every page but the home page: a painted headline, what the page is, and one animal standing on the line.
+import Pic from './Pic.astro';
+interface Props {
+  title: string;
+  /** An animal from docs/cutouts, or nothing when the page has a photo instead. */
+  animal?: string;
+  alt?: string;
+  photo?: string;
+  /** Show all of the photo instead of cropping it. */
+  whole?: boolean;
+  /** Fill the headline with this animal's own paint. */
+  paint?: string;
+  /** Riding animals hang on a brass pole and take two turns up and down when the page opens. */
+  pole?: boolean;
+  /** Long headlines (news posts) use the smaller size. */
+  long?: boolean;
+  /** No carving animation. */
+  still?: boolean;
+  /** The picture runs off the right side, for an animal on a beam. */
+  edge?: boolean;
+  verbatim?: boolean;
+}
+const { title, animal, alt = '', photo, whole = false, paint, pole = false, long = false, still = false, edge = false, verbatim = false } = Astro.props;
+---
+<div class:list={['cover', 'page', { ride: pole, still, long, edge, pictured: photo }]}>
+  <h1 class="paint" data-t={title} data-verbatim={verbatim ? '' : undefined} style={paint ? `--fill:url(/paint/${paint}.webp)` : undefined}>{title}</h1>
+  <div class="lede"><slot /></div>
+  {animal && <div class="stand">{pole && <span class="pole" />}<Pic name={`animals/${animal}`} alt={alt} sizes="(max-width: 700px) 80vw, 45vw" eager /></div>}
+  {photo && <Pic name={photo} alt={alt} class={whole ? 'top whole' : 'top'} sizes="(max-width: 700px) 92vw, 48vw" eager />}
+</div>

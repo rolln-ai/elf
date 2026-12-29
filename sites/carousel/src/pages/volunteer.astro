@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import Pic from '../components/Pic.astro';
+import { site } from '../lib/site';
+---
+<Base menu="volunteer" title="Volunteer" description="Greet visitors, make art, listen, garden, or grease the gears at the Carousel of Happiness in Nederland, Colorado.">
+  <Cover title="Volunteer" photo="parade" alt="Carousel volunteers and staff in the Nederland Fourth of July parade">
+    <p>Our goal is to bring a little joy into people’s lives. Come help.</p>
+    <p>Volunteers have given more than 20,000 hours since 2010.</p>
+    <div class="acts"><a class="button" href={site.volunteerForm}>Sign up to volunteer</a></div>
+  </Cover>
+  <section class="page spread">
+    <div class="grid beside">
+      <div>
+        <h2>With people</h2>
+        <p><b>Carousel Ambassador.</b> Be the first face visitors see. Welcome them, answer questions, and tell the carousel’s story.</p>
+        <p><b>Art Ambassador.</b> Host a craft, sidewalk chalk, or button making, or show your own work. Supplies are provided.</p>
+        <p><b>Local Expert.</b> You know the best trails and the best latte in town. Tell the visitors.</p>
+        <p><b>Compassionate Listening.</b> A visit here stirs up memories. Be there for people who want to share theirs.</p>
+      </div>
+      <Pic class="whole" name="animals/donkey" alt="The donkey, carrying small animals in baskets" />
+    </div>
+  </section>
+  <section class="page rule spread">
+    <div class="grid beside">
+      <Pic name="garden" alt="A volunteer watering the carousel’s garden" />
+      <div>
+        <h2>In the garden</h2>
+        <p>Trim the yarrow one morning a week, or water the aspens, irises, and poppies one evening a week, June through October. Children and grandchildren can help sweep the paths.</p>
+      </div>
+    </div>
+  </section>
+  <section class="page rule spread">
+    <div class="grid beside">
+      <div>
+        <h2>With the Grease Monkeys</h2>
+        <p>That’s the maintenance crew. You’ll need to lift 50 pounds, follow the safety rules, and not mind heights or getting greasy. Experience with mechanics, engineering, or rides is usually required.</p>
+        <p>They also want to know local welders and machinists.</p>
+      </div>
+      <Pic name="rafters" alt="A volunteer working up among the carousel’s rafters" />
+    </div>
+  </section>
+  <section class="page rule spread">
+    <div class="two">
+      <h2>Have another idea?</h2>
+      <div>
+        <p>Email <a href={`mailto:${site.outreach}`}>{site.outreach}</a>, call <a href={`tel:${site.tel}`}>{site.phone}</a>, or stop by.</p>
+        <div class="acts"><a class="button" href={site.volunteerForm}>Sign up to volunteer</a></div>
+      </div>
+    </div>
+  </section>
+</Base>

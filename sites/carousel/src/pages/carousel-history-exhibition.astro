@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import Pic from '../components/Pic.astro';
+import prints from '../content/exhibit.json';
+---
+<Base menu="story" title="The history exhibit" description="Photos from the wall of the carousel room: Coney Island in 1876, the Great Saltair, an empty frame in Utah, and the animals’ walk home.">
+  <Cover title="The history exhibit" animal="tiger" alt="The carved tiger, waiting">
+    <p>These photos hang in the carousel room, with the captions you’ll read there.</p>
+    <a class="action" href="/visit-the-carousel/">See them in person</a>
+  </Cover>
+  <section class="page spread" aria-label="Photos">
+    <div class="prints">
+      {prints.map((p) => <figure>{p.photo && <Pic name={p.photo} alt={p.alt!} />}<figcaption><h2 class="h3">{p.head}</h2><p data-verbatim>{p.text}</p></figcaption></figure>)}
+    </div>
+  </section>
+</Base>

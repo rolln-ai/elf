@@ -239,3 +239,12 @@ Haydn picked Opus's "Curtain call" in the third round and said "work to unslop i
 - **Set the type limits first, then check them in the build.** One typeface, four sizes, one spacing scale, and four colors fixed the slop complaint. The browser check fails on a fifth size or a second typeface.
 - **Never commit copied page text.** Old posts can name children and private phone numbers. Ignore the crawl folder in Git before the first commit.
 - **Don't replace a running or finished entrance animation on hover.** When the pointer leaves, the browser starts the entrance again, and people vanished for up to a second. Use a transition on a separate property, and test the moment the pointer leaves, not only the hover.
+
+## Day 29 (Carousel of Happiness, December 29, 2026)
+
+Haydn picked GPT's "Never carved before" and asked for it to be built out.
+
+- **Keep an organization's private problems out of the public repository.** The first suggested-edits file listed pages the Carousel should hear about privately, and it was pushed before they knew. Write anything like that in a private note, and say only "sent privately" here.
+- **An approved list of addresses isn't enough.** It let "Donate now" go to another approved page. Save every outside link as page, words, and address, and stop the build when one moves (`sites/carousel/scripts/check-output.mjs`).
+- **Check enlarged text for overlap, not only for sideways scroll.** Absolutely placed words slid over the headline at 150%, and the scroll check passed.
+- **Keep login pages out of live security checks.** Requests for WordPress sign-in addresses made Vercel's firewall block this Mac for a while. Test those against the built route rules.

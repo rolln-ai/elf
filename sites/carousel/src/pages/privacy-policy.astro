@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import { indexable, site, store } from '../lib/site';
+---
+<Base title="Privacy" description="This website doesn’t use cookies, forms, or tracking. The shop, donation, and booking pages have their own policy.">
+  <Cover title="Privacy" animal="sheep" alt="The white sheep, with colored ribbons">
+    <p>This website doesn’t set cookies, track you, or ask for your information.</p>
+  </Cover>
+  <section class="page spread">
+    <div class="three">
+      <div><h2 class="h3">Shop, gifts, and bookings</h2><p>Tickets, donations, memberships, bookings, and the newsletter are on the Carousel’s store pages, which collect what you type into them. Read <a href={store('/privacy-policy/')}>that policy</a> before you buy or give.</p></div>
+      <div><h2 class="h3">Other sites</h2><p>Links to maps, podcasts, news, and social media take you to companies with their own policies.</p></div>
+      <div><h2 class="h3">Our web host</h2><p>Vercel keeps short-term logs, such as IP addresses, to run and protect the site.</p></div>
+      <div><h2 class="h3">Questions</h2><p>Email <a href={`mailto:${indexable ? site.email : site.demo.email}`}>{indexable ? site.email : site.demo.email}</a>.</p></div>
+    </div>
+  </section>
+</Base>

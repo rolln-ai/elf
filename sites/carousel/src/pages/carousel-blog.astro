@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import Pic from '../components/Pic.astro';
+import { date } from '../lib/site';
+const posts = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base menu="story" title="News" description="New animals, repairs, and stories from the Carousel of Happiness in Nederland, Colorado.">
+  <Cover title="News" animal="raccoon" alt="A carved raccoon on a red beam" edge>
+    <p>New animals, repairs, and stories from the carousel house.</p>
+    <a class="action" href={`/${posts[0].id}/`}>Read the latest</a>
+  </Cover>
+  <section class="page spread" aria-label="Posts">
+    <ul class="news">{posts.map((p) => <li><a href={`/${p.id}/`}><Pic name={p.data.photo} alt="" sizes="(max-width: 700px) 92vw, 31vw" /><h2 class="h3" data-verbatim>{p.data.title}</h2><time datetime={p.data.date.toISOString().slice(0, 10)}>{date(p.data.date)}</time></a></li>)}</ul>
+  </section>
+</Base>

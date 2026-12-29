@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import Pic from '../../components/Pic.astro';
+import { file, site, store } from '../../lib/site';
+---
+<Base menu="donate" title="Donate" description="Give once or monthly to keep the Carousel of Happiness turning, and see what each gift does.">
+  <Cover title="Keep it turning" animal="elephant" alt="The gray elephant, holding a bluebird on its trunk" pole>
+    <p>Your gift pays for free rides, fresh paint, and parts for a machine more than 100 years old.</p>
+    <div class="acts"><a class="button" href={store('/once-donate/')}>Donate once</a><a class="action" href={store('/monthly-donate/')}>Donate monthly</a></div>
+  </Cover>
+  <section class="page spread">
+    <h2>What a gift does</h2>
+    <dl class="gifts">
+      <div><dt>$50</dt><dd>supports free rides for a classroom</dd></div>
+      <div><dt>$100</dt><dd>supports supplies for the Wonder Box</dd></div>
+      <div><dt>$500</dt><dd>supports repainting the animals</dd></div>
+      <div><dt>$750</dt><dd>supports a fire suppression system to protect the carousel</dd></div>
+    </dl>
+  </section>
+  <section class="page rule spread">
+    <div class="grid beside">
+      <Pic name="ring-work" alt="Volunteers fitting new wooden rings on the carousel" />
+      <div>
+        <h2>Why it matters now</h2>
+        <p>In October 2025, a fire destroyed the shopping center next door and 18 local businesses. Firefighters kept the carousel house wet and cool, and the carousel reopened a week later.</p>
+        <a class="action" href="/lakeview-fire/">Read about the fire</a>
+      </div>
+    </div>
+  </section>
+  <section class="page rule spread">
+    <h2>Other ways to give</h2>
+    <dl class="ways">
+      <div><dt>Become a member</dt><dd><p>Free rides and discounts, from $30 a year.</p><a class="action" href="/join/">See the levels</a></dd></div>
+      <div><dt>Adopt a painting</dt><dd><p>Your name in brass beside it, from $250.</p><a class="action" href="/getinvolved/adopt-an-animal/">See what you can adopt</a></dd></div>
+      <div><dt>Stock or a donor-advised fund</dt><dd><p>Every.org handles both, and cards and bank gifts too.</p><a class="action" href={site.everyOrg}>Give through Every.org</a></dd></div>
+      <div><dt>Your old car</dt><dd><p>Vehicles for Charity tows it away and sends us a check. Name “Carousel of Happiness,” or call <a href="tel:+18666282277">1-866-628-CARS</a>.</p><a class="action" href={site.vehicles}>Donate a vehicle</a></dd></div>
+      <div id="legacy"><dt>Your will or IRA</dt><dd><p>Name the Carousel in your will, life insurance, or retirement account. For how to send it, email <a href={`mailto:${site.outreach}`}>{site.outreach}</a>.</p></dd></div>
+      <div><dt>Groceries</dt><dd><p>In your King Soopers or City Market account, open Community Rewards and search for NG919. Then your groceries support us.</p><a class="action" href="https://www.kingsoopers.com/">Go to King Soopers</a></dd></div>
+    </dl>
+  </section>
+  <section class="page rule spread">
+    <div class="two">
+      <div>
+        <h2>By mail, and for your taxes</h2>
+        <p>Send checks to {site.name}, {site.mail}.</p>
+        <p>We are a 501(c)(3) nonprofit, and gifts are tax-deductible to the full extent of the law. Our federal tax ID is 20-3584335.</p>
+      </div>
+      <div>
+        <h3>Annual reports (PDF)</h3>
+        <ul class="links">
+          <li><a class="action" href={file('2024-Annual-Report-1.pdf')}>2024</a></li>
+          <li><a class="action" href={file('COH-Annual-Report-2023.pdf')}>2023</a></li>
+          <li><a class="action" href={file('2022-Annual-Report-compressed.pdf')}>2022</a></li>
+        </ul>
+        <p>See the <a href="/board/">board and staff</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

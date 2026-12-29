@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import Pic from '../../components/Pic.astro';
+import diary from '../../content/shed.json';
+---
+<Base menu="story" title="Somewhere Else" description="Scott Harrison’s own diary of carving the animals that walk through a wall at the Carousel of Happiness, 2012 to 2014.">
+  <Cover title="Somewhere Else" photo="wall" alt="The painted giraffe leaning out of the misty Somewhere Else wall">
+    <p>On one wall of the carousel house, animals are coming from and going to somewhere else.</p>
+    <blockquote data-verbatim><p>“Honestly, we haven’t been able to explain it. We’ll leave that up to you. But certainly, magic is afoot.”</p><footer>Scott Harrison</footer></blockquote>
+    <a class="action" href="#diary">Read his carving diary</a>
+  </Cover>
+  <section class="page spread" id="diary">
+    <h2>Notes from the carving shed</h2>
+    <p>Scott wrote to supporters while he carved. These are his words and photos, shortened.</p>
+    <ol class="diary after">
+      {diary.map((d) => (
+        <li>
+          <div class="shots">{d.photos.map(([name, alt]) => <Pic name={name} alt={alt} sizes={d.photos.length > 1 ? '(max-width: 700px) 45vw, 25vw' : '(max-width: 700px) 92vw, 48vw'} />)}</div>
+          <div class="told"><h3><time>{d.when}</time>{d.head}</h3><div data-verbatim>{d.words.map((w) => <p>{w}</p>)}</div></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="page rule spread">
+    <div class="two">
+      <h2>Sit with the chimpanzee</h2>
+      <div>
+        <p>The wall was finished in 2014, in lime and crushed marble, a technique used in centuries-old frescoes. The chimpanzee is still on the steps, and there’s room beside him.</p>
+        <div class="acts"><a class="button" href="/visit-the-carousel/">Plan your visit</a><a class="action" href="/about/animals/">Meet the animals</a></div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,11 @@
+---
+import Pic from './Pic.astro';
+interface Props { list: { name: string; art: string; alt: string; href?: string; pole?: boolean }[]; small?: boolean }
+const { list, small = false } = Astro.props;
+---
+<ul class:list={['animals', { small }]}>
+  {list.map((a) => (
+    <li><a href={a.href}><span class:list={['rider', { bare: a.pole === false }]}><Pic name={`animals/${a.art}`} alt={a.alt} sizes="(max-width: 700px) 45vw, 22vw" /></span><span class="name">{a.name}</span></a></li>
+  ))}
+  <slot />
+</ul>

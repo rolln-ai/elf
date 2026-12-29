@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Cover from '../../../components/Cover.astro';
+import Animals from '../../../components/Animals.astro';
+import animals from '../../../content/animals.json';
+export function getStaticPaths() {
+  return animals.map((a, i) => ({ params: { animal: a.slug }, props: { a, before: animals.at(i - 1)!, after: animals[(i + 1) % animals.length] } }));
+}
+const { a, before, after } = Astro.props;
+const card = (x: typeof a) => ({ name: x.name, art: x.slug, alt: x.alt, pole: x.pole, href: `/about/animals/${x.slug}/` });
+const first = a.text.split(/(?<=[.!?…][”"]?)\s/)[0];
+---
+<Base menu="animals" title={a.name} description={`${a.alt}. One of the hand-carved animals you can ride at the Carousel of Happiness in Nederland, Colorado.`}>
+  <Fragment slot="head"><link rel="preload" href={`/paint/${a.slug}.webp`} as="image"></Fragment>
+  <Cover title={a.name} animal={a.slug} alt={a.alt} paint={a.slug} pole={a.pole}>
+    <p data-verbatim>{first}</p>
+    {a.text.length > first.length && <p data-verbatim>{a.text.slice(first.length).trim()}</p>}
+    <div class="acts"><a class="button" href="/visit-the-carousel/">Come for a ride</a></div>
+  </Cover>
+  <nav class="page next" aria-label="More animals">
+    <Animals list={[card(before)]} />
+    <p class="all"><a class="action" href="/about/animals/">See all the animals</a></p>
+    <Animals list={[card(after)]} />
+  </nav>
+</Base>

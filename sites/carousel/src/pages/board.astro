@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import { file, site } from '../lib/site';
+const board = [
+  ['Carrie Evans', 'President', 'A former teacher and social worker with Boulder Valley schools. Carrie has lived in Nederland since 2014 and is trying to ride every animal on the carousel.'],
+  ['Claudia Schauffler', 'Vice President', ''],
+  ['Lucy Strouse', 'Treasurer', 'In the Nederland area since 1978, and at the front desk of Nederland Elementary for 16 years. Lucy and Hans Strouse both volunteer at the carousel.'],
+  ['Kalina Culver', 'Secretary', 'A Nederland native who owns Indian Peaks Ace Hardware. Kalina joined the board in 2025.'],
+  ['Sierra Melamed', 'Board member', 'An instructional designer who was a pediatric physician assistant. Sierra helps run the school’s mountain bike program and loves the Wurlitzer.'],
+];
+---
+<Base menu="donate" title="Board and staff" description="The volunteer board and the staff who run the Carousel of Happiness, with bylaws and annual reports.">
+  <Cover title="Board and staff" photo="staff-and-board" alt="The staff and board in 2022, gathered on the edge of the carousel">
+    <p>A volunteer board and a small staff keep the carousel turning.</p>
+    <p>New board members start each October, for two years. To ask about joining, email <a href="mailto:bod@carouselofhappiness.org">bod@carouselofhappiness.org</a>.</p>
+  </Cover>
+  <section class="page spread">
+    <h2>Board</h2>
+    <div class="three">{board.map(([n, r, t]) => <div><h3>{n}</h3><p><b>{r}</b></p>{t && <p>{t}</p>}</div>)}</div>
+  </section>
+  <section class="page rule spread">
+    <h2>Staff</h2>
+    <div class="two">
+      <div><h3>Melody Baumhover</h3><p><b>Executive Director</b></p><p>With the carousel since 2021, and in Nederland since 2010. Melody chairs the town’s sustainability board and helped found the Nederland Farmers Market.</p></div>
+      <div><h3>Sarah Bishop</h3><p><b>Assistant Director</b></p><p>Joined in May 2026 to lead outreach. Sarah is also a musician, known as Sarah Banker, and gave a TEDxCherryCreek talk on resilience and self-compassion.</p></div>
+    </div>
+  </section>
+  <section class="page rule spread">
+    <div class="two">
+      <div>
+        <h2>Papers</h2>
+        <p>These open as PDFs. For policies and tax filings, email <a href={`mailto:${site.outreach}`}>{site.outreach}</a>.</p>
+      </div>
+      <ul class="links">
+        <li><a class="action" href={file('2024-Annual-Report-1.pdf')}>2024 annual report</a></li>
+        <li><a class="action" href={file('COH-Annual-Report-2023.pdf')}>2023 annual report</a></li>
+        <li><a class="action" href={file('2022-Annual-Report-compressed.pdf')}>2022 annual report</a></li>
+        <li><a class="action" href={file('COH-2024-form-990-1.pdf')}>2024 Form 990</a></li>
+        <li><a class="action" href={file('Bylaws-111820-full-execution.pdf')}>Bylaws</a></li>
+        <li><a class="action" href={file('Articles-of-Incorporation-for-Carousel-of-Happiness.pdf')}>Articles of incorporation</a></li>
+        <li><a class="action" href={file('COH-Non-discrimination-Policy.pdf')}>Non-discrimination policy</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>

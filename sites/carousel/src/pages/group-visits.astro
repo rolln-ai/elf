@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import { site, store } from '../lib/site';
+---
+<Base menu="visit" title="Bring a group" description="Plan a group visit to the Carousel of Happiness. Rides are $3 each, and nonprofit groups pay half.">
+  <Cover title="Bring a group" animal="kangaroo" alt="The kangaroo, in mid-hop" pole>
+    <p>Rides are $3 each. Nonprofit groups pay half.</p>
+    <div class="acts"><a class="button" href={store('/schedule-a-group-visit/')}>Schedule your visit</a><a class="action" href={`tel:${site.tel}`}>{site.phone}</a></div>
+  </Cover>
+  <section class="page spread">
+    <div class="three">
+      <div><h2 class="h3">Paying</h2><p>Pay one by one, or have a leader buy rides for everyone. We suggest buying ahead. Staff refund unused tickets before you leave.</p></div>
+      <div><h2 class="h3">Parking</h2><p>Parking is close by. A very large bus should park on Lakeview Drive.</p></div>
+      <div><h2 class="h3">Accessibility</h2><p>Tell staff if anyone needs a hand. There’s a wheelchair ramp, room for walkers, and step stools. They can lend headphones or turn the music off.</p></div>
+      <div><h2 class="h3">While you wait</h2><p>There’s a puppet theater, a window onto the gears, and a <a href="/carousel-history-exhibition/">history exhibit</a>. Print <a href="/coloring-pages/">coloring pages</a> before you come.</p></div>
+      <div><h2 class="h3">Around town</h2><p>Chipeta Park, with a playground and picnic shelter, is close by. <a href="/visit-the-carousel/#nearby">See more nearby</a>.</p></div>
+    </div>
+  </section>
+</Base>

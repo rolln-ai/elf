@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import Pic from '../components/Pic.astro';
+import { site, store } from '../lib/site';
+---
+<Base menu="visit" title="Hold a party" description="Rent the party room for $75 an hour, or the whole Carousel of Happiness after hours for $500.">
+  <Cover title="Hold a party" animal="pig" alt="The pink pig, flying along with ears back" pole>
+    <p>Rent a room for 12, or the whole carousel for 50.</p>
+    <p>Birthdays, anniversaries, weddings, showers, and anything else worth music from a Wurlitzer band organ.</p>
+    <div class="acts"><a class="button" href={store('/schedule-a-rental/')}>Ask for a date</a><a class="action" href={`tel:${site.tel}`}>{site.phone}</a></div>
+  </Cover>
+  <section class="page spread">
+    <div class="two">
+      <div>
+        <h2>The party room</h2>
+        <p class="price">$75 an hour, during open hours</p>
+        <ul class="dots">
+          <li>Up to 12 people, on the second floor</li>
+          <li>10 ride tickets an hour, and you can buy more</li>
+          <li>Tables, chairs, and a tablecloth</li>
+          <li>Bring your own food, drinks, and decorations</li>
+          <li>Have the puppet theater to yourselves for $40 more an hour</li>
+          <li>$25 deposit, returned once the room is cleaned</li>
+        </ul>
+      </div>
+      <div>
+        <h2>The whole carousel</h2>
+        <p class="price">$500 for 2 hours, after hours</p>
+        <ul class="dots">
+          <li>About 50 people</li>
+          <li>Unlimited rides, with two staff to run the carousel and help</li>
+          <li>Tables, 10 chairs, and tablecloths</li>
+          <li>Bring your own food and drinks. No alcohol</li>
+          <li>$250 deposit, returned after cleanup</li>
+          <li>Nonprofits pay half</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="page rule spread">
+    <div class="grid beside">
+      <Pic name="party-table" alt="A long table set for a party in the second-floor room" />
+      <div>
+        <h2>Members’ birthdays</h2>
+        <p class="price">$100 for an hour, up to 12 guests</p>
+        <p>Members get the party room and puppet theater, 20 ride tickets, and a birthday announcement. The birthday guest helps the conductor and rings the gong.</p>
+        <a class="action" href="/join/">Become a member</a>
+      </div>
+    </div>
+  </section>
+</Base>

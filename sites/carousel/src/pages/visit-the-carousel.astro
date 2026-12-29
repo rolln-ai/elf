@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import Pic from '../components/Pic.astro';
+import Week from '../components/Week.astro';
+import { file, site, store } from '../lib/site';
+---
+<Base menu="visit" title="Visit the carousel" description="Hours, ride prices, directions, and accessibility at the Carousel of Happiness, 20 Lakeview Dr, Nederland, Colorado.">
+  <Cover title="Visit the carousel" animal="giraffe" alt="The giraffe, standing tall">
+    <p data-today>Open all year</p>
+    <p>{site.street}, {site.city}, in the Caribou Village Shopping Center. Coming in is free. Rides are $3.</p>
+    <div class="acts"><a class="button" href={site.directions}>Get directions</a><a class="action" href={store('/product/tickets-to-ride/')}>Buy ride tickets</a></div>
+  </Cover>
+
+  <section class="page spread">
+    <div class="two">
+      <Week as="h2" />
+      <div>
+        <h2>Rides</h2>
+        <table class="fees">
+          <tbody>
+            <tr><th scope="row">One ride</th><td>$3</td></tr>
+            <tr><th scope="row">Infants under 9 months</th><td>Free</td></tr>
+            <tr><th scope="row">10-ride punch card</th><td>$25</td></tr>
+          </tbody>
+        </table>
+        <div class="acts"><a class="action" href={store('/product/10-ride-punch-card/')}>Buy a punch card</a><a class="action" href="/join/">See memberships</a></div>
+        <p>The carousel is generally open 7 days a week from Memorial Day through Labor Day. To check before a long drive, call <a href={`tel:${site.tel}`}>{site.phone}</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page rule spread" id="access">
+    <div class="grid beside">
+      <Pic name="ramp" alt="A wheelchair user on the carousel’s ramp" />
+      <div>
+        <h2>Everyone rides</h2>
+        <ul class="dots">
+          <li>Wheelchair ramp, and room for walkers</li>
+          <li>Step stools, stationary benches, and easy-to-ride seats</li>
+          <li>Headphones for sensitive ears, or no music at all if you ask</li>
+          <li>Accessible restrooms with changing stations</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="page rule spread">
+    <h2>More to do inside</h2>
+    <div class="three">
+      <div><h3>Puppet theater</h3><p>Upstairs, in the front of a restored band organ, with animal puppets to borrow. Kids run the show.</p></div>
+      <div><h3>The gears window</h3><p>Watch the carousel’s 100-year-old gears turn from above.</p></div>
+      <div><h3>The Wonder Box</h3><p>Write a message or draw a picture about what brings wonder to your life.</p></div>
+      <div>
+        <h3>Story Catcher</h3>
+        <p>Record a story with a friend or family member in a sound booth, up to 20 minutes. The recording is yours. The suggested $10 donation includes a USB drive.</p>
+        <a class="action" href={file('How-to-Catch-a-Story.pdf')}>Tips for telling a story (PDF)</a>
+      </div>
+      <div><h3>History exhibit</h3><p>Photos in the carousel room, from an 1876 Coney Island ride to this one.</p><a class="action" href="/carousel-history-exhibition/">See the photos</a></div>
+      <div><h3>Gift shop</h3><p>Books, puppets, posters, and the work of local artists.</p><a class="action" href={store('/shop/')}>Shop online</a></div>
+    </div>
+  </section>
+
+  <section class="page rule spread" id="directions">
+    <div class="two">
+      <div>
+        <h2>Getting here</h2>
+        <p>From Denver, take U.S. 36 west to Boulder. Turn left onto Canyon Boulevard, which is Colorado 119, and follow it for 18 miles.</p>
+        <p>In Nederland, go left at the traffic circle, cross the bridge, and look for the red train cars on your left. Turn left onto Lakeview Drive, then right into the shopping center.</p>
+        <a class="action" href={site.directions}>Open in Google Maps</a>
+      </div>
+      <div>
+        <h2>Pets and service animals</h2>
+        <p>Pets can’t come into the building, but staff will bring yours some water. Service animals are welcome in the gift shop. They stay outside the carousel room except to help their person on and off, and they can’t go on the ride.</p>
+        <p>Call before you visit if you have questions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page rule spread" id="nearby">
+    <div class="grid beside">
+      <div>
+        <h2>Nearby in Nederland</h2>
+        <p><b>Chipeta Park</b> is on Lakeview Drive, a short walk away, with a playground, a picnic shelter, and a fishing pond.</p>
+        <p>The <b>Mining Museum</b> is at the traffic circle on Bridge Street. <a href="https://bouldercounty.gov/open-space/education/museums/nederland-mining-museum/">Check its hours</a>.</p>
+        <p><b>Mud Lake</b> is about a mile north, on County Road 126, with an easy trail for hiking or snowshoeing.</p>
+        <p>There’s an outdoor <b>ice rink</b> in winter between the elementary school and Mud Lake.</p>
+        <p><a href="https://wildbear.org/">Wild Bear</a> is Nederland’s nature center.</p>
+      </div>
+      <Pic name="aspens" alt="Golden aspens on a hillside near Nederland" />
+    </div>
+  </section>
+</Base>

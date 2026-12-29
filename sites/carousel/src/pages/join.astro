@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import Pic from '../components/Pic.astro';
+import questions from '../content/questions.json';
+import { site, store } from '../lib/site';
+const levels = [
+  { name: 'Rabbit', art: 'rabbit', price: '$30 a year', who: 'One child, 12 and under', perks: ['10 free rides', 'A carousel poster', 'The $100 birthday package'], to: '/register/rabbit-one/' },
+  { name: 'Gorilla', art: 'gorilla', price: '$50 a year', who: 'One person, 13 and up', perks: ['10 free rides', 'A carousel T-shirt', '10% off renting the carousel'], to: '/register/gorilla-membership/' },
+  { name: 'Moose', art: 'moose', price: '$100 a year', who: 'Up to 5 family members', perks: ['20 free rides', 'A poster and a magnet', '10% off renting the carousel', 'The $100 birthday package'], to: '/register/moose-membership/' },
+  { name: 'Lion', art: 'lion', price: '$250 a year', who: 'Up to 5 family members', perks: ['30 free rides', 'A poster, and Scott’s book, signed', '20% off renting the carousel', 'The $100 birthday package', '$250 off adopting an animal'], to: '/register/lion-membersihp/' },
+];
+---
+<Base menu="donate" title="Become a member" description="Yearly memberships at the Carousel of Happiness, from $30. Every level has free rides, $1 off after that, and 10% off in the gift shop.">
+  <Cover title="Become a member" animal="lion" alt="The lion, with a dark mane and a green saddle" pole>
+    <p>Free rides each year, $1 off every ride after that, and 10% off in the gift shop.</p>
+    <a class="action" href="#levels">Choose your animal</a>
+  </Cover>
+  <section class="page spread" id="levels" aria-label="Membership levels">
+    <ul class="levels">
+      {levels.map((l) => (
+        <li>
+          <div class="stool"><Pic name={`animals/${l.art}`} alt="" sizes="(max-width: 700px) 80vw, 24vw" /></div>
+          <h2 class="h3">{l.name}</h2>
+          <p><b>{l.price}</b><br>{l.who}</p>
+          <ul class="dots">{l.perks.map((p) => <li>{p}</li>)}</ul>
+          <p><a class="button" href={store(l.to)}>Join as a {l.name}</a></p>
+        </li>
+      ))}
+    </ul>
+    <p class="after">More than one child? Add a <a href={store('/register/rabbit-two/')}>second</a>, <a href={store('/register/rabbit-three/')}>third</a>, or <a href={store('/register/rabbit-four/')}>fourth</a> Rabbit. Already a member? <a href={store('/login/')}>Sign in</a>.</p>
+  </section>
+  <section class="page rule spread">
+    <div class="two">
+      <div>
+        <h2>Questions</h2>
+        <p>Call <a href={`tel:${site.tel}`}>{site.phone}</a> or email <a href={`mailto:${site.outreach}`}>{site.outreach}</a>.</p>
+      </div>
+      <div>{questions.map(([q, a]) => <details><summary>{q}</summary><div>{(a as string[]).map((t) => <p>{t}</p>)}</div></details>)}</div>
+    </div>
+  </section>
+</Base>

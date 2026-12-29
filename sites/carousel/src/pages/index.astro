@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Animals from '../components/Animals.astro';
+import Week from '../components/Week.astro';
+import animals from '../content/animals.json';
+import { site, store } from '../lib/site';
+const pick = ['rooster', 'rabbit', 'elephant', 'pig', 'lynx', 'peacock', 'coyote', 'duck', 'giraffe', 'panda', 'zebra', 'st-bernard'].map((s) => animals.find((a) => a.slug === s)!);
+---
+<Base title="Carousel of Happiness | Nederland, Colorado" description="A nonprofit carousel of hand-carved animals in Nederland, Colorado, made by a Marine veteran who had never carved before. Rides are $3.">
+  <Fragment slot="head"><link rel="preload" href="/images/paint.webp" as="image"></Fragment>
+  <div class="cover home page">
+    <h1>
+      <span class="paint" data-t="Scott had never">Scott had never</span> <span class="paint" data-t="carved">carved</span> <span class="paint" data-t="before.">before.</span>
+      <b aria-hidden="true"></b><b aria-hidden="true"></b>
+    </h1>
+    <img class="bear" src="/images/bear.webp" srcset="/images/bear-720.webp 720w, /images/bear.webp 1320w" sizes="(max-width: 700px) 380px, 50vw" alt="An unpainted wooden bear rests its chin on crossed paws." width="1320" height="948" fetchpriority="high">
+    <div class="intro">
+      <p>The Carousel of Happiness is a nonprofit carousel of hand-carved animals in Nederland, Colorado. Rides are $3.</p>
+      <a class="action" href="#story">Read Scott’s story</a>
+    </div>
+    <div class="today">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M24 11v14l9 5"/></svg>
+      <p data-today>Hours and directions</p>
+      <a class="action" href="/visit-the-carousel/">Plan your visit</a>
+    </div>
+  </div>
+
+  <article id="story" class="page">
+    <div class="spread grid music">
+      <Pic name="portrait" alt="A black-and-white portrait of Scott Harrison in uniform." sizes="(max-width: 700px) 45vw, 25vw" />
+      <div>
+        <h2>The music box</h2>
+        <p>As a young Marine in Vietnam, Scott Harrison held a tiny music box to his ear to distract him from the war. Chopin’s “Tristesse” brought him a peaceful image of a carousel in a mountain meadow.</p>
+      </div>
+    </div>
+    <div class="grid frame">
+      <Pic name="ex-1986" alt="The carousel in 1986, with its animals gone and one white bench left on the platform." sizes="(max-width: 700px) 92vw, 58vw" />
+      <div>
+        <h2>The empty frame</h2>
+        <p>In 1986, a buyer wanted only the wooden animals from a 1910 Looff carousel. Scott learned the empty frame was still standing in Utah.</p>
+        <p>With the help of a friend, he took it apart and trucked it to Nederland.</p>
+      </div>
+    </div>
+    <div class="spread grid workshop">
+      <Pic name="workshop-wall" alt="Tools and clamps on the wall of the carving workshop." sizes="(max-width: 700px) 92vw, 20vw" />
+      <div>
+        <h2>26 years in the workshop</h2>
+        <p>Scott started with the rabbit now on the sign in front of the carousel. He spent 26 years carving more than 50 animals, 35 of which can be ridden.</p>
+      </div>
+      <Pic name="scott-carving" alt="Scott carving the fur on the coyote’s back." sizes="(max-width: 700px) 92vw, 33vw" />
+    </div>
+    <div class="grid town">
+      <h2>A home in Nederland</h2>
+      <p>The town of 1,500 raised $700,000 to build the carousel a home. It opened on Memorial Day 2010 with a silent memorial for fallen veterans, including two of Scott’s Marine Corps friends.</p>
+      <div>
+        <p>Every Memorial Day at noon, the carousel turns slowly, silently, and without riders.</p>
+        <a class="action" href="/about/the-story-of-the-carousel/">Read the whole story</a>
+      </div>
+    </div>
+    <Pic class="panorama" name="carousel-panorama" alt="The restored carousel with its painted animals, brass poles, and lights." sizes="92vw" />
+  </article>
+
+  <section class="page spread" id="animals">
+    <h2>Meet the animals</h2>
+    <Animals list={pick.map((a) => ({ name: a.name, art: a.slug, alt: a.alt, pole: a.pole, href: `/about/animals/${a.slug}/` }))} />
+    <div class="acts"><a class="action" href="/about/animals/">See all the animals</a></div>
+  </section>
+
+  <section class="page rule">
+    <div class="grid shed">
+      <blockquote class="said" data-verbatim>
+        <p>“Trust me, I have this figured out.”</p>
+        <footer>Scott, January 3, 2013, on how this would become a giraffe. <br><a class="action" href="/about/somewhere-else-wall/">Read his carving diary</a></footer>
+      </blockquote>
+      <div class="pair">
+        <Pic name="shed-giraffe-figured-out" alt="A loose stack of boards with a giraffe’s head on top." sizes="(max-width: 700px) 45vw, 25vw" />
+        <Pic name="shed-giraffe-placed" alt="The finished giraffe leaning out of a wall." sizes="(max-width: 700px) 45vw, 25vw" />
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="page rule spread">
+    <div class="two">
+      <div>
+        <h2>Visit the carousel</h2>
+        <p>Coming in is free. Rides are $3, and infants under 9 months ride free. A 10-ride punch card is $25.</p>
+        <p>{site.street}, {site.city}, in the Caribou Village Shopping Center.</p>
+        <div class="acts"><a class="button" href="/visit-the-carousel/">Plan your visit</a><a class="action" href={site.directions}>Get directions</a></div>
+        <p>There’s a wheelchair ramp, and staff can turn the music off entirely. You can also <a href="/party/">hold a party</a> or <a href="/join/">become a member</a>.</p>
+      </div>
+      <Week />
+    </div>
+  </section>
+
+  <div class="page rule spread grid help">
+    <Pic name="maker" alt="Scott Harrison and the rooster face each other, nose to beak." />
+    <section id="volunteer">
+      <h2>Volunteer</h2>
+      <p>Greet visitors, make art with them, or join the maintenance crew, lovingly called the “Grease Monkeys.”</p>
+      <a class="action" href="/volunteer/">See how to help</a>
+    </section>
+    <section id="donate">
+      <h2>Donate</h2>
+      <p>$50 supports free rides for a classroom. $500 supports repainting the animals.</p>
+      <a class="button" href={store('/once-donate/')}>Make a donation</a>
+    </section>
+  </div>
+</Base>

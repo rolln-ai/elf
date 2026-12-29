@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import { file } from '../lib/site';
+const sheets = [['Alpaca', 'alpaca', 'alpaca.pdf'], ['Dog', 'dog', 'dog.pdf'], ['Dolphin', 'dolphin', 'dolpin.pdf'], ['Elephant', 'elephant', 'Elephant.pdf'], ['Gorilla', 'gorilla', 'gorilla.pdf'], ['Pig', 'pig', 'pig.pdf'], ['Zebra', 'zebra', 'zebra.pdf']];
+---
+<Base menu="animals" title="Coloring pages" description="Seven free coloring pages of the carousel’s animals to print at home.">
+  <Cover title="Coloring pages" animal="zebra" alt="The zebra, with blue and red stripes among the black and white" pole>
+    <p>Seven animals to print and paint any way you like. Our zebra has blue and red stripes.</p>
+    <a class="action" href="#pages">Choose one</a>
+  </Cover>
+  <section class="page spread" id="pages" aria-label="Coloring pages to print">
+    <ul class="sheets">{sheets.map(([name, img, pdf]) => <li><img src={`/images/color-${img}.webp`} alt={`Line drawing of the ${name.toLowerCase()}`} width="640" height="480" loading="lazy"><a class="action" href={file(pdf)}>{name} (PDF)</a></li>)}</ul>
+  </section>
+</Base>

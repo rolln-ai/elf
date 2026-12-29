@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import { date } from '../lib/site';
+export async function getStaticPaths() {
+  const posts = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
+  return posts.map((p, i) => ({ params: { post: p.id }, props: { p, next: posts[(i + 1) % posts.length] } }));
+}
+const { p, next } = Astro.props;
+const { Content } = await render(p);
+---
+<Base menu="story" title={p.data.title} description={`From the Carousel of Happiness in Nederland, Colorado, ${date(p.data.date)}.`}>
+  <article>
+    <Cover title={p.data.title} photo={p.data.photo} alt={p.data.alt} long verbatim>
+      <time datetime={p.data.date.toISOString().slice(0, 10)}>{date(p.data.date)}</time>
+    </Cover>
+    <div class="page spread"><div class="prose" data-verbatim><Content /></div></div>
+  </article>
+  <nav class="page rule spread" aria-label="More news">
+    <h2 class="h3">Read next</h2>
+    <div class="acts"><a class="action" href={`/${next.id}/`} data-verbatim>{next.data.title}</a><a href="/carousel-blog/">All news</a></div>
+  </nav>
+</Base>

@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import Pic from '../../components/Pic.astro';
+import { file, site, store } from '../../lib/site';
+const outer = [['board-boat', 'Boat in Creek', 'A painting of a small boat on a creek below pines'], ['board-church-photo', 'Church in the Snow', 'A painting of a small church in snow'], ['board-milkmaid', 'Milkmaid', 'A painting of a milkmaid with cows'], ['board-lighthouse', 'Lighthouse', 'A painting of a lighthouse on a rocky shore']];
+const inner = [['board-gorillas', 'Gorillas', 'A painting of three gorillas in green leaves'], ['board-rhinos', 'Rhinos', 'A painting of a rhino with her calf'], ['board-whales', 'Whales', 'A painting of a blue whale']];
+---
+<Base menu="donate" title="Adopt a painting" description="Put your name in brass beside a restored 1910 carousel painting. $250 for the first year, and $200 to renew.">
+  <Cover title="Adopt a painting" photo="board-elephants" whole alt="An oval painting of elephants at sunset">
+    <p>Your name rides with it, in brass. $250 for the first year, and $200 to renew.</p>
+    <p>All the animals are adopted right now, so it’s the paintings’ turn.</p>
+    <div class="acts"><a class="button" href={store('/adoption-donation-form/')}>Adopt one</a><a class="action" href={store('/adoptions-availability/')}>Check what’s available</a></div>
+  </Cover>
+  <section class="page spread">
+    <h2>From 1910</h2>
+    <p>German immigrant August Wolfinger painted these for a carousel in St. Joseph, Michigan. They circle the outside of ours. Eddie Friedman of Denver restored them in 2007 and 2008.</p>
+    <ul class="boards after">{outer.map(([n, name, alt]) => <li><Pic name={n} alt={alt} sizes="(max-width: 700px) 45vw, 22vw" /><b>{name}</b></li>)}</ul>
+  </section>
+  <section class="page rule spread">
+    <h2>Endangered animals</h2>
+    <p>These circle the inside. They were painted in the 1990s for a Texas carousel that chose something else, and collector Marianne Stevens gave them to us.</p>
+    <ul class="boards after">{inner.map(([n, name, alt]) => <li><Pic name={n} alt={alt} sizes="(max-width: 700px) 45vw, 22vw" /><b>{name}</b></li>)}</ul>
+  </section>
+  <section class="page rule spread">
+    <h2>Adopt for good</h2>
+    <div class="three">
+      <div><h3>The Healing Rainbow</h3><p class="price">From $2,000</p><p>Stained glass windows by Cypress Willett, made for the carousel. Your plaque goes on the wall with a description of the rainbow.</p></div>
+      <div><h3>Ornamental animals</h3><p class="price">From $1,000</p><p>The carved animals that watch from around the building. Your plaque goes next to yours.</p></div>
+      <div><h3>A fairy</h3><p class="price">$200</p><p>Volunteers make one to your theme, and it stays up high for good. Its picture and your dedication go in the fairy book.</p><a class="action" href={file('fairiebrochure.pdf')}>Get the fairy form (PDF)</a></div>
+    </div>
+  </section>
+  <section class="page rule spread">
+    <div class="grid beside">
+      <div>
+        <h2>When an animal comes free</h2>
+        <p>A riding animal is $750 for the first year and $500 to renew. Lion members get $250 off. If someone doesn’t renew, the animal goes back up for adoption, and the old plaque moves to the carousel house wall.</p>
+        <p>To ask, call <a href={`tel:${site.tel}`}>{site.phone}</a> or email <a href={`mailto:${site.outreach}`}>{site.outreach}</a>.</p>
+      </div>
+      <Pic name="window-ocean" alt="A blue stained glass window from the Healing Rainbow" />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import { site, store } from '../lib/site';
+---
+<Base menu="visit" title="Contact" description="Call 303-258-3457 or email info@carouselofhappiness.org. 20 Lakeview Dr, Nederland, Colorado.">
+  <Cover title="Say hello" animal="dolphin" alt="The gray dolphin, wearing a collar of painted flowers" pole>
+    <p><a href={`tel:${site.tel}`}>{site.phone}</a><br><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    <p data-today>Open all year</p>
+    <div class="acts"><a class="action" href={site.directions}>Get directions</a></div>
+  </Cover>
+  <section class="page spread">
+    <div class="three">
+      <div><h2 class="h3">Come by</h2><p>{site.street}<br>{site.city}</p></div>
+      <div><h2 class="h3">Send mail</h2><p>{site.name}<br>P.O. Box 1811<br>Nederland, CO 80466</p></div>
+      <div><h2 class="h3">Give or volunteer</h2><p><a href={`mailto:${site.outreach}`}>{site.outreach}</a></p></div>
+      <div><h2 class="h3">Tell us how your visit went</h2><a class="action" href={store('/feedback/')}>Leave feedback</a></div>
+      <div><h2 class="h3">Get the newsletter</h2><p>Monthly updates and stories.</p><a class="action" href={store('/carousel-newsletter/')}>Sign up</a></div>
+    </div>
+  </section>
+</Base>

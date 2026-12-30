@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Print from '../components/Print.astro';
+import Crisis from '../components/Crisis.astro';
+import Pic from '../components/Pic.astro';
+import directory from '../content/directory.json';
+import groups from '../content/groups.json';
+import locations from '../content/locations.json';
+import { map, pic, site, tel } from '../lib/site';
+
+const truck = pic('mural-truck-comida-es-vida');
+const handoff = pic('bag-handoff-elder-2');
+const phoneFor = (k?: string) => (k === 'crisis' ? [site.crisisLine, site.crisisTel] : k === 'main' ? [site.phone, site.tel] : null);
+const linkFor = (href: string) => (href === 'youthForm' ? site.youthForm : href);
+---
+<Base title="Servicios de La Raza | Food, counseling, and support in Colorado" description="Servicios de La Raza is a bilingual nonprofit in Denver and Pueblo. Food, counseling, health care enrollment, victim support, re-entry, job training, and youth programs. Most services are free or low cost.">
+  <div class="poster home">
+    <div class="wrap">
+      <div class="headline">
+        <h1>Food, clothing, and basic necessities <span>should never be out of reach.</span></h1>
+        <p lang="es">La comida, la ropa y las necesidades básicas nunca deben estar fuera de nuestro alcance.</p>
+      </div>
+      <div class="frame">
+        <div class="scene">
+          <div class="left"><img src={handoff.src} srcset={handoff.srcset} sizes="80vw" width={handoff.width} height={handoff.height} alt="A Servicios staff member smiling as she hands over a bag of supplies."></div>
+          <img src={truck.src} srcset={truck.srcset} sizes="(max-width: 619px) 100vw, 50vw" width={truck.width} height={truck.height} fetchpriority="high" alt="The yellow Servicios food truck with two painted portraits, vegetables, marigolds, and the words Comida es vida.">
+          <div class="right"><img src={handoff.src} srcset={handoff.srcset} sizes="80vw" width={handoff.width} height={handoff.height} alt="A man in a white cowboy hat leans forward to take the bag."></div>
+        </div>
+      </div>
+      <div class="lead grid">
+        <p><strong>Servicios de La Raza is a bilingual nonprofit in Denver and Pueblo.</strong> Food, counseling, health care enrollment, victim support, re-entry, job training, and youth programs. Most services are free or low cost.</p>
+        <div class="start">
+          <a href={tel(site.tel)}><Icon name="phone" />{site.phone}</a>
+          <a href="#help">Find a service <Icon name="down" /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="help-title" id="help">
+    <Print id="help-title" title="Get help" text="Servicios de La Raza welcomes anyone in need of support." link={['Locations', '#places']} />
+    <div class="wrap rows">
+      {directory.map((d) => {
+        const ph = phoneFor(d.phone);
+        return (
+          <section class="row grid" id={d.id} aria-labelledby={`${d.id}-h`}>
+            <h3 id={`${d.id}-h`}><a href={d.page}>{d.name}</a></h3>
+            <div class="row-text">
+              {d.text.map((t) => <p>{t}</p>)}
+              {d.es && <p lang="es">{d.es}</p>}
+              {d.groups && groups.groups.map((g) => <p><strong>{g.city}</strong> · {g.name}, {g.when.replace('Every ', '').replace(/^\w/, (c) => c.toUpperCase())}, {g.where.replace(/, (Denver|Pueblo), CO$/, '')}.</p>)}
+              {d.where && <ul>{d.where.map((w) => <li>{w}</li>)}</ul>}
+            </div>
+            <div class="row-acts">
+              {d.lead && <p>{d.lead}</p>}
+              {ph && <a href={tel(ph[1])}><Icon name="phone" />{ph[0]}</a>}
+              {d.victim && <a href="https://www.google.com/" data-exit rel="noreferrer">Quick exit <Icon name="out" /></a>}
+              {d.link && <a href={linkFor(d.link[1])}>{d.link[0]} {linkFor(d.link[1]).startsWith('http') ? <Icon name="out" /> : <Icon name="right" />}</a>}
+            </div>
+          </section>
+        );
+      })}
+      <Crisis />
+    </div>
+  </section>
+
+  <section class="wrap section places" id="places" aria-labelledby="places-title">
+    <h2 id="places-title">Locations</h2>
+    {locations.map((l) => (
+      <div class="row grid">
+        <h3>{l.name}</h3>
+        <a href={map(`${l.street}, ${l.line2}`)}><Icon name="pin" />{l.street}, {l.line2}</a>
+        {l.phone ? <a href={tel(l.tel!)}><Icon name="phone" />{l.phone}</a> : <span></span>}
+      </div>
+    ))}
+    <p class="crisis"><a href="/contact-us/">Contact us <Icon name="right" /></a></p>
+  </section>
+
+  <div class="dark support">
+    <div class="wrap grid">
+      <Pic name="yellow-tent-booth" alt="Three staff members hold out supplies under the yellow Servicios tent." sizes="(max-width: 749px) 100vw, 50vw" />
+      <section id="volunteer" aria-labelledby="volunteer-h">
+        <h2 id="volunteer-h">Volunteer</h2>
+        <p>Volunteers contribute to various areas, including social services, event support, food and clothing distribution, and vocational skills development.</p>
+        <p>Opportunities are open to youth, individuals, and groups of five or more.</p>
+        <a class="button" href={site.volunteerForm}>Volunteer Form <Icon name="out" /></a>
+      </section>
+    </div>
+    <div class="wrap grid flip">
+      <Pic name="bag-handoff-elder-2" alt="The two people from either side of the truck photo, together at a holiday distribution." sizes="(max-width: 749px) 100vw, 50vw" pos="67% 50%" />
+      <section id="donate" aria-labelledby="donate-h">
+        <h2 id="donate-h">Donate</h2>
+        <p>Every contribution helps continue our work and ensures that individuals facing instability are supported and have the opportunity to thrive.</p>
+        <p>Servicios de La Raza is a nonprofit 501c3 organization, and donations are tax-deductible.</p>
+        <a class="button" href={site.donate}>Donate on Colorado Gives <Icon name="out" /></a>
+      </section>
+    </div>
+  </div>
+</Base>

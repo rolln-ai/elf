@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Print from '../components/Print.astro';
+import Row from '../components/Row.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+---
+<Base title="Career Development" description="Money Mondays, one-on-one financial coaching, basic digital skills training with a Chromebook on completion, resume and job search help, and forklift and flagger certifications." section="help">
+  <PageHead crumb={['Get help', '/what-we-do/']} photo="staff-yellow-shirts-tent" alt="Servicios staff in yellow shirts at an outdoor tent." >
+    <Fragment slot="title">Career Development</Fragment>
+    <p>Barriers to financial well-being are unique to each individual. The journey to financial stability is shaped by a combination of personal circumstances, challenges, and opportunities. Services like digital literacy, financial coaching, and workforce development empower individuals across Colorado to overcome obstacles, acquire essential skills, and prepare for meaningful employment.</p>
+    <div class="acts"><a href="https://forms.office.com/r/nzm6URcN4a">Book a 1-on-1 financial coaching session <Icon name="out" /></a><a href="https://forms.office.com/r/vdCCd2Zc3v">Register for Training <Icon name="out" /></a></div>
+  </PageHead>
+
+  <section aria-labelledby="programs">
+    <Print id="programs" title="Program Initiatives" text="In a world where collaboration is vital, focusing on an individual's unique abilities and experiences strengthens the workforce as a whole." />
+    <div class="wrap rows">
+      <Row title="Financial Self-Sufficiency" id="financial">
+        <h3>Empowering Financial Futures</h3>
+        <p>Financial literacy services provide guidance on money management, budgeting, saving, and planning for the future. These tools support the development of financial independence and long-term stability.</p>
+        <p>Money Mondays is a public initiative offering guidance on budgeting, saving, banking 101 and other financial topics to build self-sufficiency.</p>
+        <p>Sessions take place on the second Monday of each month at 140 Sheridan Blvd, Denver, CO, from 5:30 PM to 6:30 PM.</p>
+        <Fragment slot="acts"><a href="/events/">Visit the Community Calendar to register <Icon name="right" /></a><a href="https://forms.office.com/r/nzm6URcN4a">Book a 1-on-1 financial coaching session <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="Basic Digital Skills Training" id="digital">
+        <h3>Skills for Success</h3>
+        <p>Essential digital skills training covers everything from basic computer use to advanced applications, equipping individuals to navigate the online world with confidence. A Chromebook is provided upon completion, ensuring continued skill-building and access to online resources.</p>
+        <Fragment slot="acts"><a href="https://forms.office.com/r/vdCCd2Zc3v">Register for Training <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="Pathways to Employment" id="employment">
+        <h3>Building Marketable Skills</h3>
+        <p>Support is available to help individuals prepare for employment through resume building, job search assistance, application support, and job fairs. Partnerships with local organizations also provide certification opportunities in industries such as forklift operation, flagger certification, and other valuable credentials, creating pathways to meaningful employment.</p>
+        <Fragment slot="acts"><a href="https://forms.office.com/r/4vGSAJJG2Z">Connect with opportunities <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="Get Involved: View Opportunities" id="partner">
+        <Fragment slot="acts"><a href="/takeaction/">Partner with us <Icon name="right" /></a></Fragment>
+      </Row>
+    </div>
+  </section>
+  <Support />
+</Base>

@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Print from '../components/Print.astro';
+import Row from '../components/Row.astro';
+import Icon from '../components/Icon.astro';
+import Pic from '../components/Pic.astro';
+import Support from '../components/Support.astro';
+import { map, site, tel } from '../lib/site';
+const SITES: [string, string, string?][] = [
+  ['Denver', '3131 W 14th Ave. Denver, CO'],
+  ['Denver (HFDK)', '1498 Irving St, Denver, CO'],
+  ['Pueblo', '805 W 4th St. Pueblo, CO', 'Emergency food only'],
+  ['Adams County Human Services Building', '11860 N Pecos St Suite 2700 Westminster, CO', 'Adams County residents only'],
+  ['Commerce City', '7887 E 60th Ave, Commerce City, CO'],
+];
+---
+<Base title="Essential Community Support: food and clothing" description="Weekly food assistance by appointment, the clothing bank at 3131 W 14th Ave, distribution events, and the Recetas de La Raza cookbook. Call 303.458.5851." section="help" es="/es/essentials/">
+  <PageHead crumb={['Get help', '/what-we-do/']} es="La comida, la ropa y las necesidades básicas nunca deben estar fuera de nuestro alcance." photo="food-bank-box-held" alt="A young woman smiles as she holds a Food Bank of the Rockies box at a Servicios distribution.">
+    <Fragment slot="title">Food, clothing, and basic necessities <span>should never be out of reach.</span></Fragment>
+    <p>Food is the foundation of life. Access to food should not be a privilege, it is a basic human right.</p>
+    <p>Nutritious and sustainable food assistance is available on a weekly basis. Appointments are made by phone.</p>
+    <p lang="es">Las citas se hacen por teléfono</p>
+    <div class="acts"><a class="big" href={tel(site.tel)}><Icon name="phone" />{site.phone}</a><a href="#food">Food distribution sites <Icon name="down" /></a><a href="#clothing">Clothing bank <Icon name="down" /></a></div>
+  </PageHead>
+
+  <section aria-labelledby="essential">
+    <Print id="essential" title="Essential Community Support" text="No one should have to choose between putting food on the table and meeting other basic needs like health or safety." />
+    <div class="wrap rows">
+      <Row title="Food" id="food">
+        <p>Nutritious and sustainable food assistance is available on a weekly basis. Appointments are made by phone for food distribution through Healthy Food for Denver's Kids, TEFAP (The Emergency Food Assistance Program) and generous community partnerships.</p>
+        <h3>Food Distribution Sites:</h3>
+        <ul>{SITES.map(([n, a, note]) => <li><strong>{n}</strong>, <a href={map(a)}>{a}</a>{note && ` (${note})`}</li>)}</ul>
+        <p>Need more resources? Visit <a href="https://www.211colorado.org/food-assistance/">211</a>.</p>
+        <Fragment slot="acts"><p>Appointments are made by phone</p><a href={tel(site.tel)}><Icon name="phone" />{site.phone}</a><a href="/events/">View Community Calendar <Icon name="right" /></a></Fragment>
+      </Row>
+      <Row title="Healthy Food for Denver's Kids: Mobile Pantry" id="hfdk">
+        <p>Access to nutritious food is essential for Denver’s youth. The Healthy Food for Denver’s Kids (HFDK) initiative was established through Ballot Measure 302 in 2018, which increased sales and use tax by 0.08% to fund healthy food and food-based education programs for children.</p>
+        <p>Servicios de La Raza provides families in West Denver with fresh, seasonal food kits and nutrition education through this initiative.</p>
+        <Fragment slot="acts"><a href="/healthy-food-for-denvers-kids-partnership/">Learn more about Healthy Food for Denver's Kids <Icon name="right" /></a></Fragment>
+      </Row>
+      <Row title="Clothing" id="clothing">
+        <p>The clothing bank operates alongside food bank distributions at 3131 W 14th Ave. Denver, CO</p>
+        <ul><li>Monday, 10:00 AM to 11:30 AM</li><li>Tuesday & Wednesday, 2:00 PM to 3:30 PM</li></ul>
+        <p>Clothing is also provided during holiday distribution events.</p>
+        <p>Donations of weather-appropriate and work clothing are always welcome at all locations.</p>
+        <Fragment slot="acts"><a href={tel(site.tel)}><Icon name="phone" />{site.phone}</a><a href={map('3131 W 14th Ave, Denver, CO 80204')}><Icon name="pin" />3131 W 14th Ave, Denver</a></Fragment>
+      </Row>
+      <Row title="Distribution Events" id="events">
+        <p>Servicios de La Raza organizes large-scale mutual aid events throughout the year, providing essential resources to families:</p>
+        <ul><li>Día de los Niños (Pueblo only)</li><li>Holistic Health Festival (Denver, CO)</li><li>Back to School (Pueblo & Denver)</li><li>Holidays en Comunidad, November (Denver)</li><li>Holidays en Comunidad, December (Denver)</li></ul>
+        <p>Help Support These Efforts: Donations are accepted at all locations, including:</p>
+        <ul><li>Backpacks & school supplies</li><li>Weather-appropriate clothing</li></ul>
+        <Fragment slot="acts"><a href="/takeaction/">Partner with us <Icon name="right" /></a></Fragment>
+      </Row>
+      <Row title="Read our Cookbook" id="cookbook">
+        <p>Servicios created "Recetas de La Raza," a cookbook featuring a collection of nearly 50 healthy, economical, and easy-to-make recipes from across Latin America.</p>
+        <p>Available in both English and Spanish.</p>
+        <Fragment slot="acts"><a href="https://issuu.com/sdlr" class="cover"><img src="/people/cookbook-cover-320.webp" width="320" height="320" alt="Cover of Recetas de La Raza, presented by Servicios de La Raza, Denver Public Health & Environment, and Healthy Food for Denver's Kids." loading="lazy"></a><a href="https://issuu.com/sdlr">Read Recetas de La Raza on Issuu <Icon name="out" /></a></Fragment>
+      </Row>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="take-action">
+    <div class="grid">
+      <div class="split-text">
+        <h2 id="take-action">Take action to help your local community</h2>
+        <p>Donations of non-perishable food, hygiene products, school supplies, winter clothing, and other essential items make a direct impact on the community. For more information, contact Jenny Santos at <a href="mailto:jennys@serviciosdelaraza.org">jennys@serviciosdelaraza.org</a>.</p>
+        <div class="acts"><a class="button" href={site.volunteerForm}>Volunteer Form <Icon name="out" /></a><a href="/reportsnews/">View and Download our Annual Reports <Icon name="right" /></a></div>
+      </div>
+      <div class="split-side"><div class="frame"><Pic name="groceries-yellow-table" alt="Eggs, oranges, and cheese laid out on a yellow tablecloth printed with the Servicios seal." /></div></div>
+    </div>
+  </section>
+  <Support photo="distribution-elder-bag" alt="An older man takes a bag of food from a smiling volunteer." />
+</Base>

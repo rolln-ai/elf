@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Print from '../components/Print.astro';
+import Row from '../components/Row.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+import { site } from '../lib/site';
+---
+<Base title="Careers, Volunteer & Internships" description="Work at Servicios de La Raza, volunteer in social services, events, and food and clothing distribution, or intern in social work, human services, criminal justice, or behavioral health." section="involved">
+  <PageHead crumb={['Get involved', '/get-involved/']} photo="staff-yellow-shirts-tent" alt="Servicios staff in yellow shirts at an outdoor tent.">
+    <Fragment slot="title">Driven by People, <span>Dedicated to Service</span></Fragment>
+    <p>At Servicios de La Raza, the well-being of all communities is at the heart of this work. Culture is honored, individual experiences are valued, and the shared responsibility to uplift others drives meaningful change.</p>
+    <div class="acts"><a class="big" href={site.jobs}>Work with us <Icon name="out" /></a><a href="#volunteer">Become a Volunteer <Icon name="down" /></a><a href="#internships">Internship Opportunities <Icon name="down" /></a></div>
+  </PageHead>
+  <section aria-labelledby="change">
+    <Print id="change" title="Get Involved" text="Real change happens when communities come together." />
+    <div class="wrap rows">
+      <Row title="Work with us" id="careers">
+        <p>Join in ensuring that people have access to the resources they need, because when everyone is supported, the future is stronger for all.</p>
+        <Fragment slot="acts"><a href={site.jobs}>Work with us <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="Become a Volunteer" id="volunteer">
+        <p>Servicios de La Raza offers meaningful volunteer opportunities to support programs and initiatives that positively impact the community. Volunteers contribute to various areas, including social services, event support, food and clothing distribution, and vocational skills development.</p>
+        <p>Opportunities are available for those seeking hands-on experience in social work, human services, criminal justice, and behavioral health. Court-mandated community service options are also available.</p>
+        <p>To be considered for volunteer opportunities, provide us your contact information, relevant information about skills, experience, and availability via email at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        <Fragment slot="acts"><a href={site.volunteerForm}>Click here to volunteer <Icon name="out" /></a><a href={`mailto:${site.email}`}><Icon name="mail" />{site.email}</a></Fragment>
+      </Row>
+      <Row title="Impact Lives, Gain Experience: Internship Opportunities at SDLR" id="internships">
+        <p>Servicios de La Raza offers dynamic internship opportunities across social work, human services, criminal justice, and behavioral health. Gain valuable hands-on experience in a supportive environment dedicated to your personal and professional growth while making a meaningful difference in our community.</p>
+        <p>Ready to get started? Send your resume or inquiry to: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <Fragment slot="acts"><a href="/internships/">Learn more <Icon name="right" /></a></Fragment>
+      </Row>
+      <Row title="Partner with us" id="partner">
+        <p>Collaboration is essential for creating lasting change. Partnerships with Servicios de La Raza bring organizations together to strengthen communities and expand access to vital resources across Colorado.</p>
+        <Fragment slot="acts"><a href="/takeaction/">Partner with us <Icon name="right" /></a></Fragment>
+      </Row>
+    </div>
+  </section>
+  <Support />
+</Base>

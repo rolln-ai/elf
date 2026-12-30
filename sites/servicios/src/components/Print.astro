@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+interface Props { title: string; id?: string; text?: string; link?: [string, string] }
+const { title, id, text, link } = Astro.props;
+---
+<div class="print">
+  <i aria-hidden="true"></i>
+  <div class="wrap grid">
+    <h2 id={id}>{title}</h2>
+    {text ? <p>{text}</p> : <span></span>}
+    {link && <a class="go" href={link[1]}>{link[0]} <Icon name={link[1].startsWith('#') ? 'down' : link[1].startsWith('http') ? 'out' : 'right'} /></a>}
+  </div>
+</div>

@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Print from '../components/Print.astro';
+import Row from '../components/Row.astro';
+import Icon from '../components/Icon.astro';
+import Pic from '../components/Pic.astro';
+import Support from '../components/Support.astro';
+import { map } from '../lib/site';
+---
+<Base title="Healthy Food for Denver’s Kids" description="Nutritious food kits and education for families in West Denver, and a mobile food pantry at Athmar Recreation Center and the “Corky” Gonzales library. Households must have a child under 18." section="help">
+  <PageHead crumb={['Food and clothing', '/essentials/']} photo="groceries-plate-yellow" alt="A paper plate marked Lácteo, Granos, Vegetales, and Proteína, with fresh groceries on a yellow table.">
+    <Fragment slot="title">Healthy Food for Denver's Kids</Fragment>
+    <p>Through the Healthy Food for Denver's Kids Initiative, Servicios provides nutritious food kits and education to families in West Denver.</p>
+    <p>Our mobile food pantry expands this impact, ensuring that healthy food reaches community centers, libraries, and neighborhoods where it’s needed most. Any household with a child can access this program, helping families nourish their children with fresh, culturally relevant foods.</p>
+    <div class="acts"><a class="big" href="#locations">Distribution Locations <Icon name="down" /></a><a href="https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Public-Health-Environment/Community-Behavioral-Health/Food-System-Policies/Healthy-Food-for-Denvers-Kids">Visit Denver's HFDK Page <Icon name="out" /></a></div>
+  </PageHead>
+  <section aria-labelledby="locations">
+    <Print id="locations" title="Distribution Locations" text="Healthy communities start with healthy individuals." />
+    <div class="wrap rows">
+      <p class="intro">Our program currently serves these neighborhoods: Athmar Park, Barnum, Barnum West, Mar Lee, Sun Valley, Valverde, West Colfax, and Westwood.</p>
+      <Row title="Athmar Recreation Center" id="athmar">
+        <p>2680 W. Mexico Ave. Denver, CO</p>
+        <Fragment slot="acts"><a href={map('2680 W. Mexico Ave, Denver, CO')}><Icon name="pin" />Map</a></Fragment>
+      </Row>
+      <Row title="“Corky” Gonzales Denver Public Library" id="corky">
+        <p>1498 Irving St. Denver, CO</p>
+        <Fragment slot="acts"><a href={map('1498 Irving St, Denver, CO')}><Icon name="pin" />Map</a></Fragment>
+      </Row>
+      <Row title="How to sign up" id="sign-up">
+        <p>Registration for each site opens up 1-2 weeks before distributions take place. Households must have a child under 18 years old.</p>
+        <Fragment slot="acts"><a href="https://docs.google.com/forms/d/e/1FAIpQLScT_g5igkh-kHaIA8DVO_ghL0kwnryzNKppVe-vFQJ2yf16GQ/closedform">Sign up for a food distribution <Icon name="out" /></a><a href="tel:3034585851"><Icon name="phone" />303.458.5851</a></Fragment>
+      </Row>
+    </div>
+  </section>
+  <section class="wrap section" aria-labelledby="close">
+    <h2 id="close">We ensure fresh, seasonal food reaches the communities that need it most.</h2>
+    <div class="grid">
+      <div class="split-text">
+        <h3>Healthy Food Close to You</h3>
+        <p>The mobile food pantry breaks down barriers to food access by delivering fresh, nutritious meals directly to families facing challenges such as limited transportation and a lack of available resources in their neighborhoods.</p>
+        <h3>Stronger Communities Through Food Access</h3>
+        <p>Effective solutions to food insecurity come through strong community partnerships. By collaborating with local organizations, libraries, and community centers, healthy food is made accessible in areas where families already gather.</p>
+        <a class="go" href="/takeaction/">Explore Partnership Opportunities <Icon name="right" /></a>
+        <h3>Empowering Growth</h3>
+        <p>Fresh, nutritious food supports physical growth, brain development, and overall well-being in children. These healthy meals not only help kids grow strong but also improve focus in school and foster long-term healthy eating habits.</p>
+      </div>
+      <div class="split-side"><div class="frame"><Pic name="distribution-bags-row" alt="Black tote bags of food lined up on a table runner, ready for families." /></div></div>
+    </div>
+  </section>
+  <Support />
+</Base>

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Print from '../components/Print.astro';
+import Row from '../components/Row.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+import cal from '../content/calendar.json';
+import groups from '../content/groups.json';
+import { site, tel } from '../lib/site';
+---
+<Base title="Community Calendar" description="Weekly support groups, Youth Thrive, walk-in HIV & STI testing, Money Mondays, and other free Servicios de La Raza events in Denver, Pueblo, and online." section="help">
+  <PageHead crumb={['Get help', '/what-we-do/']} photo="support-group-friends" alt="Two men grin in an office, one giving a thumbs up.">
+    <Fragment slot="title">Community Calendar</Fragment>
+    <p>{cal.intro}</p>
+    <p>{groups.note}</p>
+    <div class="acts"><a href="#upcoming">Upcoming Community Opportunities <Icon name="down" /></a><a href={site.newsletter}>Subscribe to monthly newsletter <Icon name="out" /></a></div>
+  </PageHead>
+  <section aria-labelledby="upcoming">
+    <Print id="upcoming" title="Upcoming Community Opportunities" />
+    <div class="wrap rows">
+      {cal.series.map((s) => (
+        <Row title={s.name} id={s.id}>
+          <p class="meta">{s.when}, {s.where}</p>
+          <p lang={s.lang}>{s.about}</p>
+          <Fragment slot="acts">
+            {s.tel && <a href={tel(s.tel)}><Icon name="phone" />{s.phone}</a>}
+            {s.link && <a href={s.link[1]} lang={s.lang}>{s.link[0]} <Icon name="out" /></a>}
+          </Fragment>
+        </Row>
+      ))}
+      {groups.groups.map((g) => (
+        <Row title={g.name} id={g.id}>
+          <p class="meta">{g.when}, {g.where}</p>
+          <Fragment slot="acts"><a href="/behavioral-health/#support-groups">Support Groups <Icon name="right" /></a></Fragment>
+        </Row>
+      ))}
+      {cal.regular.map((r) => (
+        <Row title={r.name}>
+          <p class="meta">{r.when}, {r.where}</p>
+          {r.note && <p>{r.note}</p>}
+          <Fragment slot="acts"><a href={r.href}>Learn more <Icon name="right" /></a></Fragment>
+        </Row>
+      ))}
+    </div>
+  </section>
+  <Support />
+</Base>

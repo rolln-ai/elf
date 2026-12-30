@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Row from '../components/Row.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Are you eligible for LIHEAP?" description="The Low-Income Home Energy Assistance Program (LIHEAP) helps Colorado households pay heating and cooling costs, plus local, state, and federal clean energy rebates." section="help">
+  <PageHead crumb={['Essential services', '/essentials/']}>
+    <Fragment slot="title">Are you eligible for the Low-Income Home Energy Assistance Program (LIHEAP)?</Fragment>
+    <p>Families do not have to make difficult choices between paying for essential needs like food, medical care, or heating their homes.</p>
+    <div class="acts"><a class="big" href="https://cdhs.colorado.gov/leap">Learn more and see the application checklist <Icon name="out" /></a></div>
+  </PageHead>
+  <section aria-labelledby="liheap">
+    <div class="wrap rows">
+      <Row title="LIHEAP" id="liheap">
+        <p>Low-Income Home Energy Assistance Program (LIHEAP), a federal program designed to assist low-income households in the United States with their home energy costs. LIHEAP provides critical support in the form of financial assistance to help individuals and families afford their energy bills, reduce the risk of energy-related crises, and ensure that vulnerable populations, such as the elderly and disabled, can maintain a safe and comfortable living environment.</p>
+        <h3>This program helps recipients pay for:</h3>
+        <ul><li>heating or cooling expenses</li><li>weatherization services</li><li>other energy-related crisis assistance</li><li>utility disconnection prevention</li></ul>
+        <Fragment slot="acts"><a href="https://cdhs.colorado.gov/leap">You can learn more about the program and see the application checklist here <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="Incentives" id="incentives">
+        <p>On top of LIHEAP, the Inflation Reduction Act, passed by Congress and the Biden administration in 2022 (Pub. L. 117–169, 136 Stat. 1818), has made clean energy more accessible and affordable to families in Colorado.</p>
+        <p>Combining these federal incentives with state and local incentives can make it even cheaper to switch to healthier, more stable energy sources for your home.</p>
+      </Row>
+      <Row title="Local and Utility Rebates" id="local" level={3}>
+        <p>This Love Electric list lets you search what rebates you may be eligible for via your utility company. Some rebates are for upgrades via qualified contractors, but others are for simpler weatherization options. However, you will need to reach out to your utility company directly to ask any questions and get the process started.</p>
+        <Fragment slot="acts"><a href="https://loveelectric.org/rebates/">Love Electric rebates <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="State Rebates" id="state" level={3}>
+        <p>The Colorado Energy Office expects to start releasing incentives in the fall of 2024, however they already have some assistance programs up and running like their Weatherization Assistance Program and their Colorado Heat Pump Tax Credits.</p>
+        <Fragment slot="acts"><a href="https://energyoffice.colorado.gov/weatherization-assistance-program">Weatherization Assistance Program <Icon name="out" /></a><a href="https://energyoffice.colorado.gov/hptc">Colorado Heat Pump Tax Credits <Icon name="out" /></a><a href="https://energyoffice.colorado.gov/federal-funding-incentives/inflation-reduction-act-tax-credits-incentives">Colorado Energy Office incentives <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="Federal Incentives and Rebates" id="federal" level={3}>
+        <p>Energy.gov has a full list of tax incentives and rebates that you may be eligible for, as well as frequently asked questions.</p>
+        <Fragment slot="acts"><a href="https://www.energy.gov/policy/articles/making-our-homes-more-efficient-clean-energy-tax-credits-consumers">Energy.gov tax credits <Icon name="out" /></a></Fragment>
+      </Row>
+    </div>
+  </section>
+</Base>

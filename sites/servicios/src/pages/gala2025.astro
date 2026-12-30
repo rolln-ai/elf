@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Print from '../components/Print.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+import gala from '../content/gala.json';
+import { person } from '../lib/site';
+---
+<Base title="2025 Raíces Latinas Gala: Resilient Roots, Bold Futures" description="Servicios de La Raza’s annual Raíces Latinas fundraising gala, August 15th, 2025, and its six 2025 honorees." section="involved">
+  <PageHead crumb={['Partner with us', '/takeaction/']}>
+    <Fragment slot="title">{gala.title}: <span>{gala.theme}</span></Fragment>
+    {gala.about.map((a) => <p>{a}</p>)}
+    <div class="acts"><small>Questions? Please contact: {gala.contact.name}</small><a href={`mailto:${gala.contact.email}`}><Icon name="mail" />{gala.contact.email}</a></div>
+  </PageHead>
+
+  <Print title="2025 Honorees" text={gala.honoreesIntro} link={['YouTube channel', gala.youtube]} />
+
+  <section class="wrap section" aria-label="2025 Honorees">
+    <div class="people honorees">
+      {gala.awards.map((a) => {
+        const p = person(a.photo);
+        return (
+          <figure>
+            <div class="frame small"><img src={p.src} srcset={p.srcset} sizes="(max-width: 600px) 100vw, 16rem" width="640" height="800" alt="" loading="lazy" decoding="async" /></div>
+            <figcaption><span class="award">{a.award}</span><a href={`/${a.slug}/`}>{a.name}</a><span>{a.short}</span></figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="program">
+    <h2 id="program">Program</h2>
+    <div class="grid">
+      <div class="split-text">
+        <ul class="plain">{gala.program.map(([t, w]) => <li><strong>{t}</strong>: {w}</li>)}</ul>
+      </div>
+      <div class="split-side">
+        <p><strong>{gala.title}</strong></p>
+        <p>{gala.date}</p>
+        {gala.venue.map((v) => <p>{v}</p>)}
+      </div>
+    </div>
+  </section>
+  <Support line="Servicios stands as a vital, bilingual human services organization committed to serving Denver’s low-income populations with culturally and linguistically responsive social services." />
+</Base>

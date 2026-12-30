@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Print from '../components/Print.astro';
+import Row from '../components/Row.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+import { site } from '../lib/site';
+---
+<Base title="Partner with us" description="Partner with Servicios de La Raza through benefit events, donation drives, co-branded campaigns, and the Raíces Latinas Gala. Contact James Gillespie, Vice President of Development." section="involved">
+  <PageHead crumb={['Get involved', '/get-involved/']} photo="holidays-2026-bags" alt="Holidays en Comunidad, November 2026, under teal tents.">
+    <Fragment slot="title">Partner with us</Fragment>
+    <p>Collaboration is essential for creating lasting change. Partnerships with Servicios de La Raza bring organizations together to strengthen communities and expand access to vital resources across Colorado.</p>
+    <div class="acts"><small>To explore partnership opportunities, connect with James Gillespie, Vice President of Development</small><a href="mailto:jamesg@serviciosdelaraza.org"><Icon name="mail" />jamesg@serviciosdelaraza.org</a></div>
+  </PageHead>
+  <Print title="One voice raised in courage can spark a movement, but a united people, organized and relentless, can reshape the world" />
+  <section aria-label="Partnerships">
+    <div class="wrap rows">
+      <Row title="Why Partner with Servicios de La Raza?" id="why">
+        <p>Organizations of all sizes collaborate with Servicios to amplify their impact. Partners gain the opportunity to:</p>
+        <dl class="plain-dl">
+          <dt>Expand Reach</dt><dd>Engage directly with a broad range of Colorado communities, including those most in need of support.</dd>
+          <dt>Foster Connection</dt><dd>Help create spaces where everyone feels a sense of belonging through multilingual resources and expansive outreach.</dd>
+          <dt>Leverage Expertise</dt><dd>Tap into decades of experience in advocacy, mental health, victim services, and culturally relevant programs.</dd>
+          <dt>Promote Fairness</dt><dd>Join a mission rooted in respect and fairness for all communities.</dd>
+        </dl>
+      </Row>
+      <Row title="Support Through Fundraising" id="fundraising">
+        <p>Partnerships with local businesses and organizations fuel the programs that help Colorado’s communities thrive. Fundraising events, donation drives, and co-branded campaigns are powerful tools that direct essential resources to those who need them most.</p>
+        <h3>Current Partner Initiatives</h3>
+        <dl class="plain-dl">
+          <dt>Benefit Events</dt><dd>Collaborative events that raise awareness and funding for critical programs.</dd>
+          <dt>Donation Drives</dt><dd>Joint efforts with businesses to collect resources for all communities.</dd>
+          <dt>Co-Branded Campaigns</dt><dd>Promotions that highlight shared values while supporting impactful services.</dd>
+        </dl>
+        <Fragment slot="acts"><a href="mailto:jamesg@serviciosdelaraza.org"><Icon name="mail" />jamesg@serviciosdelaraza.org</a></Fragment>
+      </Row>
+      <Row title="Raíces Latinas Gala" id="gala">
+        <p>A night to celebrate, connect, and create change. The Raíces Latinas Gala is a powerful evening of impact, filled with inspiration, joy, and community. Become a sponsor and help make a lasting difference.</p>
+        <Fragment slot="acts"><a href="/gala2025/">Explore Gala Sponsorship Opportunities <Icon name="right" /></a></Fragment>
+      </Row>
+      <Row title="Subscribe and Stay Connected" id="subscribe">
+        <p>Get the latest from Servicios de La Raza delivered to your inbox.</p>
+        <h3>Sign up to:</h3>
+        <ul><li>Explore issues affecting communities across Colorado.</li><li>Celebrate initiatives that uplift and create positive change.</li><li>Stay updated on programs, events, and services.</li><li>Discover opportunities to get involved and make a difference.</li></ul>
+        <Fragment slot="acts"><a href={site.newsletter}>Join the newsletter <Icon name="out" /></a></Fragment>
+      </Row>
+    </div>
+  </section>
+  <Support volunteer />
+</Base>

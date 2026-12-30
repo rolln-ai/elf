@@ -1,0 +1,25 @@
+---
+import Pic from './Pic.astro';
+import Icon from './Icon.astro';
+import site from '../content/site.json';
+interface Props {
+  /** The org's own closing line for this page. */
+  line?: string;
+  photo?: string;
+  alt?: string;
+  volunteer?: boolean;
+}
+const { line = 'Every contribution helps continue our work and ensures that individuals facing instability are supported and have the opportunity to thrive.', photo = 'bag-handoff-elder', alt = 'A Servicios staff member hands a holiday bag of supplies to an older man in a white cowboy hat.', volunteer = false } = Astro.props;
+---
+<div class="dark support">
+  <div class="wrap grid">
+    <Pic name={photo} alt={alt} sizes="(max-width: 750px) 100vw, 50vw" />
+    <section aria-labelledby="donate-band">
+      <h2 id="donate-band">Donate</h2>
+      <p>{line}</p>
+      <p>Servicios de La Raza is a nonprofit 501c3 organization, and donations are tax-deductible.</p>
+      <a class="button" href={site.donate}>Donate on Colorado Gives <Icon name="out" /></a>
+      {volunteer && <a class="go" href="/get-involved/">Volunteer, careers, and internships <Icon name="right" /></a>}
+    </section>
+  </div>
+</div>

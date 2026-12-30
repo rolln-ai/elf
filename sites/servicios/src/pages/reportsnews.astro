@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+import reports from '../content/reports.json';
+---
+<Base title="Reports & News" description="Servicios de La Raza annual reports from 2018-2019 to 2024-2025, recent news features, and the Denver7 partnership." section="about">
+  <PageHead crumb={['Who we are', '/about/']}>
+    <Fragment slot="title">Our Commitment to Service <span>and Accountability</span></Fragment>
+    <p>Servicios de La Raza has upheld a strong commitment to serving the community throughout the years. Every program, partnership, and initiative reflects a dedication to supporting individuals and families across Colorado.</p>
+    <p>Transparency and accountability remain at the core of this work. Sharing results is essential to building trust and fostering meaningful connections with the communities served.</p>
+    <div class="acts"><a class="big" href={reports.reports[0][1]}>Annual Report {reports.reports[0][0]} <Icon name="out" /></a><a href="#news">In The News <Icon name="down" /></a></div>
+  </PageHead>
+  <section class="wrap section" aria-labelledby="reports">
+    <h2 id="reports">Annual Reports</h2>
+    <p>View and download our Annual Reports to see how our ongoing efforts continue to make a difference year after year.</p>
+    <ul class="reports">{reports.reports.map(([y, u]) => <li><a href={u}><span>{y}</span><Icon name="out" /></a></li>)}</ul>
+    <h3>Our Dedication to Accessibility</h3>
+    <p>Ensuring access to organizational information is a priority. To request additional annual reports, IRS Form 990, or other publicly available documents, please email <a href="mailto:jamesg@serviciosdelaraza.org">Jamesg@serviciosdelaraza.org</a></p>
+  </section>
+  <section class="wrap section" aria-labelledby="news">
+    <h2 id="news">In The News</h2>
+    <div class="faq news">
+      {reports.news.map((n) => (
+        <article>
+          <p class="meta">{n.outlet} | {n.date}</p>
+          <h3><a href={n.href}>{n.title}</a></h3>
+          <p>{n.text}</p>
+          <a class="go" href={n.href}>View the feature. <Icon name="out" /></a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="wrap section" aria-labelledby="denver7">
+    <div class="grid">
+      <div class="split-text">
+        <h2 id="denver7">Denver7 & Servicios de La Raza: Connecting Coloradans to Critical Resources</h2>
+        <p>Servicios de La Raza is proud to partner with local ABC affiliate Denver7, a station committed to ensuring Coloradans have access to the resources and information they need. Through this collaboration, a dedicated monthly segment highlights essential services, community programs, and opportunities that support all individuals and families across Colorado.</p>
+        <p>This partnership aligns with our shared mission to uplift the community by increasing awareness of available assistance, from healthcare and food security to mental health and victim support.</p>
+        <p>Together we believe in fair and open access to resources for all communities.</p>
+        <a class="go" href="https://www.denver7.com/about/community-affairs/servicios-de-la-raza-provides-culturally-responsive-programs-that-meet-the-needs-of-denvers-latino-community">Learn more <Icon name="out" /></a>
+      </div>
+    </div>
+  </section>
+  <Support />
+</Base>

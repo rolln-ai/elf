@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Print from '../components/Print.astro';
+import Row from '../components/Row.astro';
+import Icon from '../components/Icon.astro';
+import Crisis from '../components/Crisis.astro';
+import Support from '../components/Support.astro';
+import { site, tel } from '../lib/site';
+const actions = ['Crisis counseling', 'Safety Planning', 'Case Management', 'Victim Advocacy', 'Legal Representation', 'Transportation', 'Individual Therapy', 'Support Groups', 'Holistic Healing Circles', 'Divorce, Child Custody, Protection Orders Support', 'Accompaniments to Court'];
+const barriers = ['Fear of retaliation or deportation', 'Cultural stigma', 'Lack of knowledge about the legal system', 'Language', 'Lack of material/economic resources', 'Limited access to services', 'Concern for children', 'Emotional manipulation and isolation by abuser'];
+const stages = [
+  ['Initial Contact', 'Safety is the priority from the first point of contact, whether by phone, email, text, in person, or through a referral.'],
+  ['Assessment', 'Barriers and needs are assessed to identify the most helpful services.'],
+  ['Crisis Intervention + Safety Plan', 'A personalized safety plan is created to address immediate risks and ensure protection.'],
+  ['Advocacy', 'With a plan in place, access to a range of supportive services begins, providing guidance and resources tailored to each individual’s needs.'],
+  ['Referrals', 'Connections to community resources and in-house services, such as food security, financial coaching and healthcare access, help individuals work toward long-term safety and self-sufficiency.'],
+];
+---
+<Base title="Victim Supportive Services" description="24/7 Crisis Line 303.953.5930. Crisis intervention, safety planning, advocacy, legal navigation, court accompaniment, and therapy for survivors of crime, in confidence and even if the police have not been involved." section="help">
+  <a class="quick-exit" href="https://www.google.com/" data-exit rel="noreferrer">Quick Exit <Icon name="out" /></a>
+  <PageHead crumb={['Get help', '/what-we-do/']} photo="march-since-1972" alt="A crowd on the Colorado State Capitol steps behind a banner reading Serving Justice, Equity and Peace since 1972." pos="50% 40%">
+    <Fragment slot="title">Victim Supportive Services</Fragment>
+    <p>Support is always accessible with no discrimination, in confidence, and even if the police have not been involved.</p>
+    <div class="acts"><small>24/7 Crisis Line</small><a class="big" href={tel(site.crisisTel)}><Icon name="phone" />{site.crisisLine}</a><a href="https://www.google.com/" data-exit rel="noreferrer">Quick Exit <Icon name="out" /></a></div>
+  </PageHead>
+
+  <section aria-labelledby="action">
+    <Print id="action" title="Ending violence is a collective effort, but it begins with a single brave action." />
+    <div class="wrap rows">
+      <p class="intro">Survivors of crime can find strength and support through a network of services designed to lead to safety and self-sufficiency. Whether facing violence, abuse, or crime, resources are available to guide and protect. Services include crisis intervention, mental health care, case management, advocacy, safety planning, and skill-building, all focused on ensuring safety in both body and mind.</p>
+      <p class="intro">Connections to additional supportive services are also available, providing a comprehensive approach to healing and recovery.</p>
+      <Row title="Supportive Actions" id="actions">
+        <p>Survivors of crime are encouraged to reach out for support with any of the following services. Each case is unique, and the team works closely with each individual to tailor the services to their needs, always prioritizing their safety and well-being</p>
+        <ul class="tags">{actions.map((a) => <li>{a}</li>)}</ul>
+        <Fragment slot="acts"><small>24/7 Crisis Line</small><a href={tel(site.crisisTel)}><Icon name="phone" />{site.crisisLine}</a></Fragment>
+      </Row>
+      <Row title="Legal Navigation: Divorce Process" id="legal">
+        <p>Legal Resource Nights provide general information about the divorce process, offering guidance on common legal questions. Sessions are available in person or virtually on the last Thursday of each month from 6 to 8 PM.</p>
+        <Fragment slot="acts"><a href="https://docs.google.com/forms/d/e/1FAIpQLScb3eSCSLtSTcFU-by60bvjTjLwUFRpX2iYo-eBtIbW4GOG1Q/viewform">Register to receive legal navigation support <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="Know Your Rights & Safety Planning Sessions" id="safety">
+        <p>Understanding your rights and having a safety plan can make all the difference in times of uncertainty. These Sessions provide clear, accessible information to help you protect yourself and your loved ones.</p>
+        <h3>What You’ll Learn:</h3>
+        <ul><li>Your legal rights in different situations</li><li>Steps to create a personal and family safety plan</li><li>Resources available for support</li></ul>
+        <p>When/Where: 3rd Wednesday of each month, 5:00 to 7:00 PM at 3131 W 14th Ave, Denver, CO</p>
+        <p>This session is open to everyone. Bring your questions and gain the knowledge to navigate challenges with confidence.</p>
+        <Fragment slot="acts"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdEW5LzceKypaymreGPclU6KkCaZgUUvhFwOGLlU4PatVQdKg/viewform">Register here <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="Knowledge Breaks the Silence" id="knowledge">
+        <ul>
+          <li>Nearly 1 in 3 women worldwide have experienced physical and/or sexual violence by an intimate partner or sexual violence by a non-partner in their lifetime.</li>
+          <li>Approximately 1 in 9 men have experienced severe intimate partner violence, including physical injury, sexual violence, or stalking with fear of death.</li>
+          <li>Children who grow up in homes where domestic violence occurs are more likely to experience abuse themselves or witness future violence in their own relationships.</li>
+          <li>Without intervention, the cycle of abuse can continue across generations, often affecting both partners and children in the household.</li>
+        </ul>
+      </Row>
+      <Row title="Common Barriers for Seeking Help" id="barriers">
+        <p>Barriers often leave victims trapped in cycles of violence and fear, which can be carried through generations. Breaking through just one of these barriers can start the process toward safety, helping individuals move towards safe transitions and self-sufficiency.</p>
+        <ul class="tags">{barriers.map((b) => <li>{b}</li>)}</ul>
+      </Row>
+      <Crisis />
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="stages">
+    <h2 id="stages">Working Through Stages</h2>
+    <ol class="stages">{stages.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+  </section>
+
+  <div class="dark support">
+    <div class="wrap grid solo">
+      <section aria-labelledby="lend">
+        <h2 id="lend">Change begins with action</h2>
+        <p>Change begins with action, lend support through volunteering, internships, or donations to help break the cycle of violence.</p>
+        <a class="button" href={site.donate}>Donate on Colorado Gives <Icon name="out" /></a>
+        <a class="go" href={site.volunteerForm}>Volunteer <Icon name="out" /></a>
+        <a class="go" href="/internships/">Internship Opportunities <Icon name="right" /></a>
+      </section>
+    </div>
+  </div>
+</Base>

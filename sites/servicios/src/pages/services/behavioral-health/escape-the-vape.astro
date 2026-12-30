@@ -1,0 +1,47 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Row from '../../../components/Row.astro';
+import Icon from '../../../components/Icon.astro';
+import { site } from '../../../lib/site';
+const facts = [
+  'Nicotine is highly addictive and can harm brain development, which continues until age 25. Nicotine can also create memory problems, disrupt attention and learning, and increase depression!',
+  'E-cigarette aerosols can contain ultrafine particles and cancer-causing chemicals.',
+  'Juul and other e-cigarettes deliver massive doses of nicotine, putting users at greater risk of addiction. Each Juul pod (cartridge of nicotine) contains as much nicotine as a pack of 20 cigarettes!',
+  'Inhaling e-cigarette aerosols leads to impaired functioning of the lining of blood vessels and can lead to heart disease.',
+  'Nicotine use can increase stress levels. Current e-cigarette users have double the odds of also having a diagnosis of depression compared to those who have never vaped!',
+];
+---
+<Base title="#EscapeTheVape" description="A youth initiative from Servicios de La Raza: the facts on vaping, and where to get help quitting by phone (1-800-QUIT-NOW), online, or from Servicios youth services." section="help">
+  <PageHead crumb={['Servicios x Youth', '/for-youth/']}>
+    <Fragment slot="title">#EscapeTheVape</Fragment>
+    <p>Here at Servicios, we take health very seriously, which is why we've launched our #EscapetheVape initiative encouraging our Colorado youth to quit vaping, or better yet, to not even start in the first place!</p>
+    <p>Despite what you've heard, vaping actually does have a TON of negative health consequences. Vape manufacturers purposely give their products cool names and yummy flavors that make them appealing to kids. All they want is to get YOU hooked so they can get your money, so don't let them!</p>
+    <div class="acts"><a class="big" href="tel:18007848669"><Icon name="phone" />1-800-QUIT-NOW</a><a href="#help">So what can I do? <Icon name="down" /></a></div>
+  </PageHead>
+  <section class="wrap section" aria-labelledby="know">
+    <h2 id="know">Did you know?</h2>
+    <ol class="stages facts">{facts.map((f) => <li><p>{f}</p></li>)}</ol>
+  </section>
+  <section aria-labelledby="help">
+    <div class="wrap rows">
+      <h2 id="help" class="rows-title">So what can I do?</h2>
+      <Row title="Get help quitting by phone" id="phone" level={3}>
+        <p>Call 1-800-QUIT-NOW (1-800-784-8669) for support that’s got your back. A trained quit coach can provide confidential help at no cost to you.</p>
+        <Fragment slot="acts"><a href="tel:18007848669"><Icon name="phone" />1-800-784-8669</a></Fragment>
+      </Row>
+      <Row title="Get help quitting online" id="online" level={3}>
+        <p>Visit the CDC website, or the Smoke Free website for help and resource.</p>
+        <Fragment slot="acts"><a href="https://www.cdc.gov/tobacco/e-cigarettes/">CDC website <Icon name="out" /></a><a href="https://teen.smokefree.gov/quit-vaping">Smoke Free website <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="Get help from us" id="us" level={3}>
+        <p>If you want help so you can #EscapeTheVape (and access other youth services) visit our Youth Services Programming Linktree.</p>
+        <Fragment slot="acts"><a href={site.youthForm}>Join Youth Initiatives <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="Share what you've learned on social media" id="share" level={3}>
+        <p>Share our social media graphics and captions to educate your friends and show them you're ready to #EscapetheVape! Don't forget to tag @serviciosdelaraza too</p>
+        <Fragment slot="acts"><a href="https://drive.google.com/drive/folders/1m2ExcxFOzy8ptfHXto8ZMYlJbRuJIDzo?usp=share_link">Graphics in English <Icon name="out" /></a><a href="https://drive.google.com/drive/folders/1dR2Az00Z9pW1PAGO5RxrUKpxfMk_8L4w?usp=share_link">Graphics in Spanish <Icon name="out" /></a></Fragment>
+      </Row>
+    </div>
+  </section>
+</Base>

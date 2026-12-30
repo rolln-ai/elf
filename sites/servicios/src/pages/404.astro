@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { site, tel } from '../lib/site';
+---
+<Base title="Page not found" description="This page isn't here. Find a service, call Servicios de La Raza, or go back home." noindex>
+  <PageHead>
+    <Fragment slot="title">This page isn’t here.</Fragment>
+    <p>It may have moved when the site was rebuilt.</p>
+    <div class="acts"><a class="big" href="/what-we-do/">Find a service <Icon name="right" /></a><a href={tel(site.tel)}><Icon name="phone" />{site.phone}</a><a href="/">Home</a></div>
+  </PageHead>
+</Base>

@@ -1,0 +1,22 @@
+// Menu, header height, quick exit, and the print motion switch. Everything works without it.
+document.documentElement.classList.add('print-ready');
+
+const menu = document.querySelector('header details');
+if (menu) {
+  document.addEventListener('click', (e) => { if (!e.target.closest('header details')) menu.open = false; });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  });
+  document.addEventListener('focusin', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+}
+
+// Keep anchor targets and keyboard focus below the sticky header, even with enlarged text.
+const header = document.querySelector('header');
+if (header && 'ResizeObserver' in window) {
+  new ResizeObserver(() => document.documentElement.style.setProperty('--measured-head', header.offsetHeight + 'px')).observe(header);
+}
+
+// Quick exit: leave right away and keep this page out of the Back button.
+for (const a of document.querySelectorAll('a[data-exit]')) {
+  a.addEventListener('click', (e) => { e.preventDefault(); window.location.replace(a.href); });
+}

@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Print from '../components/Print.astro';
+import Row from '../components/Row.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+import groups from '../content/groups.json';
+import { site, tel } from '../lib/site';
+---
+<Base title="Re-Entry Program" description="A re-entry program that begins before release: document acquisition, housing assistance, transportation, job training connections, and free support groups in Denver and Pueblo. Call 303.458.5851." section="help">
+  <PageHead crumb={['Get help', '/what-we-do/']} photo="staff-yellow-shirts-building" alt="About 45 Servicios staff in matching yellow shirts outside the office under the sign Servicios de La Raza, Services for the People.">
+    <Fragment slot="title">Re-Entry Program</Fragment>
+    <p>Over 17,000 individuals are currently incarcerated in Colorado, with many returning to prison within a year of release due to limited access to post-release support. Servicios de La Raza addresses this issue through a comprehensive re-entry program that begins prior to release, offering continuous support toward self-sufficiency.</p>
+    <div class="acts"><a class="big" href={tel(site.tel)}><Icon name="phone" />{site.phone}</a><a href="#community">Community Support <Icon name="down" /></a></div>
+  </PageHead>
+
+  <div>
+    <Print id="work" title="Re-Integration Work" text="Notably, Servicios is the only organization in Colorado that visits all Department of Corrections facilities statewide." />
+    <div class="wrap rows">
+      <Row title="Re-Integration Work" id="reintegration">
+        <p>Successful reintegration into society requires access to essential resources. This program supports individuals by assisting with document acquisition, housing assistance, and transportation support.</p>
+        <p>Connections are made through a network of supportive services that provide job training, certifications, and essential tools and equipment for work. Additional assistance includes access to health resources, food, and clothing, ensuring a stable foundation for long-term success.</p>
+        <Fragment slot="acts"><a href={tel(site.tel)}><Icon name="phone" />{site.phone}</a><a href="/economic-development/">Career Development <Icon name="right" /></a></Fragment>
+      </Row>
+      <Row title="Community Support" id="community">
+        <p>Reintegrating after incarceration is a journey that affects both individuals and their loved ones. Support groups provide a safe space for growth, expression, and shared experiences, helping families and individuals navigate this transition together.</p>
+        <h3>Join a supportive community:</h3>
+        <ul>{groups.groups.map((g) => <li><strong>{g.name}</strong> ({g.city}, CO): {g.when}, {g.where}</li>)}</ul>
+        <p>These gatherings foster connection, healing, and support for those impacted.</p>
+        <Fragment slot="acts"><a href="/events/">Community Calendar <Icon name="right" /></a></Fragment>
+      </Row>
+      <Row title="New Opportunities: Client Testimonial" id="stories">
+        <p>Just like John, many have found the support, resources, and opportunities needed to create a new path.</p>
+        <Fragment slot="acts"><a href="https://www.youtube.com/watch?v=hNKWxS1MIok">Watch John’s story on YouTube <Icon name="out" /></a><a href={site.clientStories}>Watch more client stories <Icon name="out" /></a></Fragment>
+      </Row>
+    </div>
+  </div>
+  <Support line="Support during this critical moment makes all the difference." />
+</Base>

@@ -12,7 +12,7 @@ const pick = {
   'holidays-2026-bags': 8977, 'holidays-2026-handoff': 8975, 'dia-couple-night': 5526, 'dia-woman-altar': 5520,
   'dia-ofrenda-table': 5519, 'dia-dancer-gazebo': 5527, 'dia-danzantes-skulls': 5508, 'dia-danzante-close': 5512,
   'raza-park-gazebo-ofrendas': 5504, 'building-holiday-crowd': 5530, 'building-santa-seal': 5532,
-  'march-since-1972': 5576, 'march-on-your-feet': 5333, 'youth-conference-speaker': 5574, 'youth-conference-danza': 6350,
+  'march-since-1972': 5576, 'march-on-your-feet': 5333, 'youth-conference-danza': 6350,
   'youth-flower-crowns': 5558, 'youth-white-shirts': 5586, 'youth-pair-hoodies': 5837, 'healing-fest-booth': 5469,
   'support-group-friends': 6111, 'healing-night-limpia': 6112, 'healing-fest-limpia-tent': 5465, 'vaccine-outdoor': 5311,
   'help-tent-testing': 6991, 'community-meeting-mural': 5564, 'distribution-line-hall': 6426, 'distribution-bags-row': 5877,

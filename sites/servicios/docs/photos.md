@@ -6,7 +6,7 @@ Don't use any photo that isn't in `photos/`. Most are from a professional photog
 
 ## What was checked and left out
 
-- Every chosen photo was opened at full size and checked for readable names. Three youth-conference photos were dropped because a teen's full name and school could be read on a name tag. One HIV-testing photo was dropped because it shows an identifiable person being tested.
+- Every chosen photo was opened at full size and checked for readable names. Three youth-conference photos were dropped because a teen's full name and school could be read on a name tag. One HIV-testing photo was dropped because it shows an identifiable person being tested. A fifth, the youth-conference speaker, was withdrawn after the first commit because her memorial T-shirt carries a full name and dates; the Opus concept thread caught it.
 - The ofrenda photos show framed portraits of people being remembered. No names can be read at full size. Don't crop in close on the frames.
 - Several photos show children. That's fine, because the organization published them. Never put text over a face, and on phones show the photo first with the copy below it.
 - `staff-portrait-mural` is a named staff member's headshot from the Our Team page. Use it only as a staff photo, never as a client or an anonymous face.
@@ -36,7 +36,7 @@ These are listed in no order. The concept briefs give each model a different lea
 
 **People and community:** `handshake-outside` (a man in a grey hoodie reaching for a handshake, laughing), `guadalupe-hoodie-peace` (a young man in a Virgen de Guadalupe hoodie flashing a peace sign), `mother-two-daughters`, `mother-daughter-park`, `kids-pumpkins` (four kids and their mom holding pumpkins against a pink wall), `girl-portrait-holidays` (a small girl in a fuzzy blue sweater, head tilted), `staff-yellow-shirts-tent` (four staff in yellow shirts), `community-meeting-mural` (a large group seated in front of a painted mural), `staff-portrait-mural` (staff headshot, see above).
 
-**Culture and history:** `dia-woman-altar` (a woman in a white dress and face paint kneels at an altar), `dia-ofrenda-table` (marigolds, pan de muerto, and fruit on an ofrenda), `raza-park-gazebo-ofrendas` (the La Raza Park kiosk steps lined with candles, papel picado, and framed photos), `youth-conference-speaker` (a woman with a microphone addresses teens on a stage, with Colorado and US flags), `youth-conference-danza` (Aztec dancers performing for a full gym at the youth conference), `march-on-your-feet` (959 px, small: a street march behind a banner reading "IT IS BETTER TO DIE ON YOUR FEET THAN TO KEEP ON LIVING ON YOUR KNEES / es mejor morir de pie que seguir viviendo de rodillas." It looks archival, but the date isn't given. Use small or as texture, never full-bleed.)
+**Culture and history:** `dia-woman-altar` (a woman in a white dress and face paint kneels at an altar), `dia-ofrenda-table` (marigolds, pan de muerto, and fruit on an ofrenda), `raza-park-gazebo-ofrendas` (the La Raza Park kiosk steps lined with candles, papel picado, and framed photos), `youth-conference-danza` (Aztec dancers performing for a full gym at the youth conference), `march-on-your-feet` (959 px, small: a street march behind a banner reading "IT IS BETTER TO DIE ON YOUR FEET THAN TO KEEP ON LIVING ON YOUR KNEES / es mejor morir de pie que seguir viviendo de rodillas." It looks archival, but the date isn't given. Use small or as texture, never full-bleed.)
 
 ## Brand files
 

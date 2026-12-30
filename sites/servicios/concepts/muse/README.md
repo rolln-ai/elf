@@ -36,7 +36,7 @@ Each chapter becomes its own page without changing shape: the same portrait at t
 
 ## Photos used
 
-All photos are Servicios' own, resized to WebP at 1600px and 800px with `srcset`: `elder-cowboy-hat-portrait` (the cover), `mother-and-kids-sitting` (start with a call), `food-bank-box-held` (food and clothing), `support-group-friends` (counseling), `healing-fest-booth` (health coverage), `guadalupe-hoodie-peace` (work and training), `youth-conference-speaker` (youth), `bag-handoff-elder` (the quote), `mural-truck-comida-es-vida` (donate), and `staff-yellow-shirts-building` (volunteer), plus the seal `servicios-logo.png`. The testing, victim support, and re-entry chapters carry no client photo, by design.
+All photos are Servicios' own, resized to WebP at 1600px and 800px with `srcset`: `elder-cowboy-hat-portrait` (the cover), `mother-and-kids-sitting` (start with a call), `food-bank-box-held` (food and clothing), `support-group-friends` (counseling), `healing-fest-booth` (health coverage), `guadalupe-hoodie-peace` (work and training), `youth-conference-danza` (youth; swapped in by the kickoff thread after the original youth photo was withdrawn for a readable name), `bag-handoff-elder` (the quote), `mural-truck-comida-es-vida` (donate), and `staff-yellow-shirts-building` (volunteer), plus the seal `servicios-logo.png`. The testing, victim support, and re-entry chapters carry no client photo, by design.
 
 ## Test results
 

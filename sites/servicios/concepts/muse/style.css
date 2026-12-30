@@ -166,7 +166,7 @@ a:focus-visible, .btn:focus-visible {
   object-fit: cover;
   object-position: 50% 30%;
 }
-.hero-face img { aspect-ratio: 4 / 3; object-position: 50% 25%; }
+.hero-face img { aspect-ratio: 3 / 2; object-position: 50% 25%; }
 .wide-face img { aspect-ratio: 16 / 8; object-position: 50% 40%; }
 
 .plain { font-size: var(--s-lead); line-height: 1.5; }
@@ -318,11 +318,28 @@ blockquote p {
   .facts-wide { grid-template-columns: 1fr; }
   .place-list li { grid-template-columns: 1fr; gap: 0.25rem; }
   .place-phone { text-align: left; }
-  .head-nav { display: none; }
-  .hero { padding-block: 1.5rem 2.5rem; }
+  .head-in { flex-wrap: wrap; row-gap: 0; padding-block: 0.375rem; }
+  .brand img { width: 2.5rem; }
+  .head-nav {
+    order: 4;
+    width: 100%;
+    justify-content: space-between;
+    border-top: 0.125rem solid var(--ink);
+    margin-top: 0.25rem;
+  }
+  .head-nav a { padding-block: 0.6875rem; white-space: nowrap; font-size: var(--s-small); }
+  .hero { padding-block: 1rem 2.5rem; }
+  .hero h1 { font-size: clamp(2.15rem, 8vw, 3.4rem); }
+  .hero-es { font-size: var(--s-body); margin: 0.25rem 0 1rem; }
+  .hero-grid { gap: 1rem; }
+  .plain { font-size: var(--s-body); line-height: 1.45; }
+  .first-actions { margin-top: 0.75rem; }
+  .first-actions li { padding-block: 0.4375rem; }
+  .first-actions .btn { min-height: 2.75rem; }
+  .fa-links .fa-call { font-size: var(--s-body); }
   .chapter, .panel, .quote-band, .give, .places { padding-block: 2.25rem; }
   .face img { aspect-ratio: 16 / 10; }
-  .hero-face img { aspect-ratio: 16 / 10; }
+  .hero-face img { aspect-ratio: 16 / 8; }
   .wide-face img { aspect-ratio: 16 / 10; }
 }
 
@@ -330,5 +347,20 @@ blockquote p {
   .brand-name { display: none; }
   .brand img { width: 2.5rem; }
   .head-in { gap: 0.75rem; }
-  .first-actions li { grid-template-columns: 6.5rem 1fr; }
+  .hero { padding-top: 0.5rem; }
+  .hero h1 { font-size: 2rem; }
+  .hero-es { font-size: var(--s-small); margin-bottom: 0.75rem; }
+  .plain { line-height: 1.4; }
+  .first-actions { margin-top: 0.5rem; }
+  .first-actions li { padding-block: 0.375rem; }
+  .hero-face img { aspect-ratio: 21 / 9; }
+  .first-actions li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.75rem;
+  }
+  .fa-name { flex: 0 0 6rem; }
+  .fa-links br { display: none; }
+  .fa-links { display: flex; flex-wrap: wrap; column-gap: 0.75rem; align-items: center; }
 }

@@ -197,10 +197,11 @@ dl > div {
 }
 dl > div:last-child { border-bottom: 1px solid currentColor; }
 dt { font-weight: 750; }
-dd a { display: flex; width: fit-content; align-items: center; min-height: 44px; }
-dl > div:has(.go) { padding-top: 0.25rem; }
-dl > div:has(.go) dt { padding-top: 0.5rem; }
-dd.go > a:last-child { margin-bottom: -0.5rem; }
+dd a { display: block; width: fit-content; padding-block: 0.5rem; }
+dl > div:has(.go) { padding-block: 0.25rem; }
+dl > div:has(.go) dt { padding-block: 0.5rem; }
+.after { display: block; padding-bottom: 0.5rem; }
+dd:not(.go) > a:last-child { margin-bottom: -0.5rem; }
 
 .desk { --rest: var(--white); --active: var(--gold); }
 .give { --rest: var(--teal); --active: var(--maroon); }
@@ -229,12 +230,21 @@ dd.go > a:last-child { margin-bottom: -0.5rem; }
   .answers { gap: var(--s5); }
   .answers article { gap: var(--s2); }
   .need { display: block; width: fit-content; margin-bottom: var(--s1); font-stretch: 125%; color: var(--active); }
-  .answers img { width: 100vw; max-width: none; margin-inline: calc(-1 * var(--gutter)); }
+  .answers img, .where img { width: 100vw; max-width: none; margin-inline: calc(-1 * var(--gutter)); }
   .answers article > img { order: -1; }
   .safety { margin-inline: calc(-1 * var(--gutter)); padding: var(--s4) var(--gutter); }
 }
-@media (max-width: 359px) { dl > div { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 359px) {
+  dl > div { grid-template-columns: minmax(0, 1fr); }
+  .top-in { column-gap: var(--s1); }
+  .top .seal img { width: 44px; }
+  .top .top-tel { font-size: var(--small); }
+}
 @media (min-width: 700px) {
+  /* The space after an answer belongs to it, so one need hands straight over to the next. */
+  .pair .answers { gap: 0; }
+  .pair article:not(:last-child, .safety) { padding-bottom: var(--s6); }
+  .safety { margin-bottom: var(--s6); }
   .need { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .answers h3 { position: relative; }
   .needs ul { position: sticky; top: calc(var(--head) + var(--s3)); }

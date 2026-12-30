@@ -103,9 +103,17 @@ await Promise.all([['chromium', chromium, { channel: 'chrome' }], ['webkit', web
         const sizes = new Set();
         const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         while (tw.nextNode()) if (tw.currentNode.data.trim() && tw.currentNode.parentElement.getClientRects().length) sizes.add(getComputedStyle(tw.currentNode.parentElement).fontSize);
-        return { over: document.documentElement.scrollWidth - document.documentElement.clientWidth, wide, small, sizes: [...sizes] };
+        const bar = document.querySelector('.top').getBoundingClientRect();
+        const spill = [...document.querySelectorAll('.top a')].filter((e) => { const b = e.getBoundingClientRect(); return b.top < bar.top - 1 || b.bottom > bar.bottom + 1; }).length;
+        const boxes = [...document.querySelectorAll('dd')].flatMap((dd) => {
+          const lines = [...dd.childNodes].filter((n) => n.textContent.trim()).map((n) => { const g = document.createRange(); g.selectNodeContents(n); return Object.assign(g.getBoundingClientRect(), { link: n.nodeName === 'A' }); });
+          return lines.slice(1).filter((b, i) => (b.link || lines[i].link) && b.top < lines[i].bottom - 6 && b.left < lines[i].right && b.right > lines[i].left).map(() => dd.textContent.trim().slice(0, 40));
+        });
+        return { spill, boxes, over: document.documentElement.scrollWidth - document.documentElement.clientWidth, wide, small, sizes: [...sizes] };
       });
       ok(r.over <= 0 && !r.wide.length, `${width}: overflow ${r.over} ${r.wide}`);
+      ok(!r.spill, `${width}: header links outside the header`);
+      ok(!r.boxes.length, `${width}: overlapping lines ${r.boxes}`);
       ok(!r.small.length, `${width}: small targets ${r.small}`);
       ok(r.sizes.length <= 6, `${width}: type sizes ${r.sizes}`);
     }

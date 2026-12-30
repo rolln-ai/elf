@@ -47,7 +47,7 @@ if (extra) {
 const page = await open(1440, 900);
 const at = await page.evaluate(() => {
   const top = document.querySelector('#counseling').getBoundingClientRect().top + scrollY;
-  return [top - 720, top - 270, top + 60];
+  return [top - 540, top - 205, top - 100];
 });
 for (let i = 0; i < at.length; i++) {
   await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), at[i]);

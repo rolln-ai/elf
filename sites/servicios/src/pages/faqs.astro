@@ -29,7 +29,7 @@ const slug = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0
     </section>
   ))}
   <section class="wrap section" aria-label="More questions">
-    <p>For further inquiries, email <a href={`mailto:${site.email}`}>{site.email}</a> for assistance.</p>
+    <p>For further inquiries, email <a href={`mailto:${site.email}`}>{site.email.split('@')[0]}@<wbr>{site.email.split('@')[1]}</a> for assistance.</p>
   </section>
-  <Support />
+  <Support photo="food-bank-box-close" alt="A young woman holds a Food Bank of the Rockies box." />
 </Base>

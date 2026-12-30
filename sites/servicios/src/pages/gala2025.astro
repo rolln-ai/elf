@@ -11,7 +11,7 @@ import { person } from '../lib/site';
   <PageHead crumb={['Partner with us', '/takeaction/']}>
     <Fragment slot="title">{gala.title}: <span>{gala.theme}</span></Fragment>
     {gala.about.map((a) => <p>{a}</p>)}
-    <div class="acts"><small>Questions? Please contact: {gala.contact.name}</small><a href={`mailto:${gala.contact.email}`}><Icon name="mail" />{gala.contact.email}</a></div>
+    <div class="acts"><small>Questions? Please contact: {gala.contact.name}</small><a href={`mailto:${gala.contact.email}`}><Icon name="mail" />{gala.contact.email.split('@')[0]}@<wbr>{gala.contact.email.split('@')[1]}</a></div>
   </PageHead>
 
   <Print title="2025 Honorees" text={gala.honoreesIntro} link={['YouTube channel', gala.youtube]} />
@@ -43,5 +43,5 @@ import { person } from '../lib/site';
       </div>
     </div>
   </section>
-  <Support line="Servicios stands as a vital, bilingual human services organization committed to serving Denver’s low-income populations with culturally and linguistically responsive social services." />
+  <Support line="Servicios stands as a vital, bilingual human services organization committed to serving Denver’s low-income populations with culturally and linguistically responsive social services." photo="dia-danzantes-skulls" alt="Aztec dancers in skull masks and tall feathered headdresses at Día de los Muertos." />
 </Base>

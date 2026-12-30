@@ -7,7 +7,7 @@ import Icon from '../components/Icon.astro';
 import Support from '../components/Support.astro';
 import { site } from '../lib/site';
 ---
-<Base title="Careers, Volunteer & Internships" description="Work at Servicios de La Raza, volunteer in social services, events, and food and clothing distribution, or intern in social work, human services, criminal justice, or behavioral health." section="involved">
+<Base title="Careers, Volunteer & Internships" description="Work at Servicios de La Raza, volunteer in social services, events, and food and clothing distribution, or apply for an internship." section="involved">
   <PageHead crumb={['Get involved', '/get-involved/']} photo="staff-yellow-shirts-tent" alt="Servicios staff in yellow shirts at an outdoor tent.">
     <Fragment slot="title">Driven by People, <span>Dedicated to Service</span></Fragment>
     <p>At Servicios de La Raza, the well-being of all communities is at the heart of this work. Culture is honored, individual experiences are valued, and the shared responsibility to uplift others drives meaningful change.</p>
@@ -23,12 +23,12 @@ import { site } from '../lib/site';
       <Row title="Become a Volunteer" id="volunteer">
         <p>Servicios de La Raza offers meaningful volunteer opportunities to support programs and initiatives that positively impact the community. Volunteers contribute to various areas, including social services, event support, food and clothing distribution, and vocational skills development.</p>
         <p>Opportunities are available for those seeking hands-on experience in social work, human services, criminal justice, and behavioral health. Court-mandated community service options are also available.</p>
-        <p>To be considered for volunteer opportunities, provide us your contact information, relevant information about skills, experience, and availability via email at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
-        <Fragment slot="acts"><a href={site.volunteerForm}>Click here to volunteer <Icon name="out" /></a><a href={`mailto:${site.email}`}><Icon name="mail" />{site.email}</a></Fragment>
+        <p>To be considered for volunteer opportunities, provide us your contact information, relevant information about skills, experience, and availability via email at <a href={`mailto:${site.email}`}>{site.email.split('@')[0]}@<wbr>{site.email.split('@')[1]}</a>.</p>
+        <Fragment slot="acts"><a href={site.volunteerForm}>Click here to volunteer <Icon name="out" /></a><a href={`mailto:${site.email}`}><Icon name="mail" />{site.email.split('@')[0]}@<wbr>{site.email.split('@')[1]}</a></Fragment>
       </Row>
       <Row title="Impact Lives, Gain Experience: Internship Opportunities at SDLR" id="internships">
         <p>Servicios de La Raza offers dynamic internship opportunities across social work, human services, criminal justice, and behavioral health. Gain valuable hands-on experience in a supportive environment dedicated to your personal and professional growth while making a meaningful difference in our community.</p>
-        <p>Ready to get started? Send your resume or inquiry to: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p>Ready to get started? Send your resume or inquiry to: <a href={`mailto:${site.email}`}>{site.email.split('@')[0]}@<wbr>{site.email.split('@')[1]}</a></p>
         <Fragment slot="acts"><a href="/internships/">Learn more <Icon name="right" /></a></Fragment>
       </Row>
       <Row title="Partner with us" id="partner">
@@ -37,5 +37,5 @@ import { site } from '../lib/site';
       </Row>
     </div>
   </section>
-  <Support />
+  <Support photo="holidays-2026-handoff" alt="A volunteer in a red jacket hands a holiday bag of groceries to a smiling woman under a tent." />
 </Base>

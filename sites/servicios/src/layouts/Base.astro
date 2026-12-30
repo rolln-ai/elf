@@ -1,4 +1,5 @@
 ---
+import fs from 'node:fs';
 import Icons from '../components/Icons.astro';
 import Icon from '../components/Icon.astro';
 import locations from '../content/locations.json';
@@ -17,9 +18,14 @@ interface Props {
   section?: 'help' | 'about' | 'involved';
   /** Path of the matching page on the Spanish site, if there is one. */
   es?: string;
+  /** The phone number in the header: the main line, or the 24/7 crisis line on Victim Support. */
+  call?: 'main' | 'crisis';
 }
-const { title, description, noindex = false, section, es = '/es/', image = '/og/home.jpg', imageAlt = 'The yellow Servicios de La Raza food truck, painted with two portraits, marigolds, and the words Comida es vida.' } = Astro.props;
 const path = Astro.url.pathname;
+// Each page shares its own card from scripts/og.mjs when there is one, and the home card otherwise.
+const ogKey = path.replace(/^\/|\/$/g, '').replace(/\//g, '-');
+const own = ogKey && fs.existsSync(`public/og/${ogKey}.jpg`);
+const { title, description, noindex = false, section, call = 'main', es = '/es/', image = own ? `/og/${ogKey}.jpg` : '/og/home.jpg', imageAlt = own ? `${title}, Servicios de La Raza, Denver and Pueblo, Colorado.` : 'The yellow Servicios de La Raza food truck, painted with two portraits, marigolds, and the words Comida es vida.' } = Astro.props;
 const full = title.includes('Servicios de La Raza') ? title : `${title} | Servicios de La Raza`;
 
 
@@ -67,7 +73,7 @@ const ld = JSON.stringify({
         <img src="/images/seal-160.webp" width="160" height="157" alt="">
         <span>Servicios<br>de La Raza</span>
       </a>
-      <a href={tel(site.tel)} class="call"><Icon name="phone" />{site.phone}</a>
+      {call === 'crisis' ? <a href={tel(site.crisisTel)} class="call"><Icon name="phone" />{site.crisisLine}</a> : <a href={tel(site.tel)} class="call"><Icon name="phone" />{site.phone}</a>}
       <a href={es} lang="es"><Icon name="globe" />Español</a>
       <a href="/what-we-do/" aria-current={path === '/what-we-do/' ? 'page' : section === 'help' ? 'true' : undefined}>Get help <Icon name="right" /></a>
       <a href="/get-involved/" aria-current={path === '/get-involved/' ? 'page' : section === 'involved' ? 'true' : undefined}>Volunteer <Icon name="right" /></a>
@@ -93,7 +99,7 @@ const ld = JSON.stringify({
         {locations.map((l) => (
           <p><strong>{l.name === 'Main office' ? 'Main office, Denver' : l.name}</strong><br>{l.street}, {l.line2}{l.phone && <><br><a href={tel(l.tel!)}>{l.phone}</a></>}</p>
         ))}
-        <p><strong>Email</strong><br><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p><strong>Email</strong><br><a href={`mailto:${site.email}`}>{site.email.split('@')[0]}@<wbr>{site.email.split('@')[1]}</a></p>
       </div>
       <div class="foot-nav">
         {MENU.map(([head, links]) => (

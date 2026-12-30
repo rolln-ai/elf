@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// The 1200x630 share image, public/og/home.jpg: the home headline on gold over the Comida es vida truck, in the stepped frame.
+// The 1200x630 share images: public/og/home.jpg (the home headline beside the Comida es vida truck, in the stepped frame),
+// then one per page, from the built pages (run pnpm build first): that page's h1 beside its poster photo.
+// A page with no poster photo, such as Victim Support, gets the seal, and Victim Support also gets the crisis line.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -23,4 +25,20 @@ try {
   await page.evaluate(() => document.fonts.ready);
   await fs.mkdir('public/og', { recursive: true });
   await sharp(await page.screenshot()).jpeg({ quality: 84, mozjpeg: true }).toFile('public/og/home.jpg');
+  const out = '.vercel/output/static', site = JSON.parse(await fs.readFile('src/content/site.json', 'utf8'));
+  const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, '’').replace(/\s+/g, ' ').trim();
+  for (const f of (await fs.readdir(out, { recursive: true })).filter((f) => f.endsWith('index.html') && f !== 'index.html' && !f.startsWith('gone'))) {
+    const doc = await fs.readFile(path.join(out, f), 'utf8'), key = path.dirname(f).replace(/\//g, '-');
+    const title = strip(doc.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]);
+    const photo = doc.match(/<div class="frame"><img src="\/photos\/([\w-]+)-\d+\.webp"/)?.[1];
+    const pos = photo && doc.match(/<div class="frame"><img [^>]*style="object-position: ([^"]+)"/)?.[1];
+    const crisis = key === 'victim-support';
+    const side = photo
+      ? `<div class="frame"><img src="data:image/webp;base64,${await b64(`public/photos/${photo}-1200.webp`)}" style="object-position:${pos || '50% 50%'}"></div>`
+      : `<div class="mark"><img src="data:image/webp;base64,${seal}" alt="">${crisis ? `<p>24/7 Crisis Line<b>${site.crisisLine}</b></p>` : ''}</div>`;
+    const card = html.replace(/<div class="text">[\s\S]*$/, '') + `<style>h1{font-size:${title.length > 60 ? 44 : title.length > 34 ? 52 : 64}px}.mark{display:grid;place-content:center;justify-items:center;gap:24px;text-align:center}.mark img{width:220px}.mark b{display:block;font:400 56px/1.1 Dela;color:#931a1d}</style><div class="text"><h1>${title}</h1><div class="who"><img src="data:image/webp;base64,${seal}" alt=""><p>Servicios de La Raza<br>Denver and Pueblo, Colorado</p></div></div>${side}`;
+    await page.setContent(card, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    await sharp(await page.screenshot()).jpeg({ quality: 80, mozjpeg: true }).toFile(`public/og/${key}.jpg`);
+  }
 } finally { await browser.close(); }

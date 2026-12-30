@@ -9,7 +9,7 @@ import { site, tel, map } from '../lib/site';
   <PageHead crumb={['Who we are', '/about/']} photo="building-holiday-crowd" alt="The main office at 3131 W. 14th Ave, a red-orange wall with the round Servicios seal painted large, during a holiday event.">
     <Fragment slot="title">Contact us</Fragment>
     <p>Have a question or feedback for Servicios de La Raza?</p>
-    <div class="acts"><small>For immediate assistance, call</small><a class="big" href={tel(site.tel)}><Icon name="phone" />{site.phone}</a><a href={`mailto:${site.email}`}><Icon name="mail" />{site.email}</a></div>
+    <div class="acts"><small>For immediate assistance, call</small><a class="big" href={tel(site.tel)}><Icon name="phone" />{site.phone}</a><a href={`mailto:${site.email}`}><Icon name="mail" />{site.email.split('@')[0]}@<wbr>{site.email.split('@')[1]}</a></div>
   </PageHead>
 
   <section class="wrap section places" id="places" aria-labelledby="places-title">
@@ -30,9 +30,9 @@ import { site, tel, map } from '../lib/site';
   <section class="wrap section" aria-labelledby="more">
     <h2 id="more">For more specific questions and contact details, explore the options below:</h2>
     <div class="three">
-      <div><h3>Email Us</h3><p>Reach us via email at <a href={`mailto:${site.email}`}>{site.email}</a> for support or general inquiries.</p></div>
+      <div><h3>Email Us</h3><p>Reach us via email at <a href={`mailto:${site.email}`}>{site.email.split('@')[0]}@<wbr>{site.email.split('@')[1]}</a> for support or general inquiries.</p></div>
       <div><h3>Social Media</h3><p>Connect with us on social media platforms:</p><ul class="plain">{site.social.map(([n, u]) => <li><a href={u}>{n}</a></li>)}</ul></div>
-      <div><h3>Community Support</h3><p>Interested in our programs or services? Visit our <a href="/what-we-do/">programs page</a> for more information on community resources.</p><p>For media inquiries, press releases, or interview requests, please contact: James Gillespie at <a href="mailto:jamesg@serviciosdelaraza.org">jamesg@serviciosdelaraza.org</a></p><p>Alternatively, access our latest press releases and media coverage <a href="/reportsnews/">here</a>.</p></div>
+      <div><h3>Community Support</h3><p>Interested in our programs or services? Visit our <a href="/what-we-do/">programs page</a> for more information on community resources.</p><p>For media inquiries, press releases, or interview requests, please contact: James Gillespie at <a href="mailto:jamesg@serviciosdelaraza.org">jamesg@<wbr>serviciosdelaraza.org</a></p><p>Alternatively, access our latest press releases and media coverage <a href="/reportsnews/">here</a>.</p></div>
     </div>
   </section>
 

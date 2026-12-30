@@ -42,7 +42,7 @@ const PROMISES = [
 const REQUIRED = [['index.html', PINNED.donate], ['index.html', `tel:${PINNED.tel}`], ['index.html', `tel:${PINNED.crisisTel}`], ['victim-support/index.html', `tel:${PINNED.crisisTel}`], ['victim-support/index.html', EXIT], ['behavioral-health/index.html', 'tel:18444938255'], ['star/index.html', 'tel:7209132000']];
 
 const URL_ATTRS = new Set(['href', 'src', 'action', 'formaction', 'data', 'poster', 'cite', 'ping', 'background', 'manifest', 'xlink:href']);
-const text = (n) => (n.nodeName === '#text' ? n.value : `${(n.attrs || []).filter((a) => ['aria-label', 'alt', 'title'].includes(a.name)).map((a) => a.value).join(' ')} ${(n.childNodes || []).map(text).join('')}`);
+const text = (n) => (n.nodeName === '#text' ? n.value : n.nodeName === 'wbr' ? '' : `${(n.attrs || []).filter((a) => ['aria-label', 'alt', 'title'].includes(a.name)).map((a) => a.value).join(' ')} ${(n.childNodes || []).map(text).join('')}`);
 export function checkHtml(html, page) {
   const problems = [], outside = new Set(), links = [], inside = [];
   const check = (raw, where) => {

@@ -5,9 +5,10 @@ import Print from '../components/Print.astro';
 import Crisis from '../components/Crisis.astro';
 import Icon from '../components/Icon.astro';
 import Support from '../components/Support.astro';
+import Break from '../components/Break.astro';
 import directory from '../content/directory.json';
 import groups from '../content/groups.json';
-import { site, tel } from '../lib/site';
+import { map, site, tel } from '../lib/site';
 
 const PAGES: [string, string, string][] = [
   ['Essential Services', '/essentials/', 'A network of essential services is here to support you in times of need. Food, clothing, and distribution events provide individuals and families with immediate relief, ensuring everyone has access to the basics needed to thrive.'],
@@ -20,7 +21,7 @@ const PAGES: [string, string, string][] = [
 const phoneFor = (k?: string) => (k === 'crisis' ? [site.crisisLine, site.crisisTel] : k === 'main' ? [site.phone, site.tel] : null);
 const linkFor = (href: string) => (href === 'youthForm' ? site.youthForm : href);
 ---
-<Base title="Get help: our network of services" description="Food, clothing, counseling, support groups, health coverage, free HIV and STI testing, victim support, re-entry, career development, and youth programs from Servicios de La Raza in Denver and Pueblo." section="help">
+<Base title="Get help: our network of services" description="Food, clothing, counseling, support groups, health coverage, HIV and STI testing, victim support, re-entry, jobs, and youth programs in Denver and Pueblo." section="help">
   <PageHead photo="staff-yellow-shirts-building" alt="About forty-five Servicios staff in matching yellow shirts outside the office under the sign Servicios de La Raza, Services for the People." pos="50% 60%">
     <Fragment slot="title">Network of Services</Fragment>
     <p>Servicios de La Raza welcomes anyone in need of support.</p>
@@ -45,13 +46,14 @@ const linkFor = (href: string) => (href === 'youthForm' ? site.youthForm : href)
             <div class="row-acts">
               {d.lead && <p>{d.lead}</p>}
               {ph && <a href={tel(ph[1])}><Icon name="phone" />{ph[0]}</a>}
-              {d.victim && <a href="https://www.google.com/" data-exit rel="noreferrer">Quick exit <Icon name="out" /></a>}
+              {d.directions && d.directions.map(([label, address]) => <a href={map(address)}><Icon name="pin" />{label}</a>)}
               {d.link && <a href={linkFor(d.link[1])}>{d.link[0]} {linkFor(d.link[1]).startsWith('http') ? <Icon name="out" /> : <Icon name="right" />}</a>}
             </div>
           </section>
         );
       })}
       <Crisis />
+      <Break photo="mural-truck-open" alt="A man in a maroon shirt and gloves stands in the open back of the yellow mural truck, beside a stack of pillows." />
     </div>
   </section>
 
@@ -65,5 +67,5 @@ const linkFor = (href: string) => (href === 'youthForm' ? site.youthForm : href)
       </div>
     ))}
   </section>
-  <Support />
+  <Support photo="mother-and-kids-sitting" alt="A mother and four children in winter coats sit close together outdoors, smiling at the camera." />
 </Base>

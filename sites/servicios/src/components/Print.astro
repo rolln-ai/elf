@@ -2,12 +2,14 @@
 import Icon from './Icon.astro';
 interface Props { title: string; id?: string; text?: string; link?: [string, string] }
 const { title, id, text, link } = Astro.props;
+// Long headings get the room: a sentence-length title is set smaller, and with no paragraph the heading spans most of the band.
+const cls = ['print', { solo: !text, long: text && title.length > 30, quote: title.length > 60, wide: text && title.length <= 30 && text.length > 160 }];
 ---
-<div class="print">
+<div class:list={cls}>
   <i aria-hidden="true"></i>
   <div class="wrap grid">
     <h2 id={id}>{title}</h2>
-    {text ? <p>{text}</p> : <span></span>}
+    {text && <p>{text}</p>}
     {link && <a class="go" href={link[1]}>{link[0]} <Icon name={link[1].startsWith('#') ? 'down' : link[1].startsWith('http') ? 'out' : 'right'} /></a>}
   </div>
 </div>

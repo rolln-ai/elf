@@ -41,6 +41,8 @@ The rebuild doesn't correct Servicios' words without asking. Where the same thin
 | Footer, every page | © Servicio de La Raza | Servicios | Uses the full name |
 | Award page address | /civic-champio-award/ | /civic-champion-award/ | Keeps the address so old links work |
 
+**One punctuation change throughout.** Where Servicios' sentences use an em dash, the rebuild uses a comma, and nothing else in the sentence changes. For example: "Ending violence is a collective effort, but it begins with a single brave action" (Victim Support), "Healing is not an individual journey, it is a shared experience rooted in culture, connection, and collective care" (Behavioral Health), and "STAR teams, comprised of behavioral health clinicians and paramedics, offer immediate support" (STAR).
+
 ## Links that don't go where they say
 
 | Where | Link |
@@ -51,3 +53,7 @@ The rebuild doesn't correct Servicios' words without asking. Where the same thin
 | Contact Us | Says "Find the nearest office below with hours," but no hours are listed. The rebuild lists the offices and what happens at each |
 | Unsung Hero Award | Uses the same description as the Civic Champion Award. Kept as written |
 | Staff profiles under /team/ | Each one is empty apart from a name. The old addresses now go to Our Team |
+
+## A question about Our Team
+
+Administration lists names without titles, and program directors are listed by title, mostly without names. One director has no photo, so the rebuild shows the seal in that frame. Names, titles, and the missing photo would help visitors know who to ask for.

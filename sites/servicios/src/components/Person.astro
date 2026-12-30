@@ -5,6 +5,6 @@ const { name, role, photo } = Astro.props;
 const p = photo ? person(photo) : null;
 ---
 <figure>
-  {p ? <div class="frame small"><img src={p.src} srcset={p.srcset} sizes="(max-width: 600px) 100vw, 16rem" width="640" height="800" alt="" loading="lazy" decoding="async" /></div> : <div class="frame small blank" aria-hidden="true"><span></span></div>}
+  {p ? <div class="frame small"><img src={p.src} srcset={p.srcset} sizes="(max-width: 600px) 100vw, 16rem" width="640" height="800" alt="" loading="lazy" decoding="async" /></div> : <div class="frame small blank" aria-hidden="true"><span><img src="/images/seal-160.webp" width="160" height="157" alt="" loading="lazy" /></span></div>}
   <figcaption>{name ?? role}{name && role && <span>{role}</span>}</figcaption>
 </figure>

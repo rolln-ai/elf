@@ -1,4 +1,5 @@
 ---
+import Break from '../components/Break.astro';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Print from '../components/Print.astro';
@@ -11,7 +12,7 @@ import groups from '../content/groups.json';
 import { site, tel } from '../lib/site';
 const INTAKE = 'To access services, call 303.458.5851 to schedule an intake appointment.';
 ---
-<Base title="Behavioral Health: Holistic Healing" description="Bilingual therapy for youth, adults, couples, and families; substance misuse treatment; DUI education; free support groups in Denver and Pueblo; and Holistic Health Nights. Call 303.458.5851 for an intake appointment." section="help">
+<Base title="Behavioral Health: Holistic Healing" description="Bilingual therapy, substance misuse treatment, DUI education, free support groups in Denver and Pueblo, and Holistic Health Nights. Call 303.458.5851." section="help">
   <PageHead crumb={['Health services', '/health-services/']} photo="healing-fest-limpia-tent" alt="Two women in white perform a limpia, an energetic cleanse, under a tent at the Holistic Health Festival.">
     <Fragment slot="title">Behavioral Health: <span>Holistic Healing</span></Fragment>
     <p>Comprehensive behavioral health services are available to support everyone. With a focus on bilingual care (Spanish and English), services include individual, couple, family, and group therapy, as well as safe spaces for healing and connection.</p>
@@ -55,6 +56,7 @@ const INTAKE = 'To access services, call 303.458.5851 to schedule an intake appo
         <p>An annual holistic health festival brings the community together for a celebration of healing and wellness.</p>
         <Fragment slot="acts"><a href="/events/">Community Calendar <Icon name="right" /></a><a href={site.newsletter}>Subscribe to the newsletter <Icon name="out" /></a></Fragment>
       </Row>
+      <Break photo="dia-ofrenda-table" alt="An ofrenda for Día de los Muertos: marigolds, pan de muerto, fruit, and candles on a bright table." />
       <Row title="Culturally Engaged Programming" id="culture">
         <dl class="plain-dl">
           <dt>Jóven Noble</dt><dd>Guides young men to heal, lead, and grow with cultural pride.</dd>
@@ -89,5 +91,5 @@ const INTAKE = 'To access services, call 303.458.5851 to schedule an intake appo
       </blockquote>
     </div>
   </section>
-  <Support photo="healing-night-limpia" alt="A limpia, a traditional healing practice, at a Servicios festival." />
+  <Support />
 </Base>

@@ -9,7 +9,7 @@
   --small: 1rem;
   --body: 1.125rem;
   --medium: clamp(1.25rem, 1.6vw, 1.5rem);
-  --title: clamp(2rem, 4vw, 4rem);
+  --title: clamp(1.75rem, 3.2vw, 3.25rem);
   --display: min(4.04vw, 4.04rem);
   --space: clamp(1rem, 2.5vw, 2.5rem);
   --gutter: clamp(1rem, 5vw, 6rem);
@@ -42,6 +42,9 @@ a { color: inherit; font-weight: 650; text-underline-offset: .2em; text-decorati
 a:hover { text-decoration-thickness: .17em }
 /* Links that stand alone get a 44px target; links inside sentences stay inline. */
 .go, nav a, summary, .button, .acts a, .row-acts a, footer a, .start a, .places .row > a { display: flex; width: fit-content; align-items: center; gap: .4em; min-height: 44px }
+/* Stand-alone links whose words can wrap: the icon rides the last line, next to its words. */
+.go, .acts a, .row-acts a, .start a, .places .row > a { display: block; padding-block: calc((44px - 1.45em) / 2) }
+:is(.go, .acts a, .row-acts a, .start a, .places .row > a) > svg { display: inline-block; vertical-align: -.16em; margin-inline: .15em .3em }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; box-shadow: 0 0 0 4px var(--paper) }
 .dark :focus-visible, footer :focus-visible { outline-color: var(--gold); box-shadow: 0 0 0 4px var(--teal) }
 .skip { position: fixed; z-index: 10; top: 8px; left: 8px; background: var(--paper); padding: 8px 16px }
@@ -66,7 +69,7 @@ nav > a[lang] { margin-right: auto }
 summary { width: 44px; justify-content: center; cursor: pointer; list-style: none; font-size: var(--medium) }
 summary::-webkit-details-marker { display: none }
 summary:hover, details[open] summary { color: var(--paper); background: var(--teal) }
-.links { position: absolute; top: 100%; right: 0; width: min(100%, 60rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--paper); padding: var(--space); border: 3px solid var(--teal); gap: 0 var(--space); max-height: calc(100dvh - var(--measured-head, var(--head)) - 8px); overflow-y: auto }
+.links { position: absolute; top: 100%; right: 0; width: min(100%, 60rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--paper); padding: var(--space); border: 3px solid var(--teal); gap: var(--space); max-height: calc(100dvh - var(--measured-head, var(--head)) - 8px); overflow-y: auto }
 .links h2 { font-size: var(--medium); color: var(--red); padding-bottom: 4px; border-bottom: 2px solid; margin-bottom: 4px }
 .links a { max-width: 100%; font-size: var(--small); scroll-margin: 0 }
 
@@ -130,6 +133,14 @@ h1 span { color: var(--red) }
 .print .grid { padding-block: calc(var(--space) * 1.5); align-items: center; row-gap: .5rem }
 .print h2 { grid-column: span 4; color: var(--gold) }
 .print p { grid-column: span 5; font-size: var(--medium) }
+.print.long h2 { grid-column: span 6 }
+.print.long p { grid-column: span 6 }
+.print.long .go { grid-column: 1 / -1 }
+.print.wide p { grid-column: span 8 }
+.print.wide .go { grid-column: 5 / -1 }
+.print.solo h2 { grid-column: 1 / span 9 }
+.print.solo .go { grid-column: span 3 }
+.print.quote h2 { font-size: var(--medium); line-height: 1.3 }
 .print .go { grid-column: span 3; color: var(--gold); font-size: var(--medium) }
 .print::before, .print::after { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--red) }
 .print::after { background: var(--gold); inset: auto 0 0; height: 8px }
@@ -243,18 +254,19 @@ footer .grid { row-gap: calc(1.5 * var(--space)) }
   .poster .frame { grid-column: span 6 }
   .foot-places, .foot-nav { grid-column: 1 / -1 }
   .links { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .links > div:first-child { grid-row: span 2 }
 }
 @container (width < 56.25rem) {
   .brand span { display: none }
   .row > :nth-child(2), .row > :nth-child(3) { grid-column: 5 / -1 }
   .row > :first-child { grid-column: span 4 }
-  .print h2, .print p, .print .go { grid-column: 1 / -1 }
+  .print h2, .print p, .print .go, .print:is(.solo, .long, .wide) :is(h2, p, .go) { grid-column: 1 / -1 }
   .scene { height: 28vw; grid-template-columns: 1fr 3fr 1fr }
   .scene div img { width: 340% }
   .left img { left: -106% }
   .right img { right: -34% }
   header nav > a:not(.button) svg { display: none }
-  .home .headline { padding-block: 8px }
+  .home .headline { padding-block: 8px; --display: min(5.6vw, 2.75rem) }
   .poster > .wrap { row-gap: 1.5rem; padding-block: 1.5rem 2rem }
   .head-copy, .poster .frame, .poster.text-only .head-copy { grid-column: 1 / -1 }
   .poster .frame { order: -1 }
@@ -272,6 +284,7 @@ footer .grid { row-gap: calc(1.5 * var(--space)) }
   header nav > a:not(.button) svg { display: block }
   nav > .button { padding: .5rem .8rem }
   .links { grid-template-columns: 1fr }
+  .links > div:first-child { grid-row: auto }
   .lead p, .start, .support .grid > img, .support .grid > section, .support .flip > img, .support .flip > section { grid-column: 1 / -1; grid-row: auto }
   .lead { font-size: var(--body); row-gap: 1rem }
   .start { display: flex; justify-content: space-between; flex-wrap: wrap; border: 0; border-top: 2px solid; padding-top: 8px; font-size: var(--small) }
@@ -281,9 +294,16 @@ footer .grid { row-gap: calc(1.5 * var(--space)) }
   .foot-places, .foot-nav { grid-template-columns: 1fr 1fr }
 }
 @container (width < 38.75rem) {
-  .home .headline { --display: min(7.6vw, 2.5rem) }
-  .scene { height: 43vw; display: block }
-  .scene div { display: none }
+  .home .headline { --display: min(8.4vw, 2.75rem) }
+  /* Phones: the truck on top, the two neighbors from the handoff side by side under it. */
+  .scene { height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: 40vw 30vw }
+  .scene > img { grid-column: 1 / -1; grid-row: 1 }
+  .scene .left { grid-row: 2; grid-column: 1 }
+  .scene .right { grid-row: 2; grid-column: 2 }
+  .scene div img { width: 300% }
+  .left img { left: -78% }
+  .right img { right: -30% }
+  .start { order: -1 }
   .frame { --s: 8px; padding: 4px }
   .home .frame { order: -1 }
   .poster > .wrap { row-gap: 1rem; padding-block: 1.25rem }
@@ -324,13 +344,11 @@ footer .grid { row-gap: calc(1.5 * var(--space)) }
 .coalition { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--space) }
 .coalition dt { font-weight: 650 }
 .coalition dd { font-size: var(--small) }
-.tags { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none }
-.tags li { border: 2px solid var(--teal); border-radius: 2rem; padding: .25rem .75rem; font-size: var(--small); font-weight: 500 }
 .quick-exit { position: fixed; z-index: 30; right: 1rem; bottom: 1rem; display: flex; align-items: center; gap: .4em; min-height: 48px; padding: .5rem 1.1rem; background: var(--red); color: var(--paper); font-weight: 650; border: 3px solid var(--paper); text-decoration: none; box-shadow: 0 4px 0 var(--teal) }
 .quick-exit:hover, .quick-exit:focus-visible { background: var(--paper); color: var(--red); border-color: var(--red) }
 @media (forced-colors: active) { .quick-exit { border-color: ButtonText } }
-.row-text ul.tags li { padding: .25rem .75rem }
-.row-text ul.tags li::before { display: none }
+.row-text ul.two { grid-template-columns: 1fr 1fr; column-gap: var(--space) }
+@container (width < 38.75rem) { .row-text ul.two { grid-template-columns: 1fr } }
 .support .solo > section { grid-column: 1 / span 8; padding-left: 0 }
 .stages { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space); counter-reset: stage }
 .stages li { counter-increment: stage; display: grid; gap: .5rem; align-content: start; border-top: 6px solid var(--red); padding-top: .75rem }
@@ -360,14 +378,47 @@ footer .grid { row-gap: calc(1.5 * var(--space)) }
 .honorees .award { font-weight: 650; font-size: var(--small); text-transform: none }
 small { font-size: var(--small) }
 main { overflow-wrap: break-word }
-a[href^="mailto:"], h1 { overflow-wrap: anywhere }
+h1 { overflow-wrap: break-word; hyphens: manual }
 .honorees figcaption a { display: flex; min-height: 44px; align-items: center }
 /* Phones: the photo stays short and the call or next step comes before the paragraph. */
 @container (width < 56.25rem) {
-  .poster:not(.home) .frame > img { aspect-ratio: 2 / 1 }
-}
-@container (width < 38.75rem) {
+  .poster:not(.home) .frame > img { aspect-ratio: 5 / 2 }
   .head-copy .acts { order: -1; border-top: 0; border-bottom: 3px solid; padding: 0 0 .75rem }
 }
 .poster > .wrap > *, .row > * { min-width: 0 }
 .acts .big { overflow-wrap: anywhere }
+
+/* Victim Support: the crisis line is the biggest thing on its first screen. */
+.crisis-page .acts .big { font-size: var(--title) }
+.crisis-end { padding-block: var(--space); border-top: 3px solid }
+.crisis-end .acts { border: 0; padding: 0 }
+.support .solo .lend { font: 400 var(--medium)/1.3 var(--poster); color: var(--gold) }
+/* Pages with the fixed Quick Exit keep the footer's last links clear of it. */
+body:has(.quick-exit) footer { padding-bottom: 6rem }
+.foot-places p:last-child { grid-column: 1 / -1 }
+/* Picture breaks inside long pages, in the stepped frame. */
+.break { margin-block: var(--space) }
+.break > img { aspect-ratio: 3 / 1 }
+@container (width < 38.75rem) { .break > img { aspect-ratio: 3 / 2 } }
+/* Text sections that were three equal cards read as rows: the name, then the words. */
+.three { grid-template-columns: 1fr; gap: 0 }
+.three > div { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: var(--space); border-top: 2px solid var(--teal); padding-block: var(--space); align-items: start }
+.three > div > * { grid-column: 2 }
+.three > div > h3 { grid-column: 1; grid-row: 1 / span 9 }
+@container (width < 38.75rem) { .three > div { grid-template-columns: 1fr } .three > div > *, .three > div > h3 { grid-column: 1; grid-row: auto } }
+.faq { grid-template-columns: 1fr; max-width: 46rem }
+/* Facts and goals have no order: a plain list, no numerals. */
+.stages.facts, .stages.goals { grid-template-columns: 1fr; max-width: 46rem; gap: .9rem }
+.stages.facts li, .stages.goals li { border-top: 0; padding: 0 0 0 1.1em; position: relative }
+.stages.facts li::before, .stages.goals li::before { content: ''; position: absolute; left: 0; top: .62em; width: .45em; height: .45em; background: var(--red) }
+@container (width < 56.25rem) {
+  .stages:not(.facts, .goals) { grid-template-columns: 1fr }
+  .stages:not(.facts, .goals) li { grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem }
+  .stages:not(.facts, .goals) li::before { grid-row: span 2 }
+}
+/* People: two across on phones. A person with no photo gets the seal, not an empty frame. */
+@container (width < 38.75rem) { .people { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: 1.25rem 1rem } }
+.frame.blank > span { display: grid; place-items: center; background: var(--paper) }
+.frame.blank img { width: min(60%, 6rem) }
+/* Big text or a short screen: the header scrolls away instead of covering the page. */
+.tall-head header { position: static }

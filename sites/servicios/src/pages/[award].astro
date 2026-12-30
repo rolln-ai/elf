@@ -12,7 +12,7 @@ const { a } = Astro.props;
 const p = person(a.photo);
 const others = gala.awards.filter((o) => o.slug !== a.slug);
 ---
-<Base title={`${a.award}: ${a.name}`} description={`${a.name}, ${a.award}, 2025 Raíces Latinas Gala. ${a.short}`} section="involved">
+<Base title={`${a.award}: ${a.name}`} description={(`${a.name}, ${a.award}, 2025 Raíces Latinas Gala. ${a.short}`.length > 160 ? `${a.name}, ${a.award}, 2025 Raíces Latinas Gala.` : `${a.name}, ${a.award}, 2025 Raíces Latinas Gala. ${a.short}`)} section="involved">
   <PageHead crumb={['2025 Raíces Latinas Gala', '/gala2025/']}>
     <Fragment slot="title">{a.award}</Fragment>
     <p>{a.what}</p>
@@ -34,5 +34,5 @@ const others = gala.awards.filter((o) => o.slug !== a.slug);
     <h2 id="more">2025 Honorees</h2>
     <ul class="plain">{others.map((o) => <li><a href={`/${o.slug}/`}>{o.name}</a>, {o.award}</li>)}</ul>
   </section>
-  <Support />
+  <Support photo="dia-danzantes-skulls" alt="Aztec dancers in skull masks and tall feathered headdresses at Día de los Muertos." />
 </Base>

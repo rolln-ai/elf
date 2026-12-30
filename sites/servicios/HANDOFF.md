@@ -42,7 +42,7 @@ pnpm build                                # settings from the shell or .env (see
 node scripts/check-browser.mjs            # every page at 7 sizes, the menu, quick exit, keyboard, no scripts, motion, 200% text
 node scripts/check-redirects.mjs          # every old address on the live preview
 pnpm photos                               # make web pictures from docs/photos
-pnpm og                                   # the share picture
+pnpm og                                   # the share pictures, one per page (run after pnpm build)
 ```
 
 The browser check and the share picture use Playwright from the Elf Days folder (`../../node_modules`). In Servicios' own repository, add `playwright` as a dev dependency and change the `createRequire` path in those two scripts.
@@ -131,6 +131,7 @@ Only with Servicios' written go-ahead. **The order matters,** because the Spanis
 - **Editing without code:** the files above can be edited on GitHub. There's no editor or login on this site, so there's nothing to hack. If staff want forms to fill in, add Decap CMS the way [Day 28 describes](../picketwire/HANDOFF.md#turn-on-the-editor).
 - **Servicios should own:** its domain, its GitHub repository, and its Vercel project, each with two people who can get in. We'll host it free for a year; agree on who pays after that, and remove our access then.
 - **Copying the project out:** leave `.vercel` behind. It can hold a private token.
+- **Share pictures:** after changing a page's title or poster photo, run `pnpm build`, `pnpm og`, then `pnpm build` again.
 - **Good to know:** browsers remember to use HTTPS on this address for 30 days. `/gone/` opens as a normal page when visited directly, and search engines are told to skip it.
 - **Backups:** the Git repository is the whole site.
 - **Typefaces:** Dela Gothic One and Rubik, under the SIL Open Font License (`public/fonts/`).

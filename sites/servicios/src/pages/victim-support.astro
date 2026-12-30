@@ -17,13 +17,15 @@ const stages = [
   ['Referrals', 'Connections to community resources and in-house services, such as food security, financial coaching and healthcare access, help individuals work toward long-term safety and self-sufficiency.'],
 ];
 ---
-<Base title="Victim Supportive Services" description="24/7 Crisis Line 303.953.5930. Crisis intervention, safety planning, advocacy, legal navigation, court accompaniment, and therapy for survivors of crime, in confidence and even if the police have not been involved." section="help">
+<Base title="Victim Supportive Services" description="24/7 Crisis Line 303.953.5930. Crisis intervention, safety planning, advocacy, legal help, and therapy for survivors of crime, in confidence." section="help" call="crisis">
   <a class="quick-exit" href="https://www.google.com/" data-exit rel="noreferrer">Quick Exit <Icon name="out" /></a>
-  <PageHead crumb={['Get help', '/what-we-do/']} photo="march-since-1972" alt="A crowd on the Colorado State Capitol steps behind a banner reading Serving Justice, Equity and Peace since 1972." pos="50% 40%">
-    <Fragment slot="title">Victim Supportive Services</Fragment>
-    <p>Support is always accessible with no discrimination, in confidence, and even if the police have not been involved.</p>
-    <div class="acts"><small>24/7 Crisis Line</small><a class="big" href={tel(site.crisisTel)}><Icon name="phone" />{site.crisisLine}</a><a href="https://www.google.com/" data-exit rel="noreferrer">Quick Exit <Icon name="out" /></a></div>
-  </PageHead>
+  <div class="crisis-page">
+    <PageHead crumb={['Get help', '/what-we-do/']}>
+      <Fragment slot="title">Victim Supportive Services</Fragment>
+      <div class="acts"><small>24/7 Crisis Line</small><a class="big" href={tel(site.crisisTel)}><Icon name="phone" />{site.crisisLine}</a></div>
+      <p>Support is always accessible with no discrimination, in confidence, and even if the police have not been involved.</p>
+    </PageHead>
+  </div>
 
   <section aria-labelledby="action">
     <Print id="action" title="Ending violence is a collective effort, but it begins with a single brave action." />
@@ -32,7 +34,7 @@ const stages = [
       <p class="intro">Connections to additional supportive services are also available, providing a comprehensive approach to healing and recovery.</p>
       <Row title="Supportive Actions" id="actions">
         <p>Survivors of crime are encouraged to reach out for support with any of the following services. Each case is unique, and the team works closely with each individual to tailor the services to their needs, always prioritizing their safety and well-being</p>
-        <ul class="tags">{actions.map((a) => <li>{a}</li>)}</ul>
+        <ul class="two">{actions.map((a) => <li>{a}</li>)}</ul>
         <Fragment slot="acts"><small>24/7 Crisis Line</small><a href={tel(site.crisisTel)}><Icon name="phone" />{site.crisisLine}</a></Fragment>
       </Row>
       <Row title="Legal Navigation: Divorce Process" id="legal">
@@ -57,7 +59,7 @@ const stages = [
       </Row>
       <Row title="Common Barriers for Seeking Help" id="barriers">
         <p>Barriers often leave victims trapped in cycles of violence and fear, which can be carried through generations. Breaking through just one of these barriers can start the process toward safety, helping individuals move towards safe transitions and self-sufficiency.</p>
-        <ul class="tags">{barriers.map((b) => <li>{b}</li>)}</ul>
+        <ul class="two">{barriers.map((b) => <li>{b}</li>)}</ul>
       </Row>
       <Crisis />
     </div>
@@ -66,13 +68,13 @@ const stages = [
   <section class="wrap section" aria-labelledby="stages">
     <h2 id="stages">Working Through Stages</h2>
     <ol class="stages">{stages.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    <div class="crisis-end crisis-page"><div class="acts"><small>24/7 Crisis Line</small><a class="big" href={tel(site.crisisTel)}><Icon name="phone" />{site.crisisLine}</a></div></div>
   </section>
 
   <div class="dark support">
     <div class="wrap grid solo">
-      <section aria-labelledby="lend">
-        <h2 id="lend">Change begins with action</h2>
-        <p>Change begins with action, lend support through volunteering, internships, or donations to help break the cycle of violence.</p>
+      <section aria-label="Change begins with action">
+        <p class="lend">Change begins with action, lend support through volunteering, internships, or donations to help break the cycle of violence.</p>
         <a class="button" href={site.donate}>Donate on Colorado Gives <Icon name="out" /></a>
         <a class="go" href={site.volunteerForm}>Volunteer <Icon name="out" /></a>
         <a class="go" href="/internships/">Internship Opportunities <Icon name="right" /></a>

@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Print from '../components/Print.astro';
+import Row from '../components/Row.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+import { site, tel } from '../lib/site';
+---
+<Base title="Health Services" description="Behavioral health, sexual health, healthcare access, and the STAR community-led crisis response program from Servicios de La Raza." section="help">
+  <PageHead crumb={['Get help', '/what-we-do/']} photo="healing-fest-booth" alt="Two Servicios staff in Holistic Healing shirts at an ear-acupuncture table." pos="50% 40%">
+    <Fragment slot="title">Health Services</Fragment>
+    <p>True well-being comes from balance. Our health services embrace the mind, body, and spirit with safe, inclusive, and holistic care for all.</p>
+    <div class="acts"><a class="big" href={tel(site.tel)}><Icon name="phone" />{site.phone}</a><a href="#services">Health Resources <Icon name="down" /></a></div>
+  </PageHead>
+  <section aria-labelledby="services">
+    <Print id="services" title="Health Resources" text="Health is essential to well-being." />
+    <div class="wrap rows">
+      <Row title="Behavioral Health" id="behavioral">
+        <h3>Holistic Approach to Mental Health</h3>
+        <p>Recognizing the deep connection between mind, body, and spirit, Servicios provides access to bilingual (Spanish and English) responsive care, supporting individuals, couples and families. Through therapy, support groups and open community spaces, each person's journey towards a healthy and safe lifestyle is honored.</p>
+        <Fragment slot="acts"><a href="/behavioral-health/">Go to Behavioral Health Services <Icon name="right" /></a></Fragment>
+      </Row>
+      <Row title="Sexual Health" id="sexual">
+        <h3>Care Without Stigma</h3>
+        <p>Comprehensive care focused on prevention, testing, and support, offering services in a safe, confidential space always. Servicios breaks down barriers, ensuring all people have open access to the resources and guidance needed for a healthier life.</p>
+        <Fragment slot="acts"><a href="/sexual-health/">Go to Sexual Health Services <Icon name="right" /></a></Fragment>
+      </Row>
+      <Row title="Healthcare Access" id="access">
+        <h3>Accessible, Inclusive and Essential</h3>
+        <p>Healthcare is a right, not a privilege. Thanks to collaborative efforts, Servicios provides essential health services, including vaccinations, healthcare insurance enrollment, and metabolic screenings, ensuring access to the care everyone deserves.</p>
+        <Fragment slot="acts"><a href="/healthcare-access/">Go to Healthcare Access Services <Icon name="right" /></a></Fragment>
+      </Row>
+      <Row title="STAR Program" id="star">
+        <h3>Community-led Crisis Response</h3>
+        <p>The Support Team Assisted Response (STAR) Program provides a community-led, civilian emergency response for mental health and substance use crises. Dispatched through Denver 9-1-1, the team of behavioral health clinicians and paramedics offers immediate, compassionate care, prioritizing safety, de-escalation, and resource connection without law enforcement involvement.</p>
+        <Fragment slot="acts"><a href="/star/">Learn about STAR Network <Icon name="right" /></a></Fragment>
+      </Row>
+    </div>
+  </section>
+  <Support />
+</Base>

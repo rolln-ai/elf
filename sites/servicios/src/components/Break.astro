@@ -1,0 +1,7 @@
+---
+import Pic from './Pic.astro';
+/** A picture between two rows of a long page, in the stepped frame. */
+interface Props { photo: string; alt: string; pos?: string }
+const { photo, alt, pos } = Astro.props;
+---
+<div class="frame break"><Pic name={photo} alt={alt} pos={pos} sizes="(max-width: 1440px) 92vw, 1330px" /></div>

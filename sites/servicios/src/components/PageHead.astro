@@ -1,0 +1,24 @@
+---
+import Pic from './Pic.astro';
+interface Props {
+  /** Small link back to the section this page belongs to. */
+  crumb?: [string, string];
+  /** Spanish line, only where the org published one. */
+  es?: string;
+  photo?: string;
+  alt?: string;
+  pos?: string;
+}
+const { crumb, es, photo, alt = '', pos } = Astro.props;
+---
+<div class:list={['poster', { 'text-only': !photo }]}>
+  <div class="wrap">
+    <div class="headline">
+      {crumb && <p class="crumb"><a href={crumb[1]}>{crumb[0]}</a></p>}
+      <h1><slot name="title" /></h1>
+      {es && <p lang="es">{es}</p>}
+    </div>
+    {photo && <div class="frame"><Pic name={photo} alt={alt} eager pos={pos} sizes="(max-width: 900px) 100vw, 58vw" /></div>}
+    <div class="head-copy"><slot /></div>
+  </div>
+</div>

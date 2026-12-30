@@ -1,0 +1,95 @@
+---
+import Break from '../components/Break.astro';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Print from '../components/Print.astro';
+import Row from '../components/Row.astro';
+import Icon from '../components/Icon.astro';
+import Pic from '../components/Pic.astro';
+import Crisis from '../components/Crisis.astro';
+import Support from '../components/Support.astro';
+import groups from '../content/groups.json';
+import { site, tel } from '../lib/site';
+const INTAKE = 'To access services, call 303.458.5851 to schedule an intake appointment.';
+---
+<Base title="Behavioral Health: Holistic Healing" description="Bilingual therapy, substance misuse treatment, DUI education, free support groups in Denver and Pueblo, and Holistic Health Nights. Call 303.458.5851." section="help">
+  <PageHead crumb={['Health services', '/health-services/']} photo="healing-fest-limpia-tent" alt="Two women in white perform a limpia, an energetic cleanse, under a tent at the Holistic Health Festival.">
+    <Fragment slot="title">Behavioral Health: <span>Holistic Healing</span></Fragment>
+    <p>Comprehensive behavioral health services are available to support everyone. With a focus on bilingual care (Spanish and English), services include individual, couple, family, and group therapy, as well as safe spaces for healing and connection.</p>
+    <p>Care is accessible to individuals who are uninsured, covered by Medicaid, Medicare, CHP+, Victim’s Compensation, or self-pay on a sliding scale.</p>
+    <div class="acts"><small>Call to schedule an intake appointment</small><a class="big" href={tel(site.tel)}><Icon name="phone" />{site.phone}</a><a href="#support-groups">Free support groups <Icon name="down" /></a></div>
+  </PageHead>
+
+  <section aria-labelledby="care">
+    <Print id="care" title="The Goal: Collective Healing" text="When a community heals, everyone thrives." />
+    <div class="wrap rows">
+      <p class="intro">Healing is not an individual journey, it is a shared experience rooted in culture, connection, and collective care.</p>
+      <Row title="Therapy Services" id="therapy">
+        <p>Treatment services are available for youth (ages 11-18), adults, couples, and families. Care is accessible to individuals who are uninsured, covered by Medicaid, Medicare, CHP+, Victim’s Compensation, or self-pay on a sliding scale.</p>
+        <p>Clinicians operate from an anti-oppression and culturally responsive lens, ensuring that treatment is rooted in understanding and respect for diverse lived experiences. Specializing in trauma-informed care, the clinic provides treatment for:</p>
+        <ul><li>Trauma and Stressor-Related Disorders</li><li>Depressive Disorders</li><li>Anxiety Disorders</li><li>Obsessive-Compulsive and Related Disorders</li><li>Substance-Related and Addictive Disorders</li></ul>
+        <p>Each individual’s healing journey begins with a formal assessment in the initial session, followed by the collaborative development of a personalized treatment plan. The length of treatment is determined by individual therapeutic needs, ensuring care is both effective and client-centered.</p>
+        <Fragment slot="acts"><p>{INTAKE}</p><a href={tel(site.tel)}><Icon name="phone" />{site.phone}</a></Fragment>
+      </Row>
+      <Row title="Substance Misuse Treatment and Prevention" id="substance">
+        <p>Level I Outpatient treatment services support individuals struggling with substance misuse through a comprehensive, bilingual approach. Services include individual and group counseling, tailored to promote recovery and long-term well-being.</p>
+        <p>To strengthen treatment outcomes, specialized groups are available, including:</p>
+        <ul><li>Relapse Prevention Groups: Providing strategies and support to maintain recovery.</li><li>Dialectical Behavioral Therapy (DBT) Groups: Teaching skills for emotional regulation, distress tolerance, and mindfulness.</li></ul>
+        <p>Additionally, prevention groups are facilitated at high schools across the Denver metropolitan area, offering early intervention and education to support youth in making informed decisions about substance use.</p>
+        <Fragment slot="acts"><p>{INTAKE}</p><a href={tel(site.tel)}><Icon name="phone" />{site.phone}</a></Fragment>
+      </Row>
+      <Row title="Level I & II Education and Therapy" id="dui">
+        <p>Level I & II Education and Therapy services are available for individuals charged with a DWAI/DUI and in need of treatment services. The program uses The Change Companies’ curricula to meet OBH state requirements while providing effective, client-centered treatment.</p>
+        <p>Services are offered for Track A, B, C, & D, and include evening group sessions to accommodate clients' schedules. All groups are bilingual (English and Spanish) to ensure accessibility and inclusivity for all participants.</p>
+        <Fragment slot="acts"><p>{INTAKE}</p><a href={tel(site.tel)}><Icon name="phone" />{site.phone}</a></Fragment>
+      </Row>
+      <Row title="Support Groups" id="support-groups">
+        <p>Open Community Groups provide a safe space to connect with others who understand your path, share experiences, and find strength in community. Whether you're seeking support for mental health, substance misuse, or other challenges, you're not alone in this journey.</p>
+        <ul>{groups.groups.map((g) => <li><strong>{g.name}</strong> ({g.city}, CO): {g.when}, {g.where}</li>)}</ul>
+        <p>Additionally, the peer team organizes a monthly social outing, an opportunity to enjoy sober, social experiences around Denver with family and friends.</p>
+        <p>Call to register for the next social outing. {groups.note}</p>
+        <Fragment slot="acts"><a href="/events/">Community Calendar <Icon name="right" /></a><a href={tel(site.tel)}><Icon name="phone" />{site.phone}</a></Fragment>
+      </Row>
+      <Row title="Holistic Health Nights" id="holistic">
+        <p>Holistic Health Nights offer a unique opportunity for community members in Denver and Pueblo to come together and explore healing practices that nurture the mind, body, and spirit. These bi-weekly gatherings provide a safe, supportive space where individuals can engage in traditional and alternative healing methods such as:</p>
+        <ul><li>Energetic Cleanses (Limpias and Reiki)</li><li>Art as a Healing Practice</li><li>Acudetox (Ear Acupuncture)</li></ul>
+        <p>An annual holistic health festival brings the community together for a celebration of healing and wellness.</p>
+        <Fragment slot="acts"><a href="/events/">Community Calendar <Icon name="right" /></a><a href={site.newsletter}>Subscribe to the newsletter <Icon name="out" /></a></Fragment>
+      </Row>
+      <Break photo="dia-ofrenda-table" alt="An ofrenda for Día de los Muertos: marigolds, pan de muerto, fruit, and candles on a bright table." />
+      <Row title="Culturally Engaged Programming" id="culture">
+        <dl class="plain-dl">
+          <dt>Jóven Noble</dt><dd>Guides young men to heal, lead, and grow with cultural pride.</dd>
+          <dt>Girasol</dt><dd>Empowers young women through culture, confidence, and community.</dd>
+          <dt>Youth on a Mission</dt><dd>Builds youth leadership through public speaking and advocacy.</dd>
+          <dt>Raising Children with P.R.I.D.E.</dt><dd>Supports young fathers to raise children with love and purpose.</dd>
+          <dt>Cara y Corazón</dt><dd>Strengthens families through culture, healing, and connection.</dd>
+          <dt>Familia Adelante</dt><dd>Helps families overcome challenges and grow stronger together.</dd>
+        </dl>
+        <Fragment slot="acts"><a href="https://nationalcompadresnetwork.org">Curriculum from National Compadres Network <Icon name="out" /></a><a href="/for-youth/">Learn more about youth initiatives <Icon name="right" /></a></Fragment>
+      </Row>
+      <Row title="Colorado Crisis Services" id="crisis">
+        <p>If you're experiencing a mental health crisis, immediate help is available:</p>
+        <ul><li>Call Colorado Crisis Services at <a href={tel(site.crisis.lineTel)}>{site.crisis.line}</a></li><li>{site.crisis.text}</li></ul>
+        <p>Support is just a call or text away.</p>
+        <Fragment slot="acts"><a href={tel(site.crisis.lineTel)}><Icon name="phone" />{site.crisis.line}</a><a href={site.crisis.site}>coloradocrisisservices.org <Icon name="out" /></a></Fragment>
+      </Row>
+      <Crisis />
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="interns">
+    <div class="grid">
+      <div class="split-text">
+        <h2 id="interns">Internship Opportunities</h2>
+        <p>The Behavioral Health Internship Program offers hands-on clinical experience for students pursuing a career in behavioral health. Both the Graduate Program Internship Track and the Undergraduate Internship/Graduate Practicum Track provide expert supervision, training, and opportunities to engage in social justice-driven work.</p>
+        <a class="go" href="/internships/">Learn more about internships <Icon name="right" /></a>
+      </div>
+      <blockquote class="split-side">
+        <p>“The staff is a whole-hearted, devoted team that authentically cares for and is passionate about working with diverse, vulnerable populations, social justice, and human dignity. My supervisor surpassed my expectations, created a learning environment that helped me develop my professional identity and values, and was always available to help interns navigate the ups and downs of the profession.”</p>
+        <p>MA Candidate, Regis University 2020-2021</p>
+      </blockquote>
+    </div>
+  </section>
+  <Support />
+</Base>

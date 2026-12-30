@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import locations from '../content/locations.json';
+import { site, tel, map } from '../lib/site';
+---
+<Base title="Contact us" description="Call 303.458.5851 or email info@serviciosdelaraza.org. Offices in Denver, Commerce City, Adams County, and Pueblo." section="about">
+  <PageHead crumb={['Who we are', '/about/']} photo="building-holiday-crowd" alt="The main office at 3131 W. 14th Ave, a red-orange wall with the round Servicios seal painted large, during a holiday event.">
+    <Fragment slot="title">Contact us</Fragment>
+    <p>Have a question or feedback for Servicios de La Raza?</p>
+    <div class="acts"><small>For immediate assistance, call</small><a class="big" href={tel(site.tel)}><Icon name="phone" />{site.phone}</a><a href={`mailto:${site.email}`}><Icon name="mail" />{site.email.split('@')[0]}@<wbr>{site.email.split('@')[1]}</a></div>
+  </PageHead>
+
+  <section class="wrap section places" id="places" aria-labelledby="places-title">
+    <h2 id="places-title">Locations</h2>
+    <p class="section-lead">Visit us at one of our Denver, Commerce City, Adams County, or Pueblo offices.</p>
+    {locations.map((l) => (
+      <div class="row grid">
+        <h3>{l.name}</h3>
+        <div class="row-text">
+          <a class="go" href={map(`${l.street}, ${l.line2}`)}><Icon name="pin" />{l.street}, {l.line2}</a>
+          {l.here.length > 0 && <ul>{l.here.map((h) => <li>{h}</li>)}</ul>}
+        </div>
+        {l.phone ? <a href={tel(l.tel!)}><Icon name="phone" />{l.phone}</a> : <span></span>}
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap section" aria-labelledby="more">
+    <h2 id="more">For more specific questions and contact details, explore the options below:</h2>
+    <div class="three">
+      <div><h3>Email Us</h3><p>Reach us via email at <a href={`mailto:${site.email}`}>{site.email.split('@')[0]}@<wbr>{site.email.split('@')[1]}</a> for support or general inquiries.</p></div>
+      <div><h3>Social Media</h3><p>Connect with us on social media platforms:</p><ul class="plain">{site.social.map(([n, u]) => <li><a href={u}>{n}</a></li>)}</ul></div>
+      <div><h3>Community Support</h3><p>Interested in our programs or services? Visit our <a href="/what-we-do/">programs page</a> for more information on community resources.</p><p>For media inquiries, press releases, or interview requests, please contact: James Gillespie at <a href="mailto:jamesg@serviciosdelaraza.org">jamesg@<wbr>serviciosdelaraza.org</a></p><p>Alternatively, access our latest press releases and media coverage <a href="/reportsnews/">here</a>.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="news">
+    <h2 id="news">Sign up now and be part of the change!</h2>
+    <p>Receive the latest news, events, and more delivered directly to your inbox.</p>
+    <a class="go" href={site.newsletter}>Subscribe to monthly newsletter <Icon name="out" /></a>
+  </section>
+</Base>

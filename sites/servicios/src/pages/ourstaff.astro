@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Person from '../components/Person.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+import people from '../content/people.json';
+const [admin, programs] = people.staff;
+---
+<Base title="Our Team" description="The administration and program directors of Servicios de La Raza." section="about">
+  <PageHead crumb={['Who we are', '/about/']}>
+    <Fragment slot="title">Our Team</Fragment>
+    <div class="acts"><a href="#administration">Administration <Icon name="down" /></a><a href="#programs">Program directors <Icon name="down" /></a><a href="/board-of-directors/">Board of Directors <Icon name="right" /></a></div>
+  </PageHead>
+  <section class="wrap section" id="administration" aria-labelledby="administration-h">
+    <h2 id="administration-h">Administration</h2>
+    <div class="people">{admin.people.map((p) => <Person name={p.name} photo={p.photo} />)}</div>
+  </section>
+  <section class="wrap section" id="programs" aria-labelledby="programs-h">
+    <h2 id="programs-h">Program directors</h2>
+    <div class="people">{programs.people.map((p) => <Person name={p.area} role={p.role} photo={p.photo} />)}</div>
+  </section>
+  <Support volunteer photo="elder-cowboy-hat-portrait" alt="An older man in a white cowboy hat and a grey hooded jacket smiles into the sun." />
+</Base>

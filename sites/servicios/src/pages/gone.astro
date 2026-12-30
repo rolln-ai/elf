@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { site, tel } from '../lib/site';
+---
+<Base title="This page was retired" description="This old page from serviciosdelaraza.org was retired when the site was rebuilt." noindex>
+  <PageHead>
+    <Fragment slot="title">This page was retired.</Fragment>
+    <p>It was an old page that has no replacement on the new site.</p>
+    <div class="acts"><a class="big" href="/what-we-do/">Find a service <Icon name="right" /></a><a href={tel(site.tel)}><Icon name="phone" />{site.phone}</a><a href="/">Home</a></div>
+  </PageHead>
+</Base>

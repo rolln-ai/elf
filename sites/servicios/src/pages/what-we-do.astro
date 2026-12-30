@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Print from '../components/Print.astro';
+import Crisis from '../components/Crisis.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+import Break from '../components/Break.astro';
+import directory from '../content/directory.json';
+import groups from '../content/groups.json';
+import { map, site, tel } from '../lib/site';
+
+const PAGES: [string, string, string][] = [
+  ['Essential Services', '/essentials/', 'A network of essential services is here to support you in times of need. Food, clothing, and distribution events provide individuals and families with immediate relief, ensuring everyone has access to the basics needed to thrive.'],
+  ['Health Resources', '/health-services/', 'Health is essential to well-being. Behavioral health support, sexual health services, healthcare access, and STAR, a community-led crisis response program, provide the care needed for stability and recovery.'],
+  ['Economic Development', '/economic-development/', 'Economic development services focus on workforce development, job readiness, financial literacy, digital literacy, and certifications.'],
+  ['Victim Support', '/victim-support/', 'Victim services provide critical support for individuals affected by crime. With access to counseling, legal assistance, and advocacy, these services help survivors heal and navigate the path to safety and justice.'],
+  ['Re-Entry Services', '/re-entry-program/', 'Re-entry services provide vital support for individuals returning to their communities after incarceration. With access to resources for employment, housing, and personal development, these services help create pathways to stability and a successful reintegration into society.'],
+  ['Youth Initiatives', '/for-youth/', 'Programs for youth focus on fostering leadership, personal development, and community engagement.'],
+];
+const phoneFor = (k?: string) => (k === 'crisis' ? [site.crisisLine, site.crisisTel] : k === 'main' ? [site.phone, site.tel] : null);
+const linkFor = (href: string) => (href === 'youthForm' ? site.youthForm : href);
+---
+<Base title="Get help: our network of services" description="Food, clothing, counseling, support groups, health coverage, HIV and STI testing, victim support, re-entry, jobs, and youth programs in Denver and Pueblo." section="help">
+  <PageHead photo="staff-yellow-shirts-building" alt="About forty-five Servicios staff in matching yellow shirts outside the office under the sign Servicios de La Raza, Services for the People." pos="50% 60%">
+    <Fragment slot="title">Network of Services</Fragment>
+    <p>Servicios de La Raza welcomes anyone in need of support.</p>
+    <p>Most services are free- or available at a low cost. Appointments can be scheduled by calling or visiting in person during business hours. Some programs also offer walk-in services and support.</p>
+    <div class="acts"><a class="big" href={tel(site.tel)}><Icon name="phone" />{site.phone}</a><a href="#directory">Find a service <Icon name="down" /></a><a href="/events/">Community Calendar <Icon name="right" /></a></div>
+  </PageHead>
+
+  <section aria-labelledby="directory">
+    <Print id="directory" title="Get help" link={['Locations', '/contact-us/#places']} />
+    <div class="wrap rows">
+      {directory.map((d) => {
+        const ph = phoneFor(d.phone);
+        return (
+          <section class="row grid" id={d.id} aria-labelledby={`${d.id}-h`}>
+            <h3 id={`${d.id}-h`}><a href={d.page}>{d.name}</a></h3>
+            <div class="row-text">
+              {d.text.map((t) => <p>{t}</p>)}
+              {d.es && <p lang="es">{d.es}</p>}
+              {d.groups && <ul>{groups.groups.map((g) => <li><strong>{g.name}</strong> ({g.city}): {g.when}, {g.where}</li>)}</ul>}
+              {d.where && <ul>{d.where.map((w) => <li>{w}</li>)}</ul>}
+            </div>
+            <div class="row-acts">
+              {d.lead && <p>{d.lead}</p>}
+              {ph && <a href={tel(ph[1])}><Icon name="phone" />{ph[0]}</a>}
+              {d.directions && d.directions.map(([label, address]) => <a href={map(address)}><Icon name="pin" />{label}</a>)}
+              {d.link && <a href={linkFor(d.link[1])}>{d.link[0]} {linkFor(d.link[1]).startsWith('http') ? <Icon name="out" /> : <Icon name="right" />}</a>}
+            </div>
+          </section>
+        );
+      })}
+      <Crisis />
+      <Break photo="mural-truck-open" alt="A man in a maroon shirt and gloves stands in the open back of the yellow mural truck, beside a stack of pillows." />
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="areas">
+    <h2 id="areas">Program areas</h2>
+    {PAGES.map(([name, href, text]) => (
+      <div class="row grid">
+        <h3><a href={href}>{name}</a></h3>
+        <p>{text}</p>
+        <a class="go" href={href}>Go to {name} <Icon name="right" /></a>
+      </div>
+    ))}
+  </section>
+  <Support photo="mother-and-kids-sitting" alt="A mother and four children in winter coats sit close together outdoors, smiling at the camera." />
+</Base>

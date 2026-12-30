@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Print from '../components/Print.astro';
+import Row from '../components/Row.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+const FORM = 'https://forms.gle/UEG3qNz1AF3SF9JP6';
+---
+<Base title="Sexual Health: Care without Stigma" description="Free, confidential walk-in HIV & STI testing in Denver (Wednesdays, 1 to 5 PM) and Pueblo (Mondays, 1 to 5 PM), plus connections to PrEP and PEP providers." section="help">
+  <PageHead crumb={['Health services', '/health-services/']}>
+    <Fragment slot="title">Sexual Health: <span>Care without Stigma</span></Fragment>
+    <p>Comprehensive care centered on prevention, testing, and support, offering free HIV & STI testing, support groups, and community opportunities to learn about sexual health in a positive, judgment-free space.</p>
+    <div class="acts"><small>Walk-in Testing Hours</small><span>Denver, Wednesdays, 1 to 5 PM, 200 S Sheridan Blvd</span><span>Pueblo, Mondays, 1 to 5 PM, 805 W 4th St</span><a href={FORM}>Get connected to services now <Icon name="out" /></a></div>
+  </PageHead>
+
+  <section aria-labelledby="care">
+    <Print id="care" title="Free, Confidential and Safe Care. Always" text="Testing is always quick, confidential, and free." />
+    <div class="wrap rows">
+      <p class="intro">Servicios creates an open and confidential environment where everyone can access the resources needed for a healthier life. These services empower individuals to prioritize their well-being and that of their partners.</p>
+      <Row title="HIV & STI Testing (Denver & Pueblo)" id="testing">
+        <p>Walk-in HIV & STI testing is available in a welcoming, judgment-free space. Services are open to everyone, with bilingual staff ready to provide support and information.</p>
+        <h3>Walk-in Testing Hours</h3>
+        <ul><li>Denver, Wednesdays, 1 to 5 PM, 200 S Sheridan Blvd, Denver, CO</li><li>Pueblo, Mondays, 1 to 5 PM, 805 W 4th St, Pueblo, CO</li></ul>
+        <Fragment slot="acts"><a href="/events/">Community Calendar <Icon name="right" /></a></Fragment>
+      </Row>
+      <Row title="HIV: Should I Get Tested?" id="hiv">
+        <p>HIV is a manageable health condition that if left untreated, can lead to AIDS and other serious health problems, therefore, early detection is key to staying healthy.</p>
+        <p>Testing is recommended for everyone, regardless of lifestyle or relationship status, as part of routine healthcare. Adults should get tested at least once, with more frequent testing for those who are sexually active, share injection equipment, or are pregnant.</p>
+        <p>HIV is transmitted through blood, semen, vaginal fluids, rectal fluids, and breast milk, but not through casual contact like hugging, sharing food, or using public spaces. Knowing one’s status is important to protect themselves and their partners. Testing is always quick, confidential, and free.</p>
+        <Fragment slot="acts"><a href="https://www.cdc.gov/hiv/index.html">Learn more about HIV <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="Syphilis: What to know" id="syphilis">
+        <p>Syphilis is a sexually transmitted infection (STI) that can cause serious health problems without treatment. Infection develops in stages:</p>
+        <dl class="plain-dl">
+          <dt>Primary syphilis</dt><dd>Classically presents as a single painless ulcer or chancre at the site of infection but can also present with multiple, atypical, or painful lesions.</dd>
+          <dt>Secondary syphilis</dt><dd>It can cause a skin rash, sores in the mouth or other moist areas, and swollen lymph nodes.</dd>
+          <dt>Tertiary syphilis</dt><dd>It may lead to heart problems, large sores on the body, nerve damage affecting movement, and mental health issues.</dd>
+          <dt>Congenital Syphilis</dt><dd>Congenital syphilis happens when a baby is born with syphilis because the infection was passed from the mother during pregnancy. It can cause serious health problems for the baby, like low birth weight, bone issues, organ damage, or even stillbirth if not treated early.</dd>
+        </dl>
+        <Fragment slot="acts"><a href="https://www.cdc.gov/std/treatment-guidelines/syphilis.htm">Learn more <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="HIV Care: PrEP & PEP" id="prep">
+        <p>HIV prevention and early intervention are key to staying healthy. Servicios de La Raza connects individuals with care and providers for PrEP and PEP, two highly effective options for reducing the risk of HIV.</p>
+        <p>PrEP (Pre-Exposure Prophylaxis) is a daily pill that helps prevent HIV for those at higher risk. It may be recommended for individuals who have had sex without consistent condom use, have a partner with HIV, have been diagnosed with an STD, or share injection equipment.</p>
+        <p>PEP (Post-Exposure Prophylaxis) is an emergency medication taken within 72 hours of potential HIV exposure to reduce the risk of infection. It is important to seek medical care immediately from a healthcare provider, emergency room, or urgent care clinic if exposure is suspected.</p>
+        <Fragment slot="acts"><a href={FORM}>Get connected to services now <Icon name="out" /></a><a href="https://www.cdc.gov/stophivtogether/hiv-prevention/prep.html">Learn about PrEP <Icon name="out" /></a><a href="https://www.cdc.gov/stophivtogether/hiv-prevention/pep.html">Learn about PEP <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="HIV Medication & Support Assistance" id="sdap">
+        <p>The State Drug Assistance Program (SDAP) provides vital support for people living with HIV (PLWH) who need help managing medications, medical bills, and insurance enrollment.</p>
+        <Fragment slot="acts"><a href="/healthcare-access/#sdap">Healthcare Access <Icon name="right" /></a></Fragment>
+      </Row>
+    </div>
+  </section>
+  <Support line="Every contribution helps continue our work and ensures people have access to opportunities to thrive" />
+</Base>

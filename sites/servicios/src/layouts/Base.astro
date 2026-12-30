@@ -1,0 +1,123 @@
+---
+import fs from 'node:fs';
+import Icons from '../components/Icons.astro';
+import Icon from '../components/Icon.astro';
+import locations from '../content/locations.json';
+import { demo, indexable, official, origin, site, tel } from '../lib/site';
+import { MENU } from '../lib/nav';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  /** Share picture, 1200 by 630, under /og/. */
+  image?: string;
+  imageAlt?: string;
+  /** Which header link this page sits under. */
+  section?: 'help' | 'about' | 'involved';
+  /** Path of the matching page on the Spanish site, if there is one. */
+  es?: string;
+  /** The phone number in the header: the main line, or the 24/7 crisis line on Victim Support. */
+  call?: 'main' | 'crisis';
+}
+const path = Astro.url.pathname;
+// Each page shares its own card from scripts/og.mjs when there is one, and the home card otherwise.
+const ogKey = path.replace(/^\/|\/$/g, '').replace(/\//g, '-');
+const own = ogKey && fs.existsSync(`public/og/${ogKey}.jpg`);
+const { title, description, noindex = false, section, call = 'main', es = '/es/', image = own ? `/og/${ogKey}.jpg` : '/og/home.jpg', imageAlt = own ? `${title}, Servicios de La Raza, Denver and Pueblo, Colorado.` : 'The yellow Servicios de La Raza food truck, painted with two portraits, marigolds, and the words Comida es vida.' } = Astro.props;
+const full = title.includes('Servicios de La Raza') ? title : `${title} | Servicios de La Raza`;
+
+
+const ld = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'NGO', name: site.name, url: origin + '/', logo: origin + '/images/seal.png',
+  telephone: `+1-${site.phone.replace(/\./g, '-')}`, email: site.email, foundingDate: '1972', sameAs: site.social.map(([, href]) => href),
+  location: locations.map((l) => ({ '@type': 'Place', name: `${site.name}, ${l.name}`, address: { '@type': 'PostalAddress', streetAddress: l.street, addressLocality: l.line2.split(',')[0], addressRegion: 'CO', postalCode: l.line2.slice(-5), addressCountry: 'US' }, ...(l.phone ? { telephone: `+1-${l.phone.replace(/\./g, '-')}` } : {}) })),
+}).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {(!indexable || noindex) && <meta name="robots" content="noindex, nofollow">}
+  <title>{full}</title>
+  <meta name="description" content={description}>
+  {!noindex && <link rel="canonical" href={`${origin}${path}`}>}
+  <meta name="theme-color" content="#ffc62c">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Servicios de La Raza">
+  <meta property="og:title" content={full}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={`${origin}${path}`}>
+  <meta property="og:image" content={origin + image}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={imageAlt}>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
+  <slot name="head" />
+  <script is:inline src="/js/site.js" defer></script>
+  {path === '/' && <script is:inline type="application/ld+json" set:html={ld} />}
+</head>
+<body id="top">
+  <Icons />
+  <a class="skip" href="#main">Skip to main content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a href="/" class="brand" aria-label="Servicios de La Raza home" aria-current={path === '/' ? 'page' : undefined}>
+        <img src="/images/seal-160.webp" width="160" height="157" alt="">
+        <span>Servicios<br>de La Raza</span>
+      </a>
+      {call === 'crisis' ? <a href={tel(site.crisisTel)} class="call"><Icon name="phone" />{site.crisisLine}</a> : <a href={tel(site.tel)} class="call"><Icon name="phone" />{site.phone}</a>}
+      <a href={es} lang="es"><Icon name="globe" />Español</a>
+      <a href="/what-we-do/" aria-current={path === '/what-we-do/' ? 'page' : section === 'help' ? 'true' : undefined}>Get help <Icon name="right" /></a>
+      <a href="/get-involved/" aria-current={path === '/get-involved/' ? 'page' : section === 'involved' ? 'true' : undefined}>Volunteer <Icon name="right" /></a>
+      <a class="button" href={site.donate}><Icon name="heart" />Donate</a>
+      <details>
+        <summary aria-label="Site menu"><Icon name="menu" /></summary>
+        <div class="links">
+          {MENU.map(([head, links]) => (
+            <div>
+              <h2>{head}</h2>
+              {links.map(([text, href]) => <a href={href} aria-current={href === path ? 'page' : undefined}>{text}{href.startsWith('http') && <Icon name="out" />}</a>)}
+            </div>
+          ))}
+        </div>
+      </details>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1"><slot /></main>
+  <footer>
+    <div class="wrap grid">
+      <div class="foot-places">
+        <h2>Contact us</h2>
+        {locations.map((l) => (
+          <p><strong>{l.name === 'Main office' ? 'Main office, Denver' : l.name}</strong><br>{l.street}, {l.line2}{l.phone && <><br><a href={tel(l.tel!)}>{l.phone}</a></>}</p>
+        ))}
+        <p><strong>Email</strong><br><a href={`mailto:${site.email}`}>{site.email.split('@')[0]}@<wbr>{site.email.split('@')[1]}</a></p>
+      </div>
+      <div class="foot-nav">
+        {MENU.map(([head, links]) => (
+          <nav aria-label={head}>
+            <h2>{head}</h2>
+            <ul role="list">{links.map(([text, href]) => <li><a href={href}>{text}</a></li>)}</ul>
+          </nav>
+        ))}
+      </div>
+      <div class="foot-note">
+        <div class="acts">
+          {site.social.map(([name, href]) => <a href={href}>{name}</a>)}
+          <a href={site.newsletter}>Subscribe to monthly newsletter</a>
+        </div>
+        <p>Servicios de La Raza is a nonprofit 501c3 organization, and donations are tax-deductible. View the USDA Foods Non-Discrimination Statement <a href={site.usdaStatement}>here</a>. <a href="/privacy-policy/">Privacy Policy</a>. Photos: Servicios de La Raza.</p>
+        {!indexable && <p>This is a volunteer-built rebuild of Servicios de La Raza’s website, not their official site (<a href={official + '/'}>serviciosdelaraza.org</a>). The code is open source on <a href={demo.repo}>GitHub</a>, and I’m happy to help refine it at <a href={`mailto:${demo.email}`}>{demo.email}</a>. <a href={demo.hub}>See the other Colorado Front Range nonprofit sites in this series.</a></p>}
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

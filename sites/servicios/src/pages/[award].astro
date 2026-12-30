@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+import gala from '../content/gala.json';
+import { person } from '../lib/site';
+export function getStaticPaths() {
+  return gala.awards.map((a) => ({ params: { award: a.slug }, props: { a } }));
+}
+const { a } = Astro.props;
+const p = person(a.photo);
+const others = gala.awards.filter((o) => o.slug !== a.slug);
+---
+<Base title={`${a.award}: ${a.name}`} description={(`${a.name}, ${a.award}, 2025 Raíces Latinas Gala. ${a.short}`.length > 160 ? `${a.name}, ${a.award}, 2025 Raíces Latinas Gala.` : `${a.name}, ${a.award}, 2025 Raíces Latinas Gala. ${a.short}`)} section="involved">
+  <PageHead crumb={['2025 Raíces Latinas Gala', '/gala2025/']}>
+    <Fragment slot="title">{a.award}</Fragment>
+    <p>{a.what}</p>
+  </PageHead>
+  <section class="wrap section" aria-labelledby="honoree">
+    <div class="grid">
+      <div class="split-text">
+        <h2 id="honoree">{a.name}</h2>
+        <p class="meta">{a.short}</p>
+        {a.bio.map((b) => <p>{b}</p>)}
+        <a class="go" href={gala.youtube}>YouTube channel <Icon name="out" /></a>
+      </div>
+      <figure class="split-side people">
+        <div class="frame small"><img src={p.src} srcset={p.srcset} sizes="(max-width: 750px) 100vw, 30vw" width="640" height="800" alt="" decoding="async" /></div>
+      </figure>
+    </div>
+  </section>
+  <section class="wrap section" aria-labelledby="more">
+    <h2 id="more">2025 Honorees</h2>
+    <ul class="plain">{others.map((o) => <li><a href={`/${o.slug}/`}>{o.name}</a>, {o.award}</li>)}</ul>
+  </section>
+  <Support photo="dia-danzantes-skulls" alt="Aztec dancers in skull masks and tall feathered headdresses at Día de los Muertos." />
+</Base>

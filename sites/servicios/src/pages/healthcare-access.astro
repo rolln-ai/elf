@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Print from '../components/Print.astro';
+import Row from '../components/Row.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+import { site, tel } from '../lib/site';
+---
+<Base title="Healthcare Access" description="Help enrolling in Medicaid (Health First Colorado), CHP+, Connect for Health Colorado, SNAP, and SSI/SSDI, in English and Spanish. Call 303.458.5851." section="help">
+  <PageHead crumb={['Health services', '/health-services/']} photo="staff-hands-box-smiling" alt="A smiling Servicios staff member in a grey sweatshirt carries a box past a line of neighbors.">
+    <Fragment slot="title">Healthcare Access</Fragment>
+    <p>Healthcare is a fundamental human right, not a privilege. At Servicios de La Raza, we advocate for fair access to healthcare services, ensuring that all individuals have the opportunity to take care of their health, prevent illnesses, and access necessary treatments.</p>
+    <div class="acts"><small>Guidance is available to navigate the enrollment process with ease. Please call to get connected.</small><a class="big" href={tel(site.tel)}><Icon name="phone" />{site.phone}</a></div>
+  </PageHead>
+
+  <div>
+    <Print id="enroll" title="Enrollment Assistance" text="Access to healthcare and nutritious food is fundamental." />
+    <div class="wrap rows">
+      <p class="intro">However, barriers still exist, including affordability, life events, and lack of awareness about enrollment. Services are provided to promote health insurance enrollment, healthcare access, and prevention across Colorado. Services are available in both English and Spanish, welcoming everyone in need.</p>
+      <Row title="Enrollment Assistance" id="enrollment">
+        <p>Assistance is available for individuals and families to enroll in programs that provide vital coverage and benefits:</p>
+        <dl class="plain-dl">
+          <dt>Medicaid (Health First Colorado)</dt><dd>Quality healthcare at little to no cost</dd>
+          <dt>CHP+ (Child Health Plan Plus)</dt><dd>Affordable coverage for children and pregnant individuals</dd>
+          <dt>Connect for Health Colorado</dt><dd>Private insurance options tailored to different needs</dd>
+          <dt>SNAP (Supplemental Nutrition Assistance Program)</dt><dd>Monthly food benefits to support well-being</dd>
+          <dt>Supplemental Security Income / Social Security Disability Insurance (SSI/SSDI)</dt><dd>Intakes, screenings, referrals</dd>
+          <dt>Handicap Parking Placards</dt><dd>Application process assistance</dd>
+        </dl>
+        <Fragment slot="acts"><p>Guidance is available to navigate the enrollment process with ease. Please call to get connected.</p><a href={tel(site.tel)}><Icon name="phone" />{site.phone}</a><a href="https://assistancenetwork.findhelp.com/scheduler/search/80204?radius=25">Get connected to services now <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="Ventanilla de Salud" id="vds">
+        <p>The Ventanilla de Salud (VDS) is a health resource center located at the Mexican Consulate of Denver, providing preventive health services, education, counseling, referrals, and early illness detection, available to everyone, regardless of nationality or immigration status.</p>
+        <p>Servicios de La Raza works alongside the VDS team to promote physical and mental well-being, support healthcare management, and expand access to essential services.</p>
+        <ul><li>Free & confidential care</li><li>Open to all individuals and families</li><li>Insurance enrollment, metabolic screenings & more.</li></ul>
+        <Fragment slot="acts"><p>Ventanilla de Salud (VDS) is open Monday to Friday from 9 AM to 1 PM at 1873 S Bellaire St, Denver, CO 80222. Appointments are not required</p></Fragment>
+      </Row>
+      <Row title="HIV Medication & Support Assistance" id="sdap">
+        <p>The State Drug Assistance Program (SDAP) provides vital support for people living with HIV (PLWH) who need help managing medications, medical bills, and insurance enrollment. Our team ensures you have access to the care and coverage you deserve.</p>
+        <ul><li>Help with medication costs</li><li>Case management & medical bill assistance</li><li>Health insurance enrollment support</li></ul>
+        <Fragment slot="acts"><a href={tel(site.tel)}><Icon name="phone" />{site.phone}</a><a href="/sexual-health/">Learn about free HIV & STI Testing and other Sexual Health Resources <Icon name="right" /></a></Fragment>
+      </Row>
+    </div>
+  </div>
+  <Support />
+</Base>

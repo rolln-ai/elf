@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Print from '../components/Print.astro';
+import Row from '../components/Row.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+import { site, tel } from '../lib/site';
+const STAR = 'https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Public-Health-Environment/Community-Behavioral-Health/Behavioral-Health-Strategies/Support-Team-Assisted-Response-STAR-Program';
+const coalition = [
+  ['DASHR', null, "Serving Denver's unhoused individuals.", 'Conflict resolution, restorative justice, mediation, case management', 'English'],
+  ['GRASP', 'https://graspyouth.org', 'Serving all youth and adults', 'Youth violence reduction and supportive services', 'English and Spanish'],
+  ['Muslim Family Services', 'https://mfscolorado.org', 'Serving all individuals and families', 'Diverse Muslim population, immigrants, refugees, BIPOC', 'English and Arabic (multiple dialects)'],
+  ['Struggle of Love', 'https://www.struggleoflovefoundation.org', 'Serving all youth and adults', 'BIPOC communities', 'English'],
+  ['Face It', null, 'Serving all individuals and families', 'African-American population and English speaking POC', 'English'],
+];
+const needs = ['Basic Needs', 'Benefits Enrollment', 'Education Support', 'Employment Support', 'Family Support', 'Food Access', 'Harm Reduction Support', 'Housing/Shelter', 'Medical Support', 'Mental Health', 'Personal Documentation', 'Psychiatrist Connection', 'Safety Planning', 'Senior Support', 'Social Supportive Services', 'Substance Misuse Support', 'Survival Gear', 'Transportation Assistance', 'Utilities assistance', 'Victim Support', 'Other'];
+---
+<Base title="STAR Network: Community-led Crisis Response" description="STAR sends behavioral health clinicians and paramedics to mental health and substance use crises in Denver. Dispatched through 9-1-1 or 720-913-2000." section="help">
+  <PageHead crumb={['Health services', '/health-services/']} photo="community-meeting-mural" alt="A community meeting in a room with a large mural on the wall.">
+    <Fragment slot="title">STAR Network: <span>Community-led Crisis Response</span></Fragment>
+    <p>The Support Team Assisted Response (STAR) Program provides a compassionate, community-led alternative for mental health and substance use crises. Dispatched through Denver 9-1-1 or 720-913-2000, STAR teams, comprised of behavioral health clinicians and paramedics, offer immediate support, prioritizing safety, de-escalation, and resource connection without law enforcement involvement.</p>
+    <div class="acts"><a class="big" href="tel:7209132000"><Icon name="phone" />720-913-2000</a><a href={STAR}>Learn more <Icon name="out" /></a></div>
+  </PageHead>
+
+  <div>
+    <Print id="resources" title="Additional Resources for Mental health Crisis" text="Support is available 24/7/365, with interpretation services for non-English speakers." />
+    <div class="wrap rows">
+      <Row title="Additional Resources for Mental health Crisis" id="crisis">
+        <p><strong>{site.crisis.emergency}</strong></p>
+        <p>For confidential and immediate support with mental health, substance use, or emotional distress, contact Colorado Crisis Services:</p>
+        <ul><li>Call 1-844-493-TALK (8255)</li><li>Text "TALK" to 38255 to connect with a trained crisis counselor.</li></ul>
+        <p>For in-person crisis care, visit the Denver Walk-In Center, open 24/7/365 at: 4353 E. Colfax Avenue, Denver, CO 80220</p>
+        <Fragment slot="acts"><a href={tel(site.crisis.lineTel)}><Icon name="phone" />1-844-493-TALK (8255)</a><a href={site.crisis.site}>coloradocrisisservices.org <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="Community Partners" id="partners">
+        <dl class="plain-dl">
+          <dt><a href={`${STAR}/Support-Team-Assisted-Response-STAR-Advisory-Committee`}>STAR Community Advisory Committee</a></dt><dd>provides guidance and helps to raise awareness and understanding of the program within the community.</dd>
+          <dt>Servicios de la Raza</dt><dd>provides culturally responsive wrap-around services.</dd>
+          <dt><a href="https://www.wellpower.org/star-program/">WellPower</a></dt><dd>Denver's community behavioral health care provider, staffs mental health clinicians on board STAR vans.</dd>
+          <dt><a href="https://denverhealthparamedics.org/">Denver Health Paramedic Division</a></dt><dd>Denver's emergency medical services provider, staffs paramedics and EMTs on board STAR vans.</dd>
+          <dt><a href="https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Public-Safety/Emergency-Services/Emergency-9-1-1-Communications/About">Denver 911</a></dt><dd>dispatches appropriate response.</dd>
+        </dl>
+      </Row>
+      <Row title="Program Impact" id="impact">
+        <ul>
+          <li><strong>More Mental Health Support:</strong> Over 75% of STAR encounters involve mental health concerns, showing the program’s vital role in providing crisis care.</li>
+          <li><strong>Most Common Calls:</strong> Welfare checks make up the majority of STAR-eligible calls, followed by disturbances and substance use-related incidents.</li>
+          <li><strong>Proven Demand:</strong> In 2023, STAR teams alone responded to 1 in 5 eligible crisis calls, the highest rate since the program began, demonstrating growing trust in non-police crisis response.</li>
+        </ul>
+        <Fragment slot="acts"><a href="https://denvergov.org/files/assets/public/v/1/public-health-and-environment/documents/cbh/star/evaluating_alternative_crisis_response_in_denvers_support_team_assisted_response_program-interim_findings.pdf">See the full 2024 Program Evaluation <Icon name="out" /></a></Fragment>
+      </Row>
+      <Row title="Coalition Partners" id="coalition">
+        <dl class="coalition">
+          {coalition.map(([name, url, who, expertise, lang]) => (
+            <div><dt>{url ? <a href={url}>{name}</a> : name}</dt><dd>{who}</dd><dd>Expertise: {expertise}</dd><dd>Language: {lang}</dd></div>
+          ))}
+        </dl>
+      </Row>
+      <Row title="Compassion in Action. Care When You Need It Most" id="needs">
+        <ul class="two">{needs.map((n) => <li>{n}</li>)}</ul>
+        <Fragment slot="acts"><a href="/behavioral-health/">Explore Servicios' Behavioral Health Resources <Icon name="right" /></a></Fragment>
+      </Row>
+    </div>
+  </div>
+  <Support />
+</Base>

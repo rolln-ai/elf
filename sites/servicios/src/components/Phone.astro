@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+import { tel } from '../lib/site';
+interface Props { n: string; label?: string; big?: boolean }
+const { n, label, big } = Astro.props;
+---
+<a href={tel(n)} class:list={[{ big }]}><Icon name="phone" />{label ?? n}</a>

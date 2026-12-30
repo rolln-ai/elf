@@ -1,0 +1,10 @@
+---
+interface Props { title: string; id?: string; level?: 2 | 3 }
+const { title, id, level = 2 } = Astro.props;
+const H = level === 2 ? 'h2' : 'h3';
+---
+<section class="row grid" id={id} aria-labelledby={id ? `${id}-h` : undefined}>
+  <H id={id ? `${id}-h` : undefined}>{title}</H>
+  <div class="row-text"><slot /></div>
+  <div class="row-acts"><slot name="acts" /></div>
+</section>

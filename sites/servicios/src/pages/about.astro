@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Print from '../components/Print.astro';
+import Pic from '../components/Pic.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+import partners from '../content/partners.json';
+import { site } from '../lib/site';
+---
+<Base title="About Servicios: In service to community since 1972" description="Founded in 1972 by a dozen advocates for Denver’s Latino communities, Servicios de La Raza is a bilingual human services organization." section="about">
+  <PageHead crumb={['Who we are', '/about/']} photo="march-since-1972" alt="A crowd on the Colorado State Capitol steps behind a banner reading Serving Justice, Equity and Peace since 1972." pos="50% 40%">
+    <Fragment slot="title">In service to community <span>since 1972</span></Fragment>
+    <p>In 1972, a dozen advocates for Denver’s Latino communities came together to form Servicios de La Raza, created to ensure that people in need could access essential services in a way that is respectful of their background and experiences.</p>
+    <div class="acts"><a href="/ourstaff/">Our Team <Icon name="right" /></a><a href="/board-of-directors/">Board of Directors <Icon name="right" /></a><a href="/reportsnews/">Reports & News <Icon name="right" /></a></div>
+  </PageHead>
+
+  <Print title="Our Mission" text="To provide, and advocate for, culturally responsive, essential human services and opportunities." />
+
+  <section class="wrap section" aria-labelledby="vision">
+    <div class="grid">
+      <div class="split-text">
+        <h2 id="vision">Our Vision</h2>
+        <p class="lead-line">To build and cultivate a thriving Colorado Latino community in which all members have the opportunities, and the support systems to achieve equity, self-sufficiency, and self-determination to lead a healthy quality of life.</p>
+        <p>Servicios stands as a vital, bilingual human services organization committed to serving the Colorado community with culturally and linguistically responsive social services.</p>
+        <p>Rooted in the advocacy of the Chicano Movement, the organization remains committed to supporting <em>anyone</em> who seeks assistance, providing vital resources that empower individuals and strengthen communities.</p>
+      </div>
+      <figure class="split-side frame"><Pic name="dia-dancer-gazebo" alt="Día de los Muertos at night: a woman in a flowing orange dress, arms wide, under the painted ceiling of the La Raza Park kiosk." sizes="(max-width: 750px) 100vw, 40vw" /></figure>
+    </div>
+  </section>
+
+  <section class="wrap section" id="partners" aria-labelledby="partners-h">
+    <h2 id="partners-h">Our Partners</h2>
+    <ul class="tags partners">{partners.map((p) => <li>{p}</li>)}</ul>
+  </section>
+
+  <section class="wrap section" aria-labelledby="news">
+    <h2 id="news">Receive the latest news, events, and more delivered directly.</h2>
+    <a class="go" href={site.newsletter}>Subscribe to monthly newsletter <Icon name="out" /></a>
+  </section>
+  <Support photo="raza-park-gazebo-ofrendas" alt="The La Raza Park kiosk steps lined with candles, marigolds, papel picado, and framed photos for Día de los Muertos." />
+</Base>

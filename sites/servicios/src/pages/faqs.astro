@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+import faqs from '../content/faqs.json';
+import locations from '../content/locations.json';
+import { site } from '../lib/site';
+const slug = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+<Base title="Frequently Asked Questions (FAQ)" description="Who can use Servicios de La Raza, what services cost, how to make an appointment, where the offices are, and how to donate, volunteer, or get involved." section="about">
+  <PageHead crumb={['Who we are', '/about/']}>
+    <Fragment slot="title">Frequently Asked Questions (FAQ)</Fragment>
+    <div class="acts">{faqs.map((g) => <a href={`#${slug(g.group)}`}>{g.group} <Icon name="down" /></a>)}</div>
+  </PageHead>
+  {faqs.map((g) => (
+    <section class="wrap section" id={slug(g.group)} aria-labelledby={`${slug(g.group)}-h`}>
+      <h2 id={`${slug(g.group)}-h`}>{g.group}</h2>
+      <div class="faq">
+        {g.items.map((i) => (
+          <div>
+            <h3>{i.q}</h3>
+            {i.a.map((a) => <p>{a}</p>)}
+            {i.locations && <ul class="plain">{locations.map((l) => <li>{l.street}, {l.line2}</li>)}</ul>}
+            {i.links && i.links.map(([t, h]) => <a class="go" href={h}>{t} {h.startsWith('mailto:') ? <Icon name="mail" /> : <Icon name="right" />}</a>)}
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+  <section class="wrap section" aria-label="More questions">
+    <p>For further inquiries, email <a href={`mailto:${site.email}`}>{site.email.split('@')[0]}@<wbr>{site.email.split('@')[1]}</a> for assistance.</p>
+  </section>
+  <Support photo="food-bank-box-close" alt="A young woman holds a Food Bank of the Rockies box." />
+</Base>

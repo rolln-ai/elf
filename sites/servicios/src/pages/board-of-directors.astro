@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Person from '../components/Person.astro';
+import Icon from '../components/Icon.astro';
+import Support from '../components/Support.astro';
+import people from '../content/people.json';
+---
+<Base title="Board of Directors" description="The Board of Directors of Servicios de La Raza, and its bylaws." section="about">
+  <PageHead crumb={['Who we are', '/about/']}>
+    <Fragment slot="title">Board of Directors</Fragment>
+    <p>The Board of Directors of Servicios is composed of a diverse team of dedicated individuals, committed to empowering our communities and ensuring that every voice is heard and every need is met. This collective stands in solidarity, working to dismantle barriers and elevate the voices of those who have long been marginalized.</p>
+    <div class="acts"><a href={people.bylaws}>View Our Bylaws <Icon name="out" /></a><a href="/ourstaff/">Our Team <Icon name="right" /></a></div>
+  </PageHead>
+  <section class="wrap section" aria-label="Board members">
+    <div class="people">{people.board.map((p) => <Person name={p.name} photo={p.photo} />)}</div>
+  </section>
+  <Support photo="mother-two-daughters" alt="A mother in a blue hoodie hugs her two young daughters at a community event." />
+</Base>

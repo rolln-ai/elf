@@ -1,0 +1,339 @@
+/* Servicios de La Raza, "Five doors" concept.
+   One typeface (Piazzolla), four sizes plus one display size, one spacing scale,
+   and four colors: the seal's maroon, the building's red-orange, their gold, and a warm white. */
+
+@font-face {
+  font-family: "Piazzolla";
+  src: url("fonts/piazzolla-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Piazzolla";
+  src: url("fonts/piazzolla-italic-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --maroon: #931A1D;
+  --wall: #C2452F;
+  --gold: #FFC62C;
+  --paper: #FFF6E5;
+  --rule: rgb(255 246 229 / 0.3);
+
+  --t1: 1rem;
+  --t2: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
+  --t3: clamp(1.5rem, 1.33rem + 0.72vw, 1.875rem);
+  --t4: clamp(2rem, 1.5rem + 2.1vw, 3.25rem);
+  --display: clamp(2.5rem, 0.95rem + 6.2vw, 5.75rem);
+
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 1rem;
+  --s4: 1.5rem;
+  --s5: 2rem;
+  --s6: 3rem;
+  --s7: 4.5rem;
+  --s8: 7rem;
+
+  --pad: clamp(1.25rem, 4vw, 2.5rem);
+  --gap: clamp(1rem, 2.2vw, 1.5rem);
+  --top: 4.75rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--maroon);
+  color: var(--paper);
+  font-family: "Piazzolla", Georgia, "Times New Roman", serif;
+  font-size: var(--t2);
+  line-height: 1.45;
+  font-variant-numeric: lining-nums;
+  font-optical-sizing: auto;
+  overflow-x: clip;
+}
+img, picture { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, h4, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-thickness: 0.16em; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+
+.skip {
+  position: absolute; left: var(--s3); top: -6rem; z-index: 30;
+  padding: var(--s3) var(--s4); background: var(--gold); color: var(--maroon); font-weight: 700;
+}
+.skip:focus { top: var(--s3); }
+
+.wrap { width: min(100% - 2 * var(--pad), 75rem); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+
+h1, .num, .facade__num {
+  font-size: var(--display);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  word-spacing: 0.08em;
+}
+h2 { font-size: var(--t4); font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; }
+h3 { font-size: var(--t3); font-weight: 700; line-height: 1.15; }
+h4 { font-size: var(--t2); font-weight: 700; line-height: 1.3; }
+.es { font-style: italic; color: var(--gold); }
+.nb { white-space: nowrap; }
+
+section[id], article[id], .line[id], .row[id] { scroll-margin-top: calc(var(--top) + var(--s4)); }
+
+/* Buttons: one solid button per block. Gold is kept for Donate. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3rem; padding: var(--s2) var(--s4);
+  background: var(--paper); color: var(--maroon);
+  font-size: var(--t2); font-weight: 700; line-height: 1.2;
+  text-decoration: none; border-radius: 2px;
+}
+.btn:hover { background: #fff; }
+.btn--gold { background: var(--gold); }
+.btn--gold:hover { background: var(--paper); }
+.btn--maroon { background: var(--maroon); color: var(--paper); }
+.btn--maroon:hover { background: var(--wall); }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 20; background: var(--maroon); border-bottom: 1px solid var(--rule); }
+.top__in { display: flex; align-items: center; gap: var(--s3) var(--s4); min-height: var(--top); }
+.brand { display: inline-flex; align-items: center; gap: var(--s3); font-weight: 700; text-decoration: none; margin-right: auto; min-height: 2.75rem; }
+.seal { display: grid; place-items: center; flex: none; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--paper); }
+.seal img { width: 86%; height: auto; }
+.seal--lg { width: 8.5rem; height: 8.5rem; }
+.top__nav { display: flex; gap: var(--s4); }
+.top__nav a, .top__tel { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--t1); font-weight: 600; white-space: nowrap; }
+.top__tel { font-weight: 700; }
+.top__give { min-height: 2.75rem; font-size: var(--t1); }
+
+/* Title page */
+.title { display: flex; flex-direction: column; }
+.title__head { padding-block: var(--s5) var(--s4); }
+h1 { max-width: 14em; text-wrap: balance; }
+.title__es { margin-top: var(--s3); font-size: var(--t3); font-style: italic; color: var(--gold); line-height: 1.2; }
+.title__plate { width: 100%; height: clamp(11rem, 100svh - 35.5rem, 24rem); background: var(--wall); }
+.title__plate img { width: 100%; height: 100%; object-fit: cover; object-position: 28% 80%; }
+.title__contents { padding-block: var(--s4) var(--s5); align-items: start; row-gap: var(--s4); }
+.title__lede { grid-column: 1 / 8; max-width: 38em; }
+.acts { grid-column: 8 / 13; border-top: 1px solid var(--rule); }
+.acts li { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; column-gap: var(--s3); min-height: 3.5rem; padding-block: var(--s1); border-bottom: 1px solid var(--rule); }
+.acts a { display: inline-flex; align-items: center; justify-self: start; min-height: 2.75rem; font-weight: 600; }
+.acts .acts__name { font-weight: 700; color: var(--gold); }
+
+/* Get help: the directory */
+.help { padding-block: var(--s8) var(--s7); }
+.help__top { row-gap: var(--s4); }
+.help__top h2 { grid-column: 1 / 7; }
+.help__words { grid-column: 7 / 13; display: grid; gap: var(--s3); align-content: start; }
+.dir { margin-top: var(--s7); }
+.dir h3 { padding-bottom: var(--s3); border-bottom: 2px solid var(--gold); }
+.dir ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: var(--gap); }
+.dir a {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: baseline; column-gap: var(--s3);
+  min-height: 3.25rem; padding-block: var(--s2);
+  border-bottom: 1px solid var(--rule); text-decoration: none;
+}
+.dir__need { font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 0.09em; text-underline-offset: 0.2em; }
+.dir a:hover .dir__need { text-decoration-thickness: 0.16em; }
+.dir a:hover { background: rgb(255 246 229 / 0.07); }
+.dir__door { font-size: var(--t1); line-height: 1.4; }
+
+/* The phone lines */
+.line { margin-top: var(--s8); }
+.line__name { color: var(--gold); }
+.num { margin-top: var(--s2); }
+.num a { text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+.num a:hover { text-decoration-thickness: 0.1em; }
+.line__how { margin-top: var(--s4); max-width: 38em; }
+
+.rows { border-top: 1px solid var(--rule); }
+.row { padding-block: var(--s3); border-bottom: 1px solid var(--rule); }
+.row > p { margin-top: var(--s1); }
+.row a { font-weight: 600; display: inline-block; padding-block: 0.55rem; }
+.row__links { display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
+.rows--wide { margin-top: var(--s6); }
+.rows--wide .row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; padding-block: var(--s4); }
+.rows--wide h4 { grid-column: 1 / 4; font-size: var(--t3); }
+.rows--wide .row > p { grid-column: 4 / 10; margin-top: 0; }
+.rows--wide .row > .row__how { grid-column: 10 / 13; font-weight: 700; color: var(--gold); }
+
+/* Victim support: plain, on the wall color */
+.safe { background: var(--wall); padding-block: var(--s7); }
+.safe .line__name { color: var(--paper); }
+.safe a { text-decoration-color: var(--paper); }
+.safe__line { grid-column: 1 / 8; }
+.safe__words { grid-column: 8 / 13; display: grid; gap: var(--s3); align-content: start; }
+.safe__exit { margin-top: var(--s4); }
+.safe__exit a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: var(--s3); margin-right: var(--s2); background: var(--paper); color: var(--maroon); font-weight: 700; text-decoration: none; border-radius: 2px; }
+.safe__words a { font-weight: 700; white-space: nowrap; }
+
+/* Five doors */
+.places { padding-block: var(--s8) var(--s7); }
+.places__head { row-gap: var(--s3); align-items: end; padding-bottom: var(--s6); }
+.places__head h2 { grid-column: 1 / 7; }
+.places__head p { grid-column: 7 / 13; }
+.places__head a { font-weight: 700; white-space: nowrap; }
+
+.place { align-items: start; margin-top: var(--s7); }
+.place:first-of-type { margin-top: 0; }
+.facade {
+  grid-column: 1 / 7; position: relative;
+  display: grid; grid-template-columns: subgrid;
+  padding-top: var(--s5);
+}
+.facade::before {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 100vw;
+  background: var(--wall); z-index: -1;
+}
+.places { position: relative; z-index: 0; }
+.facade__num { grid-column: 1 / 6; color: var(--paper); margin-bottom: var(--s3); }
+.door { grid-column: 1 / 6; position: relative; overflow: clip; aspect-ratio: 4 / 5; background: var(--maroon); view-timeline: --door block; }
+.door img { width: 100%; height: 100%; object-fit: cover; }
+/* The door leaf: at rest it is open, seen almost edge-on, hinged on the right. */
+.door__leaf {
+  position: absolute; inset: 0; background: var(--gold);
+  transform-origin: 100% 50%; transform: scaleX(0.035);
+}
+.door__leaf::after {
+  content: ""; position: absolute; left: 7%; top: 53%;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--maroon);
+}
+
+.place__body { grid-column: 7 / 13; padding-top: var(--s5); display: grid; gap: var(--s4); align-content: start; }
+.place__body h3 { font-size: var(--t4); font-weight: 800; line-height: 1.05; }
+.place__addr a { font-weight: 600; display: inline-block; padding-block: 0.3rem; }
+.place__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
+.place__act a:not(.btn) { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+
+/* Since 1972 */
+.since { padding-bottom: var(--s8); }
+.since__plate { width: 100%; }
+.since__plate img { width: 100%; height: auto; }
+.since .grid { padding-top: var(--s7); row-gap: var(--s4); }
+.since h2 { grid-column: 1 / 6; }
+.since__words { grid-column: 7 / 13; display: grid; gap: var(--s3); }
+.since__words .es { font-size: var(--t3); line-height: 1.25; margin-top: var(--s3); }
+.since__more { display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
+.since__more a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+
+/* Volunteer and Donate */
+.ask { padding-block: var(--s7); border-top: 1px solid var(--rule); }
+.ask .grid { row-gap: var(--s4); }
+.ask__head { grid-column: 1 / 6; display: grid; gap: var(--s4); align-content: start; justify-items: start; }
+.ask__words { grid-column: 7 / 13; display: grid; gap: var(--s3); align-content: start; }
+.ask__words a { font-weight: 600; display: inline-block; padding-block: 0.55rem; }
+.ask--gold { background: var(--gold); color: var(--maroon); border-top: 0; }
+.ask--gold .es { color: var(--maroon); font-weight: 400; margin-left: var(--s2); }
+.ask--gold :focus-visible { outline-color: var(--maroon); }
+.tent img { width: 100%; height: auto; }
+
+/* Footer */
+.foot { padding-block: var(--s7) var(--s6); font-size: var(--t1); }
+.foot .grid { row-gap: var(--s5); align-items: start; }
+.foot__brand { grid-column: 1 / 4; }
+.foot__reach { grid-column: 4 / 9; display: grid; gap: var(--s2); font-size: var(--t2); }
+.foot__links { grid-column: 9 / 13; }
+.foot a { display: inline-block; padding-block: 0.55rem; font-weight: 600; }
+.foot__note { grid-column: 1 / 13; padding-top: var(--s4); border-top: 1px solid var(--rule); }
+.foot__note a { font-weight: 400; }
+
+/* Tablet: the header takes two rows, and the title page stacks its contents. */
+@media (max-width: 1040px) {
+  :root { --top: 6.5rem; }
+  .top__in { flex-wrap: wrap; row-gap: 0; padding-top: var(--s2); }
+  .top__nav { order: 4; flex: 0 0 100%; justify-content: space-between; gap: var(--s3); border-top: 1px solid var(--rule); margin-top: var(--s2); }
+  .seal { width: 2.75rem; height: 2.75rem; }
+  .seal--lg { width: 7rem; height: 7rem; }
+  .title__plate { height: clamp(11rem, 100svh - 39.5rem, 22rem); }
+  .title__lede, .acts { grid-column: 1 / 13; }
+  .help__top h2, .help__words { grid-column: 1 / 13; }
+  .dir { margin-top: var(--s6); }
+  .dir ul { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+  .rows--wide h4 { grid-column: 1 / 5; }
+  .rows--wide .row > p { grid-column: 5 / 13; }
+  .rows--wide .row > .row__how { grid-column: 5 / 13; margin-top: var(--s2); }
+  .safe__line, .safe__words { grid-column: 1 / 13; }
+  .safe__words { margin-top: var(--s5); max-width: 38em; }
+  .places__head h2, .places__head p { grid-column: 1 / 13; }
+  .since h2, .since__words, .ask__head, .ask__words { grid-column: 1 / 13; }
+  .foot__brand { grid-column: 1 / 4; }
+  .foot__reach { grid-column: 4 / 13; }
+  .foot__links { grid-column: 4 / 13; display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
+}
+
+/* Phone: the photo comes first, and each door sits above its own details. */
+@media (max-width: 699px) {
+  :root { --top: 6.25rem; }
+  .brand__name { display: none; }
+  .title__plate { order: -1; height: clamp(9.5rem, 100svh - 41.5rem, 14rem); }
+  .title__plate img { object-position: 45% 60%; }
+  .title__head { padding-block: var(--s4) var(--s3); }
+  .title__es { margin-top: var(--s2); font-size: var(--t2); }
+  .title__contents { padding-block: 0 var(--s5); row-gap: var(--s3); }
+  .acts li { grid-template-columns: 5.75rem 1fr; min-height: 3.25rem; }
+  .help { padding-block: var(--s7) var(--s6); }
+  .dir a { grid-template-columns: 1fr; row-gap: 0; }
+  .line { margin-top: var(--s7); }
+  .rows--wide h4, .rows--wide .row > p, .rows--wide .row > .row__how { grid-column: 1 / 13; }
+  .rows--wide .row > p { margin-top: var(--s2); }
+  .places { padding-block: var(--s7) var(--s6); }
+  .facade, .place__body { grid-column: 1 / 13; }
+  .facade { padding-top: var(--s4); }
+  .facade::before { left: calc(-1 * var(--pad)); right: calc(-1 * var(--pad)); width: auto; }
+  .facade__num, .door { grid-column: 1 / 13; }
+  .place__body { padding-top: var(--s4); }
+  .foot__brand, .foot__reach, .foot__links { grid-column: 1 / 13; }
+}
+
+/* Short desktop screens: keep the whole title page in view. */
+@media (min-width: 1041px) and (max-height: 800px) {
+  h1 { font-size: clamp(3rem, 9.2vh, 5rem); }
+  .title__head { padding-block: var(--s4) var(--s3); }
+  .title__es { margin-top: var(--s2); }
+  .title__plate { height: clamp(10rem, 100svh - 29.5rem, 20rem); }
+  .title__contents { padding-block: var(--s3) var(--s4); }
+  .acts li { min-height: 3rem; }
+}
+
+/* The signature motion: each door swings open as it reaches the middle of the screen.
+   Without scroll timelines, or with reduced motion, the doors are simply open. */
+@keyframes door-open {
+  from { transform: scaleX(0.88); }
+  to { transform: scaleX(0.035); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .door__leaf { animation: door-open linear both; }
+    html .door .door__leaf { animation-timeline: --door; animation-range: entry 10% cover 46%; }
+  }
+}
+/* Fallback set by doors.js when scroll timelines are missing: open once, and stay open. */
+@media (prefers-reduced-motion: no-preference) {
+  .doors-js .door__leaf { transform: scaleX(0.88); transition: transform 0.9s cubic-bezier(0.3, 0.6, 0.2, 1); }
+  .doors-js .door.is-open .door__leaf { transform: scaleX(0.035); }
+}
+
+@media (forced-colors: active) {
+  .door__leaf { display: none; }
+  .btn, .safe__exit a { border: 1px solid ButtonText; }
+}
+@media print {
+  .top { position: static; }
+  .door__leaf { display: none; }
+}

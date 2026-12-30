@@ -13,7 +13,7 @@ const band = new IntersectionObserver(
       else link.removeAttribute('aria-current');
     }
   },
-  { rootMargin: '-34% 0px -65% 0px' },
+  { rootMargin: '-28% 0px -71% 0px' },
 );
 for (const id of links.keys()) band.observe(document.getElementById(id));
 

@@ -1,6 +1,6 @@
 # Redirect check: Servicios de La Raza
 
-- **Date:** 2026-12-30T20:25:22.711Z
+- **Date:** 2026-12-30T20:56:49.446Z
 - **Checked host:** https://servicios.elf.rolln.ai
 - **Total old paths checked:** 310
 - **200 kept:** 35

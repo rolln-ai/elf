@@ -14,7 +14,7 @@ const jobs = [
   ['wall', 'building-santa-seal', [100, 30, 1620, 450], [1600]],
   ['wall-phone', 'building-santa-seal', [240, 30, 900, 450], [800]],
   ['door-main', 'bag-handoff-elder-2', [720, 0, 1066, 1333], [1066, 640]],
-  ['door-sheridan', 'support-group-friends', [480, 0, 1066, 1333], [1066, 640]],
+  ['door-sheridan', 'staff-hands-box-smiling', [560, 0, 1066, 1333], [1066, 640]],
   ['door-140', 'handshake-outside', [860, 0, 1066, 1333], [1066, 640]],
   ['door-commerce', 'mural-truck-comida-es-vida', [400, 0, 900, 1125], [900, 640]],
   ['door-pueblo', 'staff-yellow-shirts-building', [0, 0, 1066, 1333], [1066, 640]],

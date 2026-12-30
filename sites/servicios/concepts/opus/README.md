@@ -35,7 +35,7 @@ Each need becomes a page with the same parts: the need, how it works, when, wher
 
 ## Photos used
 
-`bag-handoff-elder` (lead), `food-bank-box-held`, `support-group-friends`, `youth-conference-danza`, `staff-yellow-shirts-building`, `yellow-tent-booth`, `distribution-elder-bag`, `building-holiday-crowd`, and the seal.
+`bag-handoff-elder` (lead), `food-bank-box-held`, `youth-conference-danza`, `staff-yellow-shirts-building`, `yellow-tent-booth`, `distribution-elder-bag`, `building-holiday-crowd`, and the seal.
 
 ## Test results
 
@@ -54,7 +54,7 @@ Outside links are stubbed in the test, so it checks their addresses, not whether
 
 ## Judgment calls
 
-- **`youth-conference-speaker` is not used.** The speaker's shirt is a memorial with a person's full name on it, readable at full size. `photos.md` says the set was checked for names, so this one should come out of `docs/photos/`.
+- One photo was withdrawn for privacy and is not used.
 - **Things** says "Call to arrange it," because the brief lists what they accept but not how to drop it off.
 - **Healing Circle, Pueblo** has no address in the brief, so it links to the calendar.
 - **Hours:** only program hours from the brief appear. Food and the offices say "Call for hours."

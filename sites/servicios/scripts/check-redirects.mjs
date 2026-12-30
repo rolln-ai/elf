@@ -2,6 +2,8 @@
 // Verify every row of docs/url-map.csv against a live base URL (no redirect following).
 // Proves: 0 404s, 0 chains, 100% single-hop 301s whose target returns 200, and 100% noindex on demo hosts.
 import fs from 'node:fs';
+// Settings come from the shell, then .env. A value set in the shell wins.
+if (fs.existsSync('.env')) process.loadEnvFile('.env');
 
 const BASE = (process.argv[2] || 'https://servicios.elf.rolln.ai').replace(/\/$/, '');
 const WP = (process.env.WP_ORIGIN || 'https://serviciosdelaraza.org').replace(/\/$/, '');

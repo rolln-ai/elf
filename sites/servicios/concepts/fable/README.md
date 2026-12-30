@@ -53,7 +53,7 @@ All from serviciosdelaraza.org, cropped and resized by `screens/photos.mjs`. Eac
 
 - `building-santa-seal`: the lead photo, cropped to the wall, the painted seal, and the sky.
 - `bag-handoff-elder-2`: the main office door.
-- `support-group-friends`: the Sheridan door.
+- `staff-hands-box-smiling`: the Sheridan door.
 - `handshake-outside`: the Sheridan 140 door.
 - `mural-truck-comida-es-vida`: the Commerce City door.
 - `staff-yellow-shirts-building`: the Pueblo door.

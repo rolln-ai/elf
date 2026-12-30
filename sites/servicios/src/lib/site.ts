@@ -2,7 +2,7 @@ import site from '../content/site.json';
 import photos from '../content/photos.json';
 
 export { site };
-export const origin = (import.meta.env.SITE_URL || process.env.SITE_URL || 'https://servicios.elf.rolln.ai').replace(/\/+$/, '');
+export const origin = (process.env.SITE_URL || 'https://servicios.elf.rolln.ai').replace(/\/+$/, '');
 export const indexable = process.env.INDEXABLE === '1';
 /** Where the Spanish site and old uploads live until the org moves WordPress (HANDOFF.md). */
 export const wp = (process.env.WP_ORIGIN || 'https://serviciosdelaraza.org').replace(/\/+$/, '');

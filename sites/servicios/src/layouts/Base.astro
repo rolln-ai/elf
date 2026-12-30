@@ -2,7 +2,7 @@
 import Icons from '../components/Icons.astro';
 import Icon from '../components/Icon.astro';
 import locations from '../content/locations.json';
-import { demo, indexable, official, origin, site, tel, wp } from '../lib/site';
+import { demo, indexable, official, origin, site, tel } from '../lib/site';
 import { MENU } from '../lib/nav';
 import '../styles/site.css';
 
@@ -33,6 +33,7 @@ const ld = JSON.stringify({
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {(!indexable || noindex) && <meta name="robots" content="noindex, nofollow">}
   <title>{full}</title>
@@ -67,7 +68,7 @@ const ld = JSON.stringify({
         <span>Servicios<br>de La Raza</span>
       </a>
       <a href={tel(site.tel)} class="call"><Icon name="phone" />{site.phone}</a>
-      <a href={wp + es} lang="es"><Icon name="globe" />Español</a>
+      <a href={es} lang="es"><Icon name="globe" />Español</a>
       <a href="/what-we-do/" aria-current={path === '/what-we-do/' ? 'page' : section === 'help' ? 'true' : undefined}>Get help <Icon name="right" /></a>
       <a href="/get-involved/" aria-current={path === '/get-involved/' ? 'page' : section === 'involved' ? 'true' : undefined}>Volunteer <Icon name="right" /></a>
       <a class="button" href={site.donate}><Icon name="heart" />Donate</a>

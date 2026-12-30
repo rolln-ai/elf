@@ -94,10 +94,13 @@ async function others() {
     await page.waitForURL('**/victim-support/');
     // Quick exit replaces the page, so Back can't return to it.
     const before = await page.evaluate(() => history.length);
-    await page.route('https://www.google.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<title>away</title>' }));
+    // It also must not tell Google which site the visitor left.
+    let referer;
+    await page.route('https://www.google.com/**', (route) => { referer = route.request().headers().referer; route.fulfill({ status: 200, contentType: 'text/html', body: '<title>away</title>' }); });
     await page.click('.quick-exit');
     await page.waitForURL('https://www.google.com/');
     want(await page.evaluate(() => history.length) === before, `quick exit @ ${w}: added a history entry`);
+    want(!referer, `quick exit @ ${w}: sent Referer ${referer}`);
     await page.close();
   }
   // Keyboard only.
@@ -144,7 +147,8 @@ function links() {
     const html = fs.readFileSync(path.join(dir, r.endsWith('/') ? `${r}index.html` : r), 'utf8');
     for (const [, href] of html.matchAll(/<(?:a|link)\b[^>]*?\shref="([/#][^"]*)"/g)) {
       const u = new URL(href.replace(/&amp;/g, '&'), base + r), file = path.join(dir, decodeURIComponent(u.pathname), u.pathname.endsWith('/') ? 'index.html' : '');
-      if (!fs.existsSync(file)) failures.push(`${r}: link to missing page ${href}`);
+      // /es/ is the Spanish site, still on WordPress: routing.json sends it there.
+      if (!u.pathname.startsWith('/es/') && !fs.existsSync(file)) failures.push(`${r}: link to missing page ${href}`);
       else if (u.hash && !fs.readFileSync(file, 'utf8').includes(`id="${decodeURIComponent(u.hash.slice(1))}"`)) failures.push(`${r}: link to missing section ${href}`);
     }
     for (const [, set] of html.matchAll(/\s(?:src|srcset)="(\/[^"]+)"/g)) for (const src of set.split(', ')) if (!fs.existsSync(path.join(dir, src.split(' ')[0]))) failures.push(`${r}: missing file ${src}`);

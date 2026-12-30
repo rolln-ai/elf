@@ -16,7 +16,8 @@ if (header && 'ResizeObserver' in window) {
   new ResizeObserver(() => document.documentElement.style.setProperty('--measured-head', header.offsetHeight + 'px')).observe(header);
 }
 
-// Quick exit: leave right away and keep this page out of the Back button.
+// Quick exit: leave right away and replace this page in history, so Back skips it.
+// Earlier pages stay in history, and no-referrer keeps Google from seeing where the visitor was.
 for (const a of document.querySelectorAll('a[data-exit]')) {
   a.addEventListener('click', (e) => { e.preventDefault(); window.location.replace(a.href); });
 }

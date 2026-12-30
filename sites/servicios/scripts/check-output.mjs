@@ -12,6 +12,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'parse5';
+// Settings come from the shell, then .env. A value set in the shell wins.
+if (fs.existsSync('.env')) process.loadEnvFile('.env');
 
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const site = json('src/content/site.json'), approved = json('scripts/approved-links.json');
@@ -74,6 +76,7 @@ export function checkHtml(html, page) {
       if (href.startsWith('mailto:') && says.includes('@') && says.toLowerCase() !== href.slice(7).toLowerCase()) problems.push(`${page}: "${says}" writes to ${href}`);
       if (/^(https?|tel|mailto):/i.test(href) || href.startsWith('//')) links.push([says, href]);
       if (href === EXIT && (attrs.get('rel') !== 'noreferrer' || !attrs.has('data-exit'))) problems.push(`${page}: quick exit without data-exit and rel="noreferrer"`);
+      if (href === EXIT) for (let n = node; n; n = n.parentNode) if (['hidden', 'inert', 'aria-hidden'].some((h) => (n.attrs || []).some((a) => a.name === h))) problems.push(`${page}: quick exit is hidden`);
       for (const [words, ok] of PROMISES) if (words.test(says) && !ok.includes(href)) problems.push(`${page}: "${says}" goes to ${href}`);
     }
     (node.childNodes || []).forEach(walk);
@@ -85,9 +88,27 @@ export function checkHtml(html, page) {
 export const checkScript = (js, name) => (/https?:|["'`]\s*\/\/|\blocation\b|\bopen\s*\(|\bfetch\b|\bimport\b|innerHTML|outerHTML|insertAdjacent|setAttribute|document\s*\.\s*write|\.\s*(?:href|src|action)\s*=|\bsubmit\b|sendBeacon|WebSocket|XMLHttpRequest|\beval\b|\bFunction\b/.test(js.replace(/^\s*\/\/.*$/gm, '')) ? [`${name}: script that can leave the site or write HTML`] : []);
 
 // Numbers shown in the words, not only the ones behind links: a wrong phone sends people in crisis astray.
+// So are the crisis words and any email address written out.
 export const checkFacts = (words, page) => [
-  ...[...words.matchAll(/\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b/g)].filter((m) => ![...TEL].some((t) => t.endsWith(m[0].replace(/\D/g, '')))).map((m) => `${page}: "${m[0]}" is not an approved phone number`),
+  ...[...words.matchAll(/\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b|\b1?\d{10}\b/g)].filter((m) => ![...TEL].some((t) => t.endsWith(m[0].replace(/\D/g, '')))).map((m) => `${page}: "${m[0]}" is not an approved phone number`),
+  ...[...words.matchAll(/\btext\W+\w+\W+to (\d+)/gi)].filter((m) => m[1] !== '38255').map((m) => `${page}: "${m[0]}" is not the crisis text line`),
+  ...[...words.matchAll(/\b9-1-\d+\b|\b9\.1\.1\b/g)].filter((m) => m[0] !== '9-1-1').map((m) => `${page}: "${m[0]}" is not 9-1-1`),
+  ...[...words.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)].filter((m) => ![...PEOPLE].some((e) => e.toLowerCase() === m[0].toLowerCase())).map((m) => `${page}: "${m[0]}" is not an approved email address`),
 ];
+// The words people act on in a crisis or to get tested, pinned where they appear.
+const CRISIS = ['call 9-1-1 immediately', 'text “TALK” to 38255'];
+const PINNED_WORDS = [
+  ...['index.html', 'victim-support/index.html', 'behavioral-health/index.html', 'what-we-do/index.html'].flatMap((f) => CRISIS.map((w) => [f, w])),
+  ['star/index.html', 'call 9-1-1 immediately'],
+  ['sexual-health/index.html', 'Wednesdays, 1 to 5 PM, 200 S Sheridan Blvd'], ['sexual-health/index.html', 'Mondays, 1 to 5 PM, 805 W 4th St'],
+];
+// The security headers, exactly. X-Robots-Tag drops only in a cutover build, and stays on the demo hosts by the host rule.
+const HEADERS = {
+  ...(INDEXABLE ? {} : { 'X-Robots-Tag': 'noindex, nofollow' }),
+  'Strict-Transport-Security': 'max-age=2592000', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'Cross-Origin-Opener-Policy': 'same-origin',
+  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+};
 const CONCEPTS = 'https://elf-servicios-concepts.vercel.app/';
 export const checkRedirect = (to) => (to.startsWith('/') && !/^\/[/\\]/.test(to)) || to.startsWith(`${WP}/`) || (!INDEXABLE && to.startsWith(CONCEPTS)) ? [] : [`redirect to ${to}`];
 const hash = (f) => createHash('sha256').update(fs.readFileSync(f)).digest('hex');
@@ -104,10 +125,11 @@ const SELF_TEST = [
   `<a href="tel:${PINNED.crisisTel}">303.458.5851</a>`, `<a href="tel:${PINNED.tel}">303-953-5930</a>`, `<a href="mailto:${PINNED.email}">someone@evil.example</a>`, `<a href="${PINNED.newsletter}">Donate\u200b</a>`,
 ];
 const SCRIPT_TEST = [`location.href = 'https://${evil}'`, `location = "/x"`, `fetch('//${evil}')`, `window.open(x)`, `a.href = x`, `img.src = x`, `form.submit()`, `el.innerHTML = x`, `el.outerHTML = x`, `document.write(x)`, `a.setAttribute('href', x)`, `navigator.sendBeacon(x)`];
+SELF_TEST.push(`<a href="${EXIT}" data-exit rel="noreferrer" hidden>Quick exit</a>`, `<div aria-hidden="true"><a href="${EXIT}" data-exit rel="noreferrer">Quick exit</a></div>`);
 for (const bad of SELF_TEST) if (!checkHtml(bad, 'self-test/index.html').problems.length) failures.push(`self-test: not caught: ${bad}`);
 for (const bad of SCRIPT_TEST) if (!checkScript(bad, 'self-test').length) failures.push(`self-test: not caught: ${bad}`);
 if (checkHtml(`<a href="${PINNED.donate}">Donate</a><a href="mailto:${PINNED.email}">x</a><a href="#main">x</a><a href="${EXIT}" data-exit rel="noreferrer">Quick exit</a>`, 'self-test/index.html').problems.length) failures.push('self-test: a good link was refused');
-for (const bad of ['call 303-458-5852', 'crisis line 303.953.5931']) if (!checkFacts(bad, 'self-test').length) failures.push(`self-test: not caught: ${bad}`);
+for (const bad of ['call 303-458-5852', 'crisis line 303.953.5931', 'call 3039535931', 'or text “TALK” to 38256', 'call 9-1-2 immediately', 'write to help@evil.example']) if (!checkFacts(bad, 'self-test').length) failures.push(`self-test: not caught: ${bad}`);
 for (const bad of [`https://${evil}`, `//${evil}`, `${WP}.evil.example/`, 'https://elf-servicios-concepts.vercel.app.evil.example/']) if (!checkRedirect(bad).length) failures.push(`self-test: redirect not caught: ${bad}`);
 const siteTs = fs.readFileSync('src/lib/site.ts', 'utf8');
 for (const [k, v] of Object.entries(DEMO)) if (!siteTs.includes(`'${v}'`)) failures.push(`src/lib/site.ts demo.${k} isn't "${v}"`);
@@ -123,13 +145,17 @@ const OWN = { [OWN_JS]: hash(path.join(dir, OWN_JS)) };
 for (const f of fs.readdirSync('src/content')) if (/<\/?[a-z!][a-z]*[\s>]/i.test(fs.readFileSync(`src/content/${f}`, 'utf8'))) failures.push(`src/content/${f}: HTML in the content`);
 const routes = json('.vercel/output/config.json').routes, redirects = routes.filter((r) => r.headers?.Location);
 for (const r of redirects) failures.push(...checkRedirect(r.headers.Location));
+const main = routes.find((r) => r.src === '^(?:/(.*))$' && r.headers && !r.has);
+if (JSON.stringify(main?.headers) !== JSON.stringify(HEADERS)) failures.push(`config.json: security headers changed: ${JSON.stringify(main?.headers)}`);
+if (!routes.some((r) => r.has?.[0]?.type === 'host' && r.headers?.['X-Robots-Tag'] === 'noindex, nofollow' && /elf\\\.rolln/.test(r.has[0].value))) failures.push('config.json: the demo hosts lost their noindex header');
 
 const attr = (n, name) => (n.attrs || []).find((a) => a.name === name)?.value;
 const words = (n, skip) => (n.nodeName === '#text' ? n.value : ['script', 'style'].includes(n.nodeName) || skip(n) ? ' ' : `${attr(n, 'alt') || ''}${(n.childNodes || []).map((c) => words(c, skip)).join('')}`);
+const spaced = (n) => (n.nodeName === '#text' ? n.value : ['script', 'style'].includes(n.nodeName) ? ' ' : ` ${attr(n, 'alt') || ''} ${(n.childNodes || []).map(spaced).join(' ')} `);
 const pages = files.filter((f) => f.endsWith('.html')), found = new Map(), links = new Map(), inside = new Map(), ids = new Map();
 for (const f of pages) {
   const html = fs.readFileSync(path.join(dir, f), 'utf8'), doc = parse(html), { problems, outside, links: out, inside: within } = checkHtml(html, f);
-  failures.push(...problems, ...checkFacts(words(doc, () => false).replace(/\s+/g, ' '), f)); found.set(f, outside); inside.set(f, within);
+  failures.push(...problems, ...checkFacts(spaced(doc).replace(/\s+/g, ' '), f)); found.set(f, outside); inside.set(f, within);
   ids.set(`/${f.replace(/index\.html$/, '')}`, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
   for (const [says, to] of out) { const k = JSON.stringify([says, to]); links.set(k, (links.get(k) || new Set()).add(f)); }
   for (const m of html.matchAll(/"telephone":"([^"]*)"/g)) if (![...TEL].some((t) => t.endsWith(m[1].replace(/\D/g, '').replace(/^1/, '')))) failures.push(`${f}: "${m[1]}" in the search engine data`);
@@ -152,6 +178,7 @@ const saved = json(LINKS), was = new Map(saved.links.map(([a, b, on]) => [JSON.s
 for (const [k, on] of Object.entries(now)) if (was.get(k) !== on.join()) failures.push(`${LINKS}: new or moved link ${k} on ${on.join(', ')}`);
 for (const k of was.keys()) if (!now[k] && !(INDEXABLE && demo(k))) failures.push(`${LINKS}: missing link ${k}`);
 for (const [f, h] of Object.entries(OWN)) if (saved.files[f] !== h) failures.push(`${f} changed. Read the change, then run node scripts/check-output.mjs --approve`);
+for (const [page, w] of PINNED_WORDS) if (!words(parse(fs.readFileSync(path.join(dir, page), 'utf8')), () => false).replace(/\s+/g, ' ').includes(w)) failures.push(`${page} is missing "${w}"`);
 for (const [page, url] of REQUIRED) if (!found.get(page)?.has(url)) failures.push(`${page} is missing ${url}`);
 
 const lin = (c) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4), lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);

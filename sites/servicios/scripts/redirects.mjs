@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Decides every row of docs/url-map.csv (no blanket redirects to /) and writes routing.json for finalize-output.mjs.
 import fs from 'node:fs';
+// Settings come from the shell, then .env. A value set in the shell wins.
+if (fs.existsSync('.env')) process.loadEnvFile('.env');
 
 const CSV = 'docs/url-map.csv';
 const INDEXABLE = process.env.INDEXABLE === '1';
@@ -70,7 +72,7 @@ for (const k of [...MOVED.keys(), ...Object.keys(GONE)]) if (!known.has(k)) stop
 const esc = (s) => (/[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
 fs.writeFileSync(CSV, ['old_path,status,new_path,type,status_on_crawl,why', ...rows.map((r) => r.map(esc).join(','))].join('\n') + '\n');
 
-const always = [['Strict-Transport-Security', 'max-age=2592000'], ['X-Content-Type-Options', 'nosniff'], ['X-Frame-Options', 'DENY'], ['Referrer-Policy', 'strict-origin-when-cross-origin'], ['Permissions-Policy', 'camera=(), microphone=(), geolocation=()'], ['Cross-Origin-Opener-Policy', 'same-origin'],
+const always = [['Strict-Transport-Security', 'max-age=2592000'], ['X-Content-Type-Options', 'nosniff'], ['X-Frame-Options', 'DENY'], ['Referrer-Policy', 'no-referrer'], ['Permissions-Policy', 'camera=(), microphone=(), geolocation=()'], ['Cross-Origin-Opener-Policy', 'same-origin'],
   ['Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"]];
 if (!INDEXABLE) always.unshift(['X-Robots-Tag', 'noindex, nofollow']);
 const kv = (a) => a.map(([k, value]) => ({ key: k, value }));

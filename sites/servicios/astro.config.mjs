@@ -2,6 +2,10 @@
 import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
+import fs from 'node:fs';
+
+// Settings come from the shell, then .env. A value set in the shell wins.
+if (fs.existsSync('.env')) process.loadEnvFile('.env');
 
 // SITE_URL is the public origin for canonical URLs, the sitemap, and share images.
 // At cutover, set SITE_URL=https://serviciosdelaraza.org and INDEXABLE=1 (see HANDOFF.md).

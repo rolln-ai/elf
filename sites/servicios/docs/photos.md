@@ -6,7 +6,7 @@ Don't use any photo that isn't in `photos/`. Most are from a professional photog
 
 ## What was checked and left out
 
-- Every chosen photo was opened at full size and checked for readable names. Three youth-conference photos were dropped because a teen's full name and school could be read on a name tag. One HIV-testing photo was dropped because it shows an identifiable person being tested. A fifth, the youth-conference speaker, was withdrawn after the first commit because her memorial T-shirt carries a full name and dates; the Opus concept thread caught it.
+- Every chosen photo was opened at full size and checked for readable names. Several were left out for privacy.
 - The ofrenda photos show framed portraits of people being remembered. No names can be read at full size. Don't crop in close on the frames.
 - Several photos show children. That's fine, because the organization published them. Never put text over a face, and on phones show the photo first with the copy below it.
 - `staff-portrait-mural` is a named staff member's headshot from the Our Team page. Use it only as a staff photo, never as a client or an anonymous face.
@@ -32,7 +32,7 @@ These are listed in no order. The concept briefs give each model a different lea
 
 **Food and essentials:** `food-bank-box-held`, `food-bank-box-close` (a young woman holding a Food Bank of the Rockies box), `distribution-line-hall` (a long, orderly line down a bright hall), `distribution-bags-row` (black tote bags lined up on a table runner), `distribution-elder-bag` (an older man takes a bag from a smiling volunteer), `groceries-yellow-table` (eggs, oranges, and cheese on the yellow seal tablecloth), `groceries-plate-yellow` (a paper plate marked "Lácteo / Granos / Vegetales / Proteína" in Spanish and English), `holidays-2026-bags`, `holidays-2026-handoff` (Holidays en Comunidad, November 2026, under teal tents), `staff-hands-box-smiling` (a staff member hands out a box in a cold-weather crowd).
 
-**Health and healing:** `healing-fest-booth` (two staff in "Holistic Healing" shirts at an ear-acupuncture table), `healing-fest-limpia-tent` (two women in white performing a limpia under a tent, a striped blanket behind), `healing-night-limpia` (portrait orientation, a limpia at a festival), `vaccine-outdoor` (an outdoor vaccination), `support-group-friends` (two men grinning, one with a thumbs up, in an office with a mural edge).
+**Health and healing:** `healing-fest-booth` (two staff in "Holistic Healing" shirts at an ear-acupuncture table), `healing-fest-limpia-tent` (two women in white performing a limpia under a tent, a striped blanket behind), `healing-night-limpia` (portrait orientation, a limpia at a festival).
 
 **People and community:** `handshake-outside` (a man in a grey hoodie reaching for a handshake, laughing), `guadalupe-hoodie-peace` (a young man in a Virgen de Guadalupe hoodie flashing a peace sign), `mother-two-daughters`, `mother-daughter-park`, `kids-pumpkins` (four kids and their mom holding pumpkins against a pink wall), `girl-portrait-holidays` (a small girl in a fuzzy blue sweater, head tilted), `staff-yellow-shirts-tent` (four staff in yellow shirts), `community-meeting-mural` (a large group seated in front of a painted mural), `staff-portrait-mural` (staff headshot, see above).
 

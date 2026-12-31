@@ -1,0 +1,13 @@
+# Day 31 kickoff notes (December 31, 2026)
+
+## Why the Rio Grande Headwaters Restoration Project
+
+It is a small Alamosa nonprofit, governed by a 501(c)(3) foundation since 2005, that restores the Rio Grande and its tributaries across the San Luis Valley with landowners, irrigators, and agencies, and it is asking for help with recovery from the fall 2026 flooding. Its photo library (drone shots of restored bends, crews, volunteers planting willows, and staff on the river) is strong, but its GoDaddy homepage opens on a logo and a 40-word mission sentence, buries the flood appeal in a black band, shows a blank map, and never tells a landowner, neighbor, or donor what to do. It also moves the series to a new cause (river restoration) and back to the San Luis Valley for the first time since Day 15, after La Junta, Nederland, and Denver. See [brief.md](brief.md).
+
+## Calls made
+
+- **Candidates checked and passed over:** Boys & Girls Clubs of the San Luis Valley (its site was recently rebuilt and works), Western Colorado Botanical Gardens (a visitor attraction right after Day 29's carousel), HomewardBound of the Grand Valley and the San Luis Valley Immigrant Resource Center (human services right after Day 30), Elderhaus in Fort Collins (its site is already strong), and the Rio Grande Farm Park (close to Day 20's farm). Several other sites didn't load.
+- **Crawl:** the home page and all 33 sitemap pages, rendered in Chrome one at a time with a pause. 124 candidate photos downloaded at full size; GoDaddy stock (hashed file names), icons, logos, and screenshots skipped. The copied text and the originals stay out of Git (`docs/crawl/`, `docs/photo-pool/`).
+- **Photos:** 55 kept (53 photos, 2 maps), with metadata and GPS stripped (some originals carried phone GPS). Each people photo was checked at full size for names on signs, tags, shirts, and hats before the first commit. See [photos.md](photos.md).
+- **Volunteering:** the site has no volunteer page or sign-up, only volunteer days described on project pages. Concepts send volunteers to the office email and never invent a date.
+- **Concepts:** five models, each with a different kind of page, lead photo, headline line, ground color, type suggestion, and way of showing the three actions, because a shared skeleton made Day 28's set "all starting to feel the same again" and Day 30's fixed first screen made three heroes alike. The river line went to one model only (GPT), seasons to one (Opus), before-and-after to one (Fable), the users chooser to one (Gemini), and the only staff quote to one (Muse). The briefs are in [concept-tasks/](concept-tasks/).

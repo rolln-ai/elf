@@ -1,0 +1,265 @@
+@font-face {
+  font-family: Geologica;
+  src: url(assets/geologica.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --river: #00315c;
+  --sky: #e3edf7;
+  --blue: #006dbf;
+  --white: #fff;
+  --small: 1rem;
+  --body: clamp(1.125rem, 1.4vw, 1.375rem);
+  --label: clamp(1.25rem, 1.95vw, 2rem);
+  --title: clamp(2rem, 3.65vw, 4rem);
+  --display: clamp(2rem, min(5.62vw, 9vh), 6rem);
+  --edge: max(5vw, (100% - 96rem) / 2);
+  --section: clamp(3rem, 6vw, 7rem);
+  --gutter: clamp(1rem, 2vw, 2rem);
+  --head: 5rem;
+}
+* { box-sizing: border-box }
+html { container-type: inline-size; scroll-padding-top: calc(var(--head) + 1rem) }
+body, h1, h2, h3, h4, p { margin: 0 }
+body {
+  background: var(--river);
+  color: var(--white);
+  font: 350 var(--body)/1.45 Geologica, sans-serif;
+  letter-spacing: -.012em;
+}
+.wrap { margin-inline: var(--edge) }
+.grid, .stretch {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+:is(.grid, .stretch) > :first-child { grid-column: 1/6 }
+:is(.grid, .stretch) > :last-child { grid-column: 8/-1 }
+img { display: block; width: 100%; height: auto; object-fit: cover }
+.symbols { position: absolute; width: 0; height: 0 }
+h1, h2, h3, h4 { font-weight: 690; letter-spacing: -.045em; line-height: 1.04; text-wrap: balance }
+h1 { font-size: var(--display) }
+h2, .stretch h3 { font-size: var(--title) }
+h3, h4, .tasks h2 { font-size: var(--label); letter-spacing: -.03em }
+p { text-wrap: pretty }
+p + p, :is(h2, h3, h4) + p { margin-top: 1rem }
+a, button {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 44px;
+  min-width: 44px;
+  line-height: 1.25;
+  font-weight: 590;
+  text-underline-offset: .23em;
+  text-decoration-thickness: .075em;
+}
+a:hover { text-decoration-thickness: .15em }
+a svg, button svg { width: 1.08em; height: 1.08em; fill: none; stroke: currentColor; stroke-width: 2; flex: none }
+a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+.button, .skip {
+  padding: .65em 1.35em;
+  background: var(--blue);
+  color: var(--white);
+  text-decoration: none;
+  border-radius: 4px;
+}
+.button:focus-visible { outline-color: var(--blue) }
+.button:hover { background: var(--river); text-decoration: underline }
+.skip { position: fixed; top: -10rem; z-index: 4 }
+.skip:focus { top: 1rem; left: 1rem }
+header, footer { background: var(--white); color: var(--river) }
+header { position: sticky; top: 0; z-index: 3 }
+.mast, .mast nav { display: flex; align-items: center; gap: var(--gutter) }
+.mast { min-height: var(--head); font-size: var(--small) }
+.mast a { text-decoration: none }
+.mast a:hover { text-decoration: underline }
+.brand { gap: .75rem; margin-right: auto; line-height: 1.06; font-size: var(--body); letter-spacing: -.035em; font-weight: 760 }
+.brand img { width: clamp(4rem, 7vw, 8rem) }
+#menu, .hotline { display: none }
+.mast .button { font-size: var(--body) }
+
+/* The lower bank of the opening photograph is cut by the headline. */
+.lead {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(21rem, 46vh, 42rem);
+  overflow: clip;
+}
+.lead img { position: absolute; width: 103%; right: 0; height: 100%; object-position: 50% 22% }
+h1.wrap { margin-inline: 0 }
+h1 { position: relative; line-height: 1; padding-top: 3rem; letter-spacing: -.05em; word-spacing: .025em }
+h1 > span {
+  display: block;
+  width: fit-content;
+  background: var(--river);
+  padding: .08em .35em 0 var(--edge);
+  box-shadow: 0 2px var(--river);
+}
+.intro, .tasks > div {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+}
+.intro { padding-block: clamp(1rem, 3vh, 2rem) }
+.intro p { grid-column: 1/10 }
+.intro a, .tasks a { grid-column: 10/-1; justify-self: end }
+.tasks > div { border-top: 2px solid var(--sky); padding-block: clamp(.5rem, 1.25vh, 1.25rem) }
+.tasks > div:last-child { border-bottom: 2px solid var(--sky) }
+.tasks h2 { grid-column: 1/4 }
+.tasks p { grid-column: 4/10; margin: 0 }
+.tasks .button { color: var(--river); background: var(--white) }
+.tasks .button:hover { background: var(--sky) }
+.tasks .button:focus-visible { outline-color: var(--white) }
+
+/* Both banks share one center channel, with the route always in reading order. */
+#work { padding-top: var(--section) }
+#work h2 { font-size: var(--display); margin-bottom: calc(var(--section) * .75) }
+.course { position: relative }
+.river {
+  position: absolute;
+  top: 0;
+  left: calc(100% * 5 / 12);
+  width: calc(100% / 6);
+  height: 100%;
+  fill: none;
+  stroke: color-mix(in srgb, var(--blue) 82%, var(--sky));
+  stroke-width: 6;
+  stroke-linecap: round;
+  overflow: visible;
+}
+.river * { vector-effect: non-scaling-stroke }
+.current { stroke: var(--white); stroke-width: 7 }
+.stretch { position: relative; align-items: start; padding-bottom: var(--section) }
+.bank > img + h3, .bank > a + img { margin-top: var(--gutter) }
+.bank > img:first-child { margin-top: 0 }
+.bank p + a, .notice a, .participate a { margin-top: .75rem }
+.stretch:first-of-type .bank:first-child { align-self: stretch; position: relative }
+.stretch:first-of-type .bank:first-child img { position: absolute; height: 100%; object-position: center bottom }
+.valley { padding-top: calc(var(--section) * .75) }
+.valley aside { margin-top: var(--gutter) }
+.valley img { aspect-ratio: 2.6; object-position: center 85% }
+.fork .bank:first-child img { aspect-ratio: 1.08 }
+.notice { padding: var(--gutter); background: var(--sky); color: var(--river) }
+.notice h4 { margin-top: 1.5rem }
+.town, .confluence { align-items: center }
+.confluence { padding-block: 0 calc(var(--section) * .75) }
+.confluence a { justify-self: start }
+.panorama img { min-height: 12rem; object-position: 78% center }
+@supports (animation-timeline: view()) and (view-timeline-inset: 55% 44%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ready .course { view-timeline: --flow block; view-timeline-inset: 55% 45% }
+    .ready .current { animation: draw linear both; animation-timeline: --flow }
+    .ready .stretch h3 {
+      animation: light linear both;
+      animation-timeline: view(block 55% 45%);
+    }
+    .ready .notice h3 { animation-name: warning }
+    @keyframes draw { from { clip-path: inset(-1% -5% 100%) } to { clip-path: inset(-1% -5% 0%) } }
+    @keyframes light { from { color: color-mix(in srgb, var(--sky) 62%, var(--river)) } to { color: var(--white) } }
+    @keyframes warning { from { color: color-mix(in srgb, var(--blue) 90%, var(--river)) } to { color: var(--river) } }
+  }
+}
+
+.giving, .participate section, footer { padding-block: var(--section) }
+.giving { background: var(--sky); color: var(--river) }
+.giving a { margin-top: 2rem }
+.participate section + section { border-top: 2px solid var(--sky) }
+#volunteer { align-items: center }
+#volunteer h3 { margin-top: 2.5rem }
+footer { padding-bottom: 2rem }
+footer img { max-width: 21rem }
+footer .grid { align-items: center }
+address { font-style: normal; display: flex; flex-direction: column; align-items: start; margin-top: 1rem }
+address a { max-width: 100%; overflow-wrap: anywhere }
+.credits { display: flex; justify-content: space-between; gap: var(--gutter); align-items: center; margin-top: 3rem; border-top: 2px solid; padding-top: 1rem }
+.credits a, small { font-weight: 400; font-size: var(--small) }
+
+@container (max-width: 68rem) {
+  body { --head: 4.5rem; --edge: 4vw }
+  .mast, .mast nav { gap: 1rem }
+  .brand span { font-size: var(--small) }
+  .intro p { grid-column: 1/9 }
+  .intro a { grid-column: 9/-1 }
+}
+@container (max-width: 62rem) {
+  body { --head: 4rem }
+  .mast { gap: .75rem }
+  .mast .button { font-size: var(--small); padding: .5rem 1rem }
+  .hotline { display: inline-flex }
+  .mast .hotline { text-decoration: underline }
+  .ready #menu { display: inline-flex; justify-content: center; border: 0; background: none; padding: 0; font-size: var(--label) }
+  .ready #menu[aria-expanded="false"] + nav { display: none }
+  .mast nav { flex-wrap: wrap; gap: 0; width: 100%; background: var(--white); padding: 0 var(--edge) .75rem }
+  .mast nav a { width: 100%; border-top: 1px solid var(--river) }
+  .ready .mast nav { position: absolute; top: 100%; left: 0; max-height: calc(100dvh - var(--head)); overflow-y: auto }
+  html:not(.ready) header { position: static }
+  html:not(.ready) .mast { flex-wrap: wrap }
+  html:not(.ready) .mast nav { order: 1; padding-inline: 0 }
+  html:not(.ready) nav a { width: auto; margin-right: 1rem; border: 0 }
+  .lead { min-height: 42vh }
+  .tasks p { padding: 0 .5rem }
+  .intro p { grid-column: 1/10; padding-right: 1rem }
+  .intro a { grid-column: 10/-1; gap: .25rem }
+  .credits { flex-direction: column; align-items: start }
+}
+
+@container (max-width: 44rem) {
+  body {
+    --edge: 5vw;
+    --display: clamp(1.875rem, 8.05vw, 3.5rem);
+    --title: clamp(1.75rem, 7vw, 2.5rem);
+  }
+  .mast { gap: 2vw }
+  .mast .button { padding: .5rem .75rem }
+  .brand span { display: none }
+  .brand img { width: 17vw }
+  .lead { display: block; min-height: 0 }
+  .lead img { position: static; margin-left: -3%; height: clamp(9rem, 21svh, 15rem) }
+  h1.wrap { margin-inline: var(--edge) }
+  h1 { padding-top: 1.25rem; line-height: 1.04 }
+  .name { white-space: nowrap }
+  h1 > span { display: inline; margin: 0; padding: 0; box-shadow: none }
+  .intro { display: block; padding-block: 1rem 1.25rem; line-height: 1.35 }
+  .intro p { padding: 0 }
+  .intro a { display: none }
+  .tasks > div { grid-template-columns: 1fr auto; gap: .25rem .5rem; padding: .75rem 0 }
+  .tasks h2, .tasks p { grid-column: 1; padding: 0 }
+  .tasks p { line-height: 1.25 }
+  .tasks a { grid-column: 2; grid-row: 1/3; gap: .375rem; font-size: var(--small) }
+  .tasks .button { padding: .5rem .875rem }
+  .grid, .stretch { display: block }
+  .river { width: 10%; left: -2% }
+  .stretch { padding-left: 12% }
+  .bank + .bank, .grid > * + *, .confluence a { margin-top: 1.5rem }
+  .stretch:first-of-type .bank:first-child img { position: static; height: auto; aspect-ratio: 4/5 }
+  .valley { padding: 0 }
+  .fork .bank:first-child img { aspect-ratio: auto }
+  .valley aside { margin-top: var(--section) }
+  .valley img { aspect-ratio: 1.65 }
+  .fork .bank + .bank, .stretch:nth-of-type(3) .bank + .bank { margin-top: var(--section) }
+  footer img { max-width: 13rem }
+}
+@container (max-width: 23rem) {
+  .mast .button { padding: .5rem }
+  .tasks a svg { display: none }
+  .mast { gap: 1vw }
+}
+
+/* Extra room for enlarged text in a narrow viewport. */
+@container (max-width: 19.75rem) {
+  body { --head: 6rem; --title: 8vw; --display: 9vw; --label: 7.5vw; overflow-wrap: anywhere }
+  .mast { flex-wrap: wrap; gap: 0; padding-block: .25rem; justify-content: space-between }
+  .mast .brand { margin-right: 0 }
+  .mast .hotline { justify-content: end; flex-basis: 70% }
+  .mast .button { padding: .25rem .5rem }
+  .tasks > div { display: block }
+  .tasks a { margin-top: .5rem }
+  .giving a { padding: .5rem }
+  .notice { padding: .5rem }
+  .name { white-space: normal }
+  :target { scroll-margin-top: 1.5rem }
+}

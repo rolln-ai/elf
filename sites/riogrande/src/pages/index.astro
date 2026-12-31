@@ -1,0 +1,149 @@
+---
+// The home page: the repair record. Each entry is a kind of damage to the river, how it gets fixed, and a real project,
+// all in the organization's own words. "Your part of the work" stays beside the record on a desktop.
+import Base from '../layouts/Base.astro';
+import Order from '../components/Order.astro';
+import Shot from '../components/Shot.astro';
+import Pic from '../components/Pic.astro';
+import Row from '../components/Row.astro';
+import { site, tel, mail, pic } from '../lib/site';
+const before = pic('streambank-before'), after = pic('streambank-after');
+const healSizes = '(min-width: 90em) 856px, (min-width: 75em) 62vw, 100vw';
+---
+<Base title={site.name} description="Working to improve the health and function of the Rio Grande Headwaters in Colorado through holistic river restoration.">
+  <div class="wrap sheet">
+    <section class="hero" aria-labelledby="mission">
+      <h1 id="mission">To restore and conserve the historical functions and vitality of the Rio Grande Basin in Colorado</h1>
+      <p class="hero__lead">The Rio Grande Headwaters Restoration Project works with landowners, irrigators, and local, state, and federal partners to restore the Rio Grande and its tributaries across Colorado’s San Luis Valley.</p>
+      <figure class="hero__photo">
+        <Pic name="willow-planting-excavator" alt="A man sets a tall willow clump into a hole on the bank while a yellow excavator’s bucket hangs just behind him over the river." sizes={healSizes} pos="62% 46%" eager />
+        <figcaption>A willow clump goes into the bank while an excavator works from the river.</figcaption>
+      </figure>
+    </section>
+
+    <Order />
+
+    <section class="record" id="work" aria-labelledby="record-title">
+      <h2 id="record-title">The repair record</h2>
+      <p class="record__lead">Restoration, infrastructure rehabilitation, and watershed stewardship projects throughout the Rio Grande Basin in Colorado.</p>
+
+      <article class="entry" id="banks">
+        <div class="damage"><p class="damage__label">Damage</p><h3>Heavily eroding banks</h3></div>
+        <div class="heal">
+          <figure class="heal__before">
+            <div class="heal__frame">
+              <img src={before.src} srcset={before.srcset} sizes={healSizes} width={before.width} height={before.height} loading="lazy" decoding="async" alt="An eroded, bare bank drops straight into the river, with cottonwoods behind.">
+              <span class="stamp">Before</span>
+            </div>
+            <figcaption><b>Before.</b> An eroded, bare bank at Alamosa Riparian Park, Site 1.</figcaption>
+          </figure>
+          <figure class="heal__after">
+            <div class="heal__frame">
+              <img src={after.src} srcset={after.srcset} sizes={healSizes} width={after.width} height={after.height} loading="lazy" decoding="async" alt="A reshaped bank slopes gently to the river, covered in young green plants.">
+              <span class="stamp">2022</span>
+            </div>
+            <figcaption><b>2022.</b> A reshaped, planted bank at Alamosa Riparian Park, Site 1.</figcaption>
+          </figure>
+          <div class="heal__line" aria-hidden="true"></div>
+        </div>
+        <Row label="Repair" value="A typical riparian stabilization project will involve bank shaping and installation of streambank stabilization structures." />
+        <Row label="Project" value="Phase 5: four sites were restored using bank and channel shaping, rock stabilization structures, and native revegetation." link={{ text: 'Phase 5', href: '/phase-5/' }} />
+      </article>
+
+      <article class="entry" id="diversions">
+        <div class="damage"><p class="damage__label">Damage</p><h3>Poorly functioning diversion dams and headgates</h3></div>
+        <Shot name="diversion-whitewater" alt="From the air: river water spills white over a new rock diversion between stone banks." stamp="Completed 2026" caption="The Farmers Union Canal diversion, from the air." wide />
+        <Row label="Repair" value="Through the In-Stream Infrastructure Improvement Program, the RGHRP works with irrigators to improve poorly functioning diversion dams and headgates." />
+        <Row label="Project" value="Farmers Union Canal: the upgraded diversion (completed 2026) serves 11 ditches. Eight headgates were also replaced and automated." link={{ text: 'Farmers Union Canal', href: '/farmers-union-canal/' }} />
+      </article>
+
+      <article class="entry" id="trash">
+        <div class="damage"><p class="damage__label">Damage</p><h3>Trash in the river</h3></div>
+        <Shot name="trash-removal-tires" alt="A pile of old tires, rusted metal, and broken concrete pulled from the river, with an excavator behind." stamp="September 2022" caption="Pulled from the river at the Alamosa National Wildlife Refuge." />
+        <Row label="Repair" value="Construction of a low-flow channel, installation of rock clusters and root-wad structures, and trash removal enhanced aquatic habitat." />
+        <Row label="Project" value="Alamosa National Wildlife Refuge: roughly 24 old cars bodies 200,000 lbs of concrete, 20 appliances, and many trailer loads of tires." link={{ text: 'Restoration at Alamosa NWR', href: '/alamosa-wildlife-refuge/' }} />
+      </article>
+
+      <article class="entry" id="wildfire">
+        <div class="damage"><p class="damage__label">Damage</p><h3>Severe wildfire</h3></div>
+        <div class="duo">
+          <Shot name="burned-forest-west-fork" alt="Burned standing trees on a slope above a green valley." stamp="West Fork Complex fire" caption="The upper watershed after the 2013 fire." sizes="(min-width: 90em) 416px, (min-width: 45em) 46vw, 100vw" />
+          <Shot name="beaver-dam-analog-2026" alt="Wooden posts and willow woven across a small stream in a green meadow." stamp="August 2026" caption="Posts and woven willow across a meadow stream." sizes="(min-width: 90em) 416px, (min-width: 45em) 46vw, 100vw" />
+        </div>
+        <Row label="Project" value="Wet meadows: the 2025 field season included process-based restoration activities at three sites and 2 beaver families relocated." link={{ text: 'Wet meadows restoration', href: '/wet-meadows-restoration/' }} />
+      </article>
+
+      <article class="entry" id="safety">
+        <div class="damage"><p class="damage__label">Damage</p><h3>No formal portage around a low head dam</h3></div>
+        <div class="warn">
+          <p class="warn__title">River safety: the Rio Grande Canal, near Del Norte</p>
+          <p>The diversion structure creates a roughly 10-foot change in the river’s water surface elevation, forming a hydraulic jump that is very dangerous. Currently, there is no formal portage around the Canal’s LHD.</p>
+        </div>
+        <Shot name="diversion-tour" alt="A group stands on a gravel pad beside a low dam where the river spills white." stamp="Current project" wide pos="50% 60%" />
+        <Row label="Repair" value="Installing safety signage and constructing a watercraft portage." link={{ text: 'River safety at the Canal', href: '/rg-boater-safety/' }} />
+      </article>
+      <p class="record__more"><a class="btn" href="/current-projects/">All current projects</a></p>
+    </section>
+  </div>
+
+  <figure class="reach">
+    <Pic name="golden-cottonwoods-wide" alt="Golden cottonwoods and grasses reflected in a still reach of the river." sizes="100vw" />
+    <figcaption class="wrap"><span class="stamp">Phase 3, 2014</span> A still reach after restoration.</figcaption>
+  </figure>
+
+  <section class="flood" id="donate" aria-labelledby="flood-title">
+    <div class="wrap split">
+      <div class="split__main">
+        <h2 id="flood-title">Support Ongoing Flood Recovery</h2>
+        <p class="flood__lead">The Restoration Project is working with valley partners to address the impacts of the fall 2026 flooding. Your support during this crucial period will help us put flood recovery projects on the ground for our communities.</p>
+      </div>
+      <div class="slip slip--sand">
+        <h3 class="slip__title">Donate</h3>
+        <div class="slip__body">
+          <a class="btn" href={site.donate}>Donate on ColoradoGives</a>
+          <p>Checks can be made to the Colorado Rio Grande Restoration Foundation and mailed to 623 4th Street, Alamosa CO 81101.</p>
+          <a class="link" href="/support-us/">Support us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="landowners" aria-labelledby="landowners-title">
+    <div class="wrap split">
+      <div class="split__main">
+        <h2 id="landowners-title">Landowners and irrigators</h2>
+        <Row label="A streambank" value="If you are interested in having streambank restored on your property as part of future rounds, please contact Daniel Boyes." />
+        <Row label="Beavers" value="Beaver relocation program will continue, with additional beaver management solutions available." />
+        <p class="part__more"><a class="link" href="/landowners/">How it works for landowners</a></p>
+      </div>
+      <div class="slip">
+        <h3 class="slip__title">Who to contact</h3>
+        <div class="slip__body">
+          <div class="who">
+            <Pic name="staff-daniel-boyes" alt="Daniel Boyes in a cap and plaid shirt, the river and mountains behind." sizes="96px" pos="50% 30%" />
+            <p><b>Daniel Boyes</b> Executive Director</p>
+          </div>
+          <a class="btn btn--light" href={tel(site.tel)}>Call {site.phone}</a>
+          <a class="link" href={mail(site.email)}>{site.email}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="volunteer" aria-labelledby="volunteer-title">
+    <div class="wrap split">
+      <div class="split__main">
+        <h2 id="volunteer-title">Volunteer</h2>
+        <p class="part__lead">Volunteer and youth events encourage community members to get involved and connected with the Rio Grande.</p>
+      </div>
+      <div class="slip">
+        <h3 class="slip__title">How to join</h3>
+        <div class="slip__body">
+          <a class="btn btn--light" href={mail(site.email)}>Email to volunteer</a>
+          <a class="link" href="/volunteer/">More ways to get involved</a>
+        </div>
+      </div>
+      <Shot name="volunteers-planting-willows" alt="A volunteer kneels to plant a willow cutting on a rocky bank while another stands with a shovel and a green bucket of willow stems." stamp="Phase 5 volunteer day" caption="Planting willow cuttings on a rocky bank." class="split__photo" />
+    </div>
+  </section>
+</Base>

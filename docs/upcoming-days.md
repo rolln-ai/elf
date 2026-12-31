@@ -71,6 +71,7 @@ Each line comes from the organization's own site, and every URL loaded (HTTP 200
 | Organization | City | Official site | What they do (from their site) |
 | --- | --- | --- | --- |
 | La Puente | Alamosa | https://www.lapuentehome.org/ | Meets families "with shelter, food, and the support that rebuilds lives" in the San Luis Valley (home page). **Published Dec 15, 2026 (Day 15)** |
+| Rio Grande Headwaters Restoration Project | Alamosa | https://riograndeheadwaters.org/ | "Working to improve the health and function of the Rio Grande Headwaters in Colorado through holistic river restoration" (home page description). **Started Dec 31, 2026 (Day 31)** |
 
 ## Eastern Plains
 

@@ -1,0 +1,108 @@
+---
+import fs from 'node:fs';
+import { demo, indexable, official, origin, site, tel, mail } from '../lib/site';
+import { HEADER, MAP } from '../lib/nav';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  /** Which header link this page sits under. */
+  section?: string;
+}
+const path = Astro.url.pathname;
+// Each page shares its own card from scripts/og.mjs when there is one, and the home card otherwise.
+const ogKey = path.replace(/^\/|\/$/g, '').replace(/\//g, '-');
+const own = ogKey && fs.existsSync(`public/og/${ogKey}.jpg`);
+const { title, description, noindex = false, section } = Astro.props;
+const image = own ? `/og/${ogKey}.jpg` : '/og/home.jpg';
+const imageAlt = own ? `${title}, ${site.name}, Alamosa, Colorado.` : 'A man sets a tall willow clump into a riverbank while an excavator works from the river, beside the words of the Rio Grande Headwaters Restoration Project mission.';
+const full = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const ld = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'NGO', name: site.name, url: origin + '/', logo: origin + '/images/logo.png',
+  telephone: `+1-${site.phone.replace(/\./g, '-')}`, email: site.email, sameAs: [site.facebook],
+  address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: 'Alamosa', addressRegion: 'CO', postalCode: '81101', addressCountry: 'US' },
+  parentOrganization: { '@type': 'NGO', name: site.foundation, foundingDate: '2004' },
+}).replace(/</g, '\\u003c');
+const lit = (href: string, key: string) => (href === path ? 'page' : section === key ? 'true' : undefined);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {(!indexable || noindex) && <meta name="robots" content="noindex, nofollow">}
+  <title>{full}</title>
+  <meta name="description" content={description}>
+  {!noindex && <link rel="canonical" href={`${origin}${path}`}>}
+  <meta name="theme-color" content="#005496">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={site.name}>
+  <meta property="og:title" content={full}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={`${origin}${path}`}>
+  <meta property="og:image" content={origin + image}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={imageAlt}>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script is:inline src="/js/site.js"></script>
+  {path === '/' && <script is:inline type="application/ld+json" set:html={ld} />}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the main content</a>
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}>
+        <img class="brand__waves" src="/images/logo-waves.webp" width="320" height="64" alt="">
+        <span class="brand__name">Rio Grande Headwaters <span>Restoration Project</span></span>
+      </a>
+      <button class="top__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="top__nav" id="nav" aria-label="Main">
+        {HEADER.map(([text, href, key]) => <a href={href} aria-current={lit(href, key)}>{text}</a>)}
+        <a class="top__navtel" href={tel(site.tel)}>Call {site.phone}</a>
+      </nav>
+      <a class="top__tel" href={tel(site.tel)}>{site.phone}</a>
+      <a class="btn top__give" href={site.donate}>Donate</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><slot /></main>
+  <footer class="foot" id="contact">
+    <div class="wrap">
+      <div class="foot__grid">
+        <div class="foot__office">
+          <h2>The office</h2>
+          <div class="row"><p class="row__label">Address</p><p class="row__value"><a class="link" href={site.map}>{site.street}, {site.city}</a></p></div>
+          <div class="row"><p class="row__label">Phone</p><p class="row__value"><a class="link" href={tel(site.tel)}>{site.phone}</a></p></div>
+          <div class="row"><p class="row__label">Email</p><p class="row__value"><a class="link" href={mail(site.email)}>{site.email.split('@')[0]}@<wbr>{site.email.split('@')[1]}</a></p></div>
+          <div class="row"><p class="row__label">Follow</p><p class="row__value"><a class="link" href={site.facebook}>Facebook</a></p></div>
+        </div>
+        <div class="foot__mark">
+          <img src="/images/logo-lockup.webp" width="520" height="330" loading="lazy" alt={`${site.foundation}, ${site.name}`}>
+        </div>
+      </div>
+      <div class="foot__map">
+        {MAP.map(([head, links]) => (
+          <nav aria-label={head}>
+            <h2>{head}</h2>
+            <ul>{links.map(([text, href]) => <li><a class="link" href={href} aria-current={href === path ? 'page' : undefined}>{text}</a></li>)}</ul>
+          </nav>
+        ))}
+      </div>
+      <div class="foot__small">
+        <p>The {site.foundation} is a 501 (c) 3 public foundation, and contributions are tax deductible. Photos: {site.name}.</p>
+        {!indexable && <p>This is a volunteer-built rebuild of the {site.name} website, not their official site (<a class="link" href={official + '/'}>riograndeheadwaters.org</a>). The code is open source on <a class="link" href={demo.repo}>GitHub</a>, and I’m happy to help refine it at <a class="link" href={mail(demo.email)}>{demo.email}</a>. <a class="link" href={demo.hub}>See the other Colorado nonprofit sites in this series.</a></p>}
+      </div>
+    </div>
+  </footer>
+  <nav class="bar" aria-label="Donate or call">
+    <a class="btn btn--light" href={site.donate}>Donate</a>
+    <a class="link" href={tel(site.tel)}>Call {site.phone}</a>
+  </nav>
+</body>
+</html>

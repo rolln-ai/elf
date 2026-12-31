@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Order from '../components/Order.astro';
+import { site, tel } from '../lib/site';
+---
+<Base title="This page was retired" description="This old page was retired when the site was rebuilt." noindex>
+  <div class="wrap sheet page">
+    <header class="page__head">
+      <h1>This page was retired.</h1>
+      <p class="page__lead">It was an old page that has no replacement on the new site.</p>
+    </header>
+    <div class="page__body">
+      <div class="rows blk">
+        <div class="row"><p class="row__label">Projects</p><p class="row__value"><a class="link" href="/current-projects/">Current projects</a></p></div>
+        <div class="row"><p class="row__label">The office</p><p class="row__value"><a class="link" href={tel(site.tel)}>Call {site.phone}</a></p></div>
+        <div class="row"><p class="row__label">Home</p><p class="row__value"><a class="link" href="/">Rio Grande Headwaters Restoration Project</a></p></div>
+      </div>
+    </div>
+    <Order />
+  </div>
+</Base>

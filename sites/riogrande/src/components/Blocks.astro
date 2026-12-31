@@ -1,0 +1,87 @@
+---
+// Renders a page's blocks from its YAML file (src/content/pages/). See HANDOFF.md, "Edit a page".
+import Row from './Row.astro';
+import Shot from './Shot.astro';
+import { shown } from '../lib/site';
+interface Props { blocks: any[]; projects?: { id: string; data: any }[] }
+const { blocks, projects = [] } = Astro.props;
+const list = (status: string) => projects.filter((p) => p.data.project?.status === status).sort((a, b) => a.data.project.order - b.data.project.order);
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+{blocks.filter(shown).map((b) => {
+  const id = b.id || (b.heading ? slug(b.heading) : undefined);
+  if (b.type === 'text') return (
+    <section class="blk" id={id} lang={b.lang}>
+      {b.heading && <h2>{b.heading}</h2>}
+      {b.body.map((p: string) => <p>{p}</p>)}
+      {b.link && <p><a class="link" href={b.link.href}>{b.link.text}</a></p>}
+    </section>
+  );
+  if (b.type === 'rows') return (
+    <section class="blk" id={id} lang={b.lang}>
+      {b.heading && <h2>{b.heading}</h2>}
+      {b.lead && <p class="blk__lead">{b.lead}</p>}
+      <div class="rows">{b.rows.map((r: any) => <Row {...r} />)}</div>
+    </section>
+  );
+  if (b.type === 'list') return (
+    <section class="blk" id={id} lang={b.lang}>
+      {b.heading && <h2>{b.heading}</h2>}
+      {b.lead && <p class="blk__lead">{b.lead}</p>}
+      <ul class="ticks">{b.items.map((i: string) => <li>{i}</li>)}</ul>
+    </section>
+  );
+  if (b.type === 'entries') return (
+    <section class="blk" id={id} lang={b.lang}>
+      {b.heading && <h2>{b.heading}</h2>}
+      {b.lead && <p class="blk__lead">{b.lead}</p>}
+      {b.entries.map((e: any) => (
+        <article class="entry" id={e.id || slug(e.name)}>
+          <div class="damage">
+            {e.tag && <p class="damage__label">{e.tag}</p>}
+            {b.heading ? <h3>{e.name}</h3> : <h2 class="h3">{e.name}</h2>}
+          </div>
+          {e.photo && <Shot name={e.photo.key} alt={e.photo.alt} caption={e.photo.caption} stamp={e.photo.stamp} pos={e.photo.pos} wide={e.photo.wide} />}
+          {e.body?.map((p: string) => <p class="entry__p">{p}</p>)}
+          {e.rows?.map((r: any) => <Row {...r} />)}
+          {e.link && <p class="entry__link"><a class="link" href={e.link.href}>{e.link.text}</a></p>}
+        </article>
+      ))}
+    </section>
+  );
+  if (b.type === 'photo') return <Shot name={b.key} alt={b.alt} caption={b.caption} stamp={b.stamp} pos={b.pos} wide={b.wide} class="blk__shot" />;
+  if (b.type === 'photos') return (
+    <div class="duo blk__shot">{b.photos.map((p: any) => <Shot name={p.key} alt={p.alt} caption={p.caption} stamp={p.stamp} pos={p.pos} sizes="(min-width: 90em) 416px, (min-width: 45em) 46vw, 100vw" />)}</div>
+  );
+  if (b.type === 'links') return (
+    <section class="blk" id={id} lang={b.lang}>
+      {b.heading && <h2>{b.heading}</h2>}
+      {b.lead && <p class="blk__lead">{b.lead}</p>}
+      <ul class={b.links.length > 12 ? 'docs docs--long' : 'docs'}>{b.links.map((l: any) => <li><a class="link" href={l.href}>{l.text}</a>{l.note && <span class="docs__note">{l.note}</span>}</li>)}</ul>
+    </section>
+  );
+  if (b.type === 'warn') return (
+    <section class="warn" id={id}>
+      <h2 class="warn__title">{b.title}</h2>
+      {b.body.map((p: string) => <p>{p}</p>)}
+      {b.link && <p><a class="link" href={b.link.href}>{b.link.text}</a></p>}
+    </section>
+  );
+  if (b.type === 'projects') return (
+    <section class="blk" id={id} lang={b.lang}>
+      {b.heading && <h2>{b.heading}</h2>}
+      {list(b.status).map((p) => (
+        <article class="entry" id={p.id}>
+          <div class="damage">
+            {p.data.project.tag && <p class="damage__label">{p.data.project.tag}</p>}
+            {b.heading ? <h3><a href={`/${p.id}/`}>{p.data.title}</a></h3> : <h2 class="h3"><a href={`/${p.id}/`}>{p.data.title}</a></h2>}
+          </div>
+          {p.data.photo && <Shot name={p.data.photo.key} alt={p.data.photo.alt} stamp={p.data.photo.stamp} pos={p.data.photo.pos} wide />}
+          <p class="entry__p">{p.data.project.line}</p>
+          <p class="entry__link"><a class="link" href={`/${p.id}/`} aria-label={`${p.data.title}: the project page`}>Project page</a></p>
+        </article>
+      ))}
+    </section>
+  );
+  return null;
+})}

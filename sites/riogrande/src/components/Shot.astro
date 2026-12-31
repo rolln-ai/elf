@@ -1,0 +1,13 @@
+---
+// A photo in its frame, with the stamp (when it was taken, or what it records) and a caption.
+import Pic from './Pic.astro';
+interface Props { name: string; alt: string; caption?: string; stamp?: string; pos?: string; wide?: boolean; sizes?: string; eager?: boolean; class?: string }
+const { name, alt, caption, stamp, pos, wide, sizes, eager, class: cls } = Astro.props;
+---
+<figure class:list={['shot', cls]}>
+  <div class:list={['shot__frame', { 'shot__frame--wide': wide }]}>
+    <Pic name={name} alt={alt} pos={pos} sizes={sizes} eager={eager} />
+    {stamp && <span class="stamp">{stamp}</span>}
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

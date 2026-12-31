@@ -2,7 +2,7 @@
 
 55 images in `photos/`, taken from 124 candidates on the live site (GoDaddy's own stock images, screenshots, logos, and icons were skipped). All are 1600 px wide or less, WebP, with camera metadata and GPS removed. `photos/_sources.json` lists each original file, its full-size URL, and the pages it appears on. Credit every use as "Photos: Rio Grande Headwaters Restoration Project." The file name of `beaver-pond-pair` suggests a photographer credit ("Christi Bode"); the build should confirm it with the org.
 
-**Privacy check, done before the first commit:** every people photo was viewed at full size for signs, name tags, printed names on shirts or hard hats, and paperwork. None carry a readable name. Group photos with children (`volunteer-day-group`) were published by the org on /phase-5. Don't name anyone in a photo except the four staff headshots, which the org labels on /about-us-1. The four people in `staff-team-river-snow` are not labeled on the site, so don't name them.
+**Privacy check, done before the first commit:** every people photo was viewed at full size for signs, name tags, printed names on shirts or hard hats, and paperwork. The security review later found readable private text in one classroom photo, so that photo was withdrawn for privacy and is not used anywhere on the site. Zoom in on whiteboards, flip charts, and papers too, not only signs and name tags. Group photos with children (`volunteer-day-group`) were published by the org on /phase-5. Don't name anyone in a photo except the four staff headshots, which the org labels on /about-us-1. The four people in `staff-team-river-snow` are not labeled on the site, so don't name them.
 
 Sizes are the WebP sizes in `photos/`. **Full-bleed** marks the strongest candidates for a big image of the org's own people and places.
 
@@ -20,7 +20,6 @@ Sizes are the WebP sizes in `photos/`. **Full-bleed** marks the strongest candid
 | `bank-visit-group.webp` | 1600×1200 | A group stands on a restored bank at a river bend, bare trees and a blue sky behind. | Alamosa NWR. |
 | `diversion-tour.webp` | 1600×1200 | A group stands on a gravel pad beside a low diversion where the river spills white. | Rio Grande Canal. |
 | `water-leaders-guides.webp` | 1600×1200 | Three smiling course participants at a table hold up Citizen's Guides to Colorado water; others in the room behind. | Water Leaders Course. Faces are large. |
-| `water-leaders-classroom.webp` | 1600×1200 | A meeting room seen from the back: a speaker at a lectern, a whiteboard, rows of attendees. | Water Leaders Course. |
 | `beaver-pond-pair.webp` | 1600×1200 | Two people stand at the edge of a still beaver pond among tall green plants, the river and willows beyond. | Home slideshow. |
 | `pair-walking-rock-bank.webp` | 1600×1200 | Two people walk a path above a rock-lined pool, white clouds over the valley. | |
 | `fence-building-meadow.webp` | 1600×497 | Wide: a worker builds a buck-and-rail fence across a green meadow. | Very wide crop. Park Creek. |

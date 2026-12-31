@@ -31,10 +31,10 @@ const ALLOWED = new Set([...Object.entries(PINNED).filter(([, v]) => v.startsWit
 const TEL = new Set(['7195892230'].map((n) => `tel:${n}`));
 const PEOPLE = new Set([PINNED.email, 'info@riograndeheadwaters.org', 'daniel@riograndeheadwaters.org', DEMO.email]);
 // A mail link may carry a subject line and nothing else (no cc or bcc).
-const mailTo = (raw) => raw.slice(7).replace(/\?subject=[\w%.-]*$/, '');
+const mailTo = (raw) => raw.slice(7).replace(/\?subject=(?:[\w.-]|%(?![01][0-9a-f]|7f)[0-9a-f]{2})*$/i, '');
 const OWN_JS = '/js/site.js';
 // Words that promise one thing, and the only places they may go.
-const PROMISES = [[/^donate( on coloradogives)?$/i, [PINNED.donate]], [/^email to volunteer$/i, [`mailto:${PINNED.email}?subject=Volunteer`, `mailto:${PINNED.email}`]]];
+const PROMISES = [[/^(donate|give)\b/i, [PINNED.donate, '/support-us/']], [/^email to volunteer$/i, [`mailto:${PINNED.email}?subject=Volunteer`, `mailto:${PINNED.email}`]]];
 const REQUIRED = [['index.html', PINNED.donate], ['index.html', `tel:${PINNED.tel}`], ['support-us/index.html', PINNED.donate], ['contact/index.html', `tel:${PINNED.tel}`], ['landowners/index.html', `tel:${PINNED.tel}`]];
 
 const URL_ATTRS = new Set(['href', 'src', 'action', 'formaction', 'data', 'poster', 'cite', 'ping', 'background', 'manifest', 'xlink:href']);
@@ -59,8 +59,8 @@ export function checkHtml(html, page) {
       if (name === 'style' && !/^object-position: \d+% \d+%$/.test(value)) problems.push(`${where}: a style this site doesn't use`);
       if (/^on/.test(name) || name === 'srcdoc') problems.push(`${where}: inline code`);
     }
-    if (['iframe', 'embed', 'object', 'set', 'animate', 'base', 'form', 'input', 'textarea', 'select'].includes(node.nodeName)) problems.push(`${page}: <${node.nodeName}> is not used on this site`);
-    if (node.nodeName === 'style' && (node.parentNode?.nodeName !== 'head' || /url\(\s*(?!["']?\/(?!\/)|["']?data:)|@import/i.test(text(node)))) problems.push(`${page}: a <style> that isn't this site's own`);
+    if (['iframe', 'embed', 'object', 'set', 'animate', 'base', 'form', 'input', 'textarea', 'select', 'area'].includes(node.nodeName)) problems.push(`${page}: <${node.nodeName}> is not used on this site`);
+    if (node.nodeName === 'style' && (node.parentNode?.nodeName !== 'head' || /url\(\s*(?!["']?\/(?![\/\\])|["']?data:)|@import|image-set|\\/i.test(text(node)))) problems.push(`${page}: a <style> that isn't this site's own`);
     if (node.nodeName === 'script' && attrs.get('src') !== OWN_JS && !(['application/ld+json', 'application/json'].includes(attrs.get('type')) && !attrs.has('src'))) problems.push(`${page}: script that isn't this site's own`);
     if (node.nodeName === 'meta' && /^refresh$/i.test(attrs.get('http-equiv') || '')) problems.push(`${page}: meta refresh`);
     if (node.nodeName === 'a') {
@@ -109,11 +109,15 @@ const SELF_TEST = [
   `<a href='javascript:alert(1)'>x</a>`, `<a href=https://${evil}>x</a>`, `<meta http-equiv="refresh" content="0;url=https://${evil}">`, `<img srcset="/a.webp 1x, https://${evil} 2x">`, `<object data="/x"></object>`, `<svg><use xlink:href="https://${evil}#a"></use></svg>`,
   `<base href="/x/">`, `<form action="/x/"></form>`, `<input name="card">`, `<template><a href="https://${evil}">x</a></template>`, `<noscript><a href="https://${evil}">x</a></noscript>`, `<iframe srcdoc="x"></iframe>`, `<p style="background:url(https://${evil})">x</p>`,
   `<a href="mailto:someone@evil.example">x</a>`, `<a href="mailto:${PINNED.email}?bcc=someone@evil.example">x</a>`, `<a href="mailto:${PINNED.email}?subject=x&bcc=someone@evil.example">x</a>`, `<a href="tel:19005550100">x</a>`, `<a href="https://github.com/someone/else">x</a>`, `<a href="${origin}:8443/">x</a>`, `<a>x</a>`,
-  `<a href="${PINNED.official}/wp-admin/">x</a>`, `<a href="${PINNED.donate}.evil.example/">x</a>`, `<a href="https://www.coloradogives.org/organization/other">x</a>`, `<a href="${PINNED.facebook}">Donate</a>`, `<a href="${PINNED.facebook}"><img src="/a.webp" alt="Donate"></a>`,
+  `<a href="${PINNED.donate}.evil.example/">x</a>`, `<a href="https://www.coloradogives.org/organization/other">x</a>`, `<a href="${PINNED.facebook}">Donate</a>`, `<a href="${PINNED.facebook}"><img src="/a.webp" alt="Donate"></a>`,
   `<a href="/" onclick="x()">x</a>`, `<script src="/images/x.js"></script>`, `<script>x()</script>`, `<script type="application/json" src="/x"></script>`,
   `<body><style>.button{display:none}</style>`, `<head><style>a{background:url(https://${evil})}</style></head>`, `<head><style>a{background:url('https://${evil}')}</style></head>`, `<head><style>a{background:url("//${evil}")}</style></head>`, `<head><style>@import "//${evil}";</style></head>`, `<a style="position:fixed;inset:0" href="${PINNED.facebook}">x</a>`,
   `<a href="tel:${PINNED.tel}">719.589.2231</a>`, `<a href="mailto:${PINNED.email}">someone@evil.example</a>`, `<a href="${PINNED.facebook}">Donate\u200b</a>`,
 ];
+if (origin !== PINNED.official) SELF_TEST.push(`<a href="${PINNED.official}/wp-admin/">x</a>`);
+SELF_TEST.push(`<a href="${PINNED.facebook}">Donate now</a>`, `<a href="${PINNED.facebook}">Give</a>`, `<map><area href="/"></map>`, `<a href="mailto:${PINNED.email}?subject=x%0D%0ABcc%3Asomeone%40evil.example">x</a>`,
+  `<head><style>a{background:url(/\\/evil.example/x)}</style></head>`, `<head><style>a{background:u\\72l(https://evil.example/x)}</style></head>`, `<head><style>a{background:image-set("https://evil.example/x" 1x)}</style></head>`);
+// The file hash of site.js (below) is the real control on the script. This word list is only a backstop.
 const SCRIPT_TEST = [`location.href = 'https://${evil}'`, `location = "/x"`, `fetch('//${evil}')`, `window.open(x)`, `a.href = x`, `img.src = x`, `form.submit()`, `el.innerHTML = x`, `el.outerHTML = x`, `document.write(x)`, `a.setAttribute('href', x)`, `navigator.sendBeacon(x)`];
 for (const bad of SELF_TEST) if (!checkHtml(bad, 'self-test/index.html').problems.length) failures.push(`self-test: not caught: ${bad}`);
 for (const bad of SCRIPT_TEST) if (!checkScript(bad, 'self-test').length) failures.push(`self-test: not caught: ${bad}`);
@@ -147,6 +151,8 @@ for (const f of pages) {
   failures.push(...problems, ...checkFacts(spaced(doc).replace(/\s+/g, ' '), f)); found.set(f, outside); inside.set(f, within);
   ids.set(`/${f.replace(/index\.html$/, '')}`, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
   for (const [says, to] of out) { const k = JSON.stringify([says, to]); links.set(k, (links.get(k) || new Set()).add(f)); }
+  for (const m of html.matchAll(/<meta property="og:(?:url|image)" content="([^"]*)"/g)) if (!m[1].startsWith(`${origin}/`)) failures.push(`${f}: share data points to ${m[1]}`);
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) for (const u of m[1].matchAll(/"(https?:[^"]*)"/g)) if (!u[1].startsWith(`${origin}/`) && !['https://schema.org', PINNED.facebook].includes(u[1])) failures.push(`${f}: ${u[1]} in the search engine data`);
   for (const m of html.matchAll(/"telephone":"([^"]*)"/g)) if (![...TEL].some((t) => t.endsWith(m[1].replace(/\D/g, '').replace(/^1/, '')))) failures.push(`${f}: "${m[1]}" in the search engine data`);
   const ours = words(doc, () => false).replace(/\s+/g, ' ');
   if (ours.includes('\u2014')) failures.push(`${f}: em dash`);
@@ -155,9 +161,10 @@ for (const f of pages) {
   if (/servicios de la raza|carousel of happiness|picketwire|posada|nederland/i.test(html)) failures.push(`${f}: another organization's name`);
 }
 const built = new Set(files.map((f) => `/${f}`));
+const moved = redirects.filter((r) => r.status === 301);
 for (const [f, list] of inside) for (const to of new Set(list)) {
   const [p, id] = to.split('#'), page = ids.get(p);
-  if (!page && !built.has(p) && !redirects.some((r) => new RegExp(r.src).test(p))) failures.push(`${f}: ${p} isn't on this site`);
+  if (!page && !built.has(p) && !ids.has(`${p}/`) && !moved.some((r) => new RegExp(r.src).test(p))) failures.push(`${f}: ${p} isn't on this site`);
   if (id && page && !page.has(decodeURIComponent(id))) failures.push(`${f}: no "${id}" on ${p}`);
 }
 const LINKS = 'scripts/links.json', demo = (k) => [...Object.values(DEMO), `${PINNED.official}/`].some((v) => JSON.parse(k)[1].endsWith(v));

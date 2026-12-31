@@ -1,0 +1,740 @@
+/* The repair record: Rio Grande Headwaters Restoration Project (concept).
+   One typeface, four sizes plus one display size, one spacing scale, four colors. */
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Colors: valley sand from their photos, and their own two blues. */
+  --sand: #efe7d8;
+  --blue: #005496;
+  --ink: #00315c;
+  --white: #ffffff;
+
+  /* Type: four sizes and one display size. */
+  --t-small: 1rem;
+  --t-body: 1.125rem;
+  --t-lead: 1.375rem;
+  --t-head: 1.75rem;
+  --t-display: clamp(1.625rem, 0.875rem + 2.5vw, 2.875rem);
+
+  /* One spacing scale. */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 72px;
+  --s9: 112px;
+
+  /* One container and one set of column lines. */
+  --pad: clamp(16px, 4.5vw, 72px);
+  --gap: 16px;
+  --top: 60px;
+}
+
+@media (min-width: 45em) {
+  :root { --gap: 24px; --top: 68px; }
+}
+
+@media (min-width: 75em) {
+  :root { --top: 76px; }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--top) + var(--s5));
+}
+
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--t-body);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+h1, h2, h3, p, ul, figure { margin: 0; }
+p, figcaption { text-wrap: pretty; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+b { font-weight: 800; }
+
+h1, h2 {
+  font-size: var(--t-display);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(1296px + 2 * var(--pad));
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.skip {
+  position: absolute;
+  left: var(--s4);
+  top: -100px;
+  z-index: 30;
+  padding: var(--s3) var(--s4);
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 700;
+}
+.skip:focus { top: var(--s2); }
+
+/* Links and buttons. Anything pressable is underlined or a solid block, and at least 44 px tall. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.link:hover { text-decoration-thickness: 4px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--s2) var(--s5);
+  border: 2px solid var(--blue);
+  border-radius: 4px;
+  background: var(--blue);
+  color: var(--white);
+  font-size: var(--t-body);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.btn:hover { background: var(--ink); border-color: var(--ink); }
+
+.btn--light {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--ink);
+}
+.btn--light:hover { background: var(--sand); border-color: var(--sand); }
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.order :focus-visible,
+.slip:not(.slip--sand) :focus-visible,
+.bar :focus-visible,
+.flood__lead :focus-visible { outline-color: var(--white); }
+
+/* Header */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--white);
+  border-bottom: 4px solid var(--blue);
+}
+
+.top__in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  min-height: calc(var(--top) - 4px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  margin-right: auto;
+  color: var(--blue);
+  font-size: var(--t-small);
+  font-weight: 800;
+  line-height: 1.15;
+  text-decoration: none;
+}
+.brand__waves { width: 56px; }
+.brand__name span { display: block; }
+
+.top__nav a,
+.top__tel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.top__nav a:hover,
+.top__tel:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+.top__give { min-height: 44px; padding-inline: var(--s4); font-size: var(--t-small); }
+
+.top__menu {
+  min-height: 44px;
+  padding: 0 var(--s4);
+  border: 2px solid var(--blue);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--blue);
+  font: inherit;
+  font-size: var(--t-small);
+  font-weight: 800;
+  cursor: pointer;
+}
+.top__menu[aria-expanded="true"] { background: var(--blue); color: var(--white); }
+
+/* Below 1200 px the section links sit behind Menu. Without JavaScript they show as a plain row. */
+@media (max-width: 74.99em) {
+  .top__in { flex-wrap: wrap; }
+  .top__nav {
+    order: 5;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--s5);
+    width: 100%;
+    border-top: 2px solid var(--blue);
+  }
+  .js .top__nav {
+    position: absolute;
+    top: 100%;
+    left: var(--pad);
+    right: var(--pad);
+    display: none;
+    width: auto;
+    padding: 0 var(--s4);
+    border: 4px solid var(--blue);
+    border-top: 0;
+    background: var(--white);
+  }
+  .js .top--open .top__nav { display: block; }
+  .js .top__nav a {
+    display: flex;
+    min-height: 52px;
+    border-top: 2px solid var(--sand);
+    font-size: var(--t-body);
+  }
+  .js .top__nav a:first-child { border-top: 0; }
+  html:not(.js) .top__menu { display: none; }
+}
+
+@media (max-width: 44.99em) {
+  .top__tel,
+  .top__give { display: none; }
+}
+
+@media (max-width: 22.49em) {
+  .brand__waves { display: none; }
+}
+
+@media (min-width: 75em) {
+  .top__menu,
+  .top__tel { display: none; }
+  .brand__waves { width: 104px; }
+  .top__nav { display: flex; gap: var(--s5); }
+  .top__in { gap: var(--s5); }
+}
+
+/* The sheet: the hero and the record on the left eight columns, the work order on the right four. */
+.hero {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--s4);
+}
+
+.hero__photo {
+  order: -1;
+  margin-inline: calc(-1 * var(--pad));
+  margin-bottom: var(--s4);
+}
+.hero__photo img {
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  object-position: 62% 46%;
+}
+.hero__photo figcaption { display: none; }
+
+.hero__lead {
+  margin-top: var(--s3);
+  max-width: 44em;
+  line-height: 1.45;
+}
+
+/* The work order */
+.order {
+  margin-inline: calc(-1 * var(--pad));
+  background: var(--blue);
+  color: var(--white);
+}
+
+.order__title,
+.slip__title {
+  padding: var(--s2) var(--pad);
+  background: var(--ink);
+  color: var(--white);
+  font-size: var(--t-body);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.order__list { padding: 0 var(--pad); }
+
+.order__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 124px;
+  column-gap: var(--s3);
+  align-items: start;
+  padding-block: var(--s3);
+  border-top: 2px solid var(--ink);
+}
+.order__item:first-child { border-top: 0; }
+
+.order__item h3 {
+  font-size: var(--t-body);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.order__item h3 { align-self: end; }
+.order__item p { grid-column: 1; align-self: start; line-height: 1.35; }
+
+.order__act {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  display: grid;
+  justify-items: start;
+}
+.order__act .btn { width: 100%; padding-inline: var(--s2); }
+.order .link,
+.slip:not(.slip--sand) .link,
+.bar .link { color: var(--white); }
+
+@media (max-width: 44.99em) {
+  .order__more {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 45em) {
+  .brand { gap: var(--s3); }
+  .brand__waves { width: 84px; }
+  .hero__photo img { height: 184px; object-position: 60% 40%; }
+  .hero__lead { font-size: var(--t-lead); line-height: 1.4; }
+  .order { margin-inline: 0; }
+  .order__title { padding-inline: var(--s5); font-size: var(--t-lead); }
+  .order__list { padding-inline: var(--s5); }
+  .order__item { grid-template-columns: minmax(0, 1fr) 256px; column-gap: var(--gap); }
+  .order__item h3 { font-size: var(--t-lead); }
+}
+
+@media (min-width: 75em) {
+  .sheet {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: start;
+  }
+  .hero {
+    grid-column: 1 / span 8;
+    grid-row: 1;
+    padding-top: var(--s7);
+    padding-bottom: 0;
+  }
+  .hero__photo {
+    order: 0;
+    margin: var(--s6) 0 0;
+  }
+  .hero__photo img { height: auto; aspect-ratio: 5 / 3; }
+  .hero__photo figcaption { display: block; }
+  .hero__lead { margin-top: var(--s5); }
+
+  .order {
+    grid-column: 9 / span 4;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: calc(var(--top) + var(--s5));
+    margin-top: var(--s7);
+    max-height: calc(100vh - var(--top) - var(--s6));
+    overflow: auto;
+  }
+  .order__title { padding-block: var(--s3); }
+  .order__item { display: block; padding-block: var(--s4); }
+  .order__item p { margin-top: var(--s1); }
+  .order__act { margin-top: var(--s2); column-gap: var(--s5); display: flex; flex-wrap: wrap; }
+  .order__act .btn { padding-inline: var(--s5); }
+
+  .record {
+    grid-column: 1 / span 8;
+    grid-row: 2;
+  }
+}
+
+/* The record */
+.record { padding-top: var(--s8); }
+.record__lead {
+  margin-top: var(--s3);
+  max-width: 34em;
+}
+
+.entry { margin-top: var(--s7); }
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--s1);
+  padding-block: var(--s4);
+  border-top: 2px solid var(--blue);
+}
+.row__label {
+  color: var(--blue);
+  font-size: var(--t-small);
+  font-weight: 800;
+  line-height: 1.5;
+}
+.damage {
+  padding: var(--s3) var(--s4) var(--s4);
+  background: var(--ink);
+  color: var(--white);
+}
+.damage__label {
+  color: var(--sand);
+  font-size: var(--t-small);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.damage h3 {
+  font-size: var(--t-lead);
+  line-height: 1.15;
+  font-weight: 800;
+  text-wrap: balance;
+}
+.row__value .link { margin-top: var(--s1); }
+
+figcaption {
+  margin-top: var(--s2);
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+
+.shot { margin-bottom: var(--s5); }
+.shot__frame,
+.heal__frame {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--ink);
+}
+.shot__frame--wide { aspect-ratio: 16 / 9; }
+.shot__frame img,
+.heal__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The stamp: when a photo was taken, or what it records. */
+.stamp {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: var(--s1) var(--s3);
+  background: var(--ink);
+  color: var(--white);
+  font-size: var(--t-small);
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.warn {
+  padding: var(--s4) var(--s4) var(--s5);
+  background: var(--blue);
+  color: var(--white);
+}
+.warn__title {
+  margin-bottom: var(--s2);
+  font-size: var(--t-lead);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+/* The one real pair. By default both photos show side by side, each with its own caption. */
+.heal {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--s4);
+  margin-bottom: var(--s5);
+}
+.heal__line { display: none; }
+
+@media (min-width: 45em) {
+  .record__lead { font-size: var(--t-lead); line-height: 1.4; }
+  .row {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+  .row__label { grid-column: span 2; padding-top: 2px; }
+  .row__value { grid-column: span 6; }
+  .damage { padding: var(--s3) var(--s5) var(--s4); }
+  .warn { padding-inline: var(--s5); }
+  .damage h3 { font-size: var(--t-head); }
+  .duo,
+  .heal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+  .entry { margin-top: var(--s8); }
+}
+
+/* The signature motion: as the pair crosses the screen, the bare bank of the "Before" photo is
+   wiped over, from the right, by the planted bank of 2022. Off for reduced motion and where scroll timelines are missing. */
+@keyframes heal-wipe {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes heal-line {
+  from { left: 100%; }
+  to { left: -4px; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .heal {
+      overflow-x: clip;
+      view-timeline-name: --heal;
+      view-timeline-axis: block;
+    }
+    .heal__before,
+    .heal__after { display: contents; }
+    .heal__frame { grid-area: 1 / 1 / 2 / -1; }
+    .heal figcaption { margin-top: 0; }
+    .heal__before figcaption { grid-area: 2 / 1; }
+    .heal__after figcaption { grid-area: 3 / 1; }
+    .heal__after .stamp { left: auto; right: 0; }
+
+    .heal__after .heal__frame {
+      animation: heal-wipe linear both;
+    }
+    .heal__line {
+      display: block;
+      grid-area: 1 / 1 / 2 / -1;
+      justify-self: start;
+      position: relative;
+      width: 4px;
+      background: var(--white);
+      pointer-events: none;
+      animation: heal-line linear both;
+    }
+    html .heal__after .heal__frame,
+    html .heal__line {
+      animation-timeline: --heal;
+      animation-range: cover 20% cover 52%;
+    }
+
+    @media (min-width: 45em) {
+      .heal__after figcaption { grid-area: 2 / 2; }
+    }
+  }
+}
+
+/* The reach: one full-width photo of a finished repair, between the record and the newest damage. */
+.reach { margin-top: var(--s8); }
+.reach img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.reach figcaption {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-top: 0;
+  padding-block: var(--s3);
+}
+.reach .stamp { position: static; flex: none; }
+
+@media (min-width: 45em) {
+  .reach img { aspect-ratio: 5 / 2; }
+}
+
+/* Lower sections keep the sheet's split: eight columns of content, four of action. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--s5);
+}
+
+.flood {
+  padding-block: var(--s8);
+  background: var(--ink);
+  color: var(--white);
+}
+.flood__entry {
+  margin-bottom: var(--s3);
+  color: var(--sand);
+  font-weight: 800;
+}
+.flood__lead {
+  margin-top: var(--s4);
+  max-width: 36em;
+}
+
+.slip {
+  background: var(--blue);
+  color: var(--white);
+}
+.slip__body {
+  display: grid;
+  justify-items: start;
+  row-gap: var(--s3);
+  padding: var(--s4) var(--pad) var(--s5);
+}
+.slip--sand {
+  background: var(--sand);
+  color: var(--ink);
+}
+.slip--sand .slip__title { background: var(--blue); }
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+}
+.who img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+}
+.who b { display: block; font-size: var(--t-lead); line-height: 1.2; }
+
+.part { padding-top: var(--s8); }
+.part h2 { margin-bottom: var(--s4); }
+.part__lead { max-width: 36em; }
+.split__photo { margin-bottom: 0; }
+.shot--inrow { margin-block: var(--s3) var(--s2); }
+
+/* Footer: the office, as the last entry. */
+.foot {
+  margin-top: var(--s8);
+  padding-block: var(--s7) var(--s6);
+  border-top: 6px solid var(--blue);
+  background: var(--white);
+}
+.foot h2 { margin-bottom: var(--s5); }
+.foot .row { padding-block: var(--s2); align-items: baseline; }
+.foot .row__label { padding-top: 0; }
+.foot__more { display: grid; }
+.foot__mark img { width: 220px; }
+.foot__small {
+  padding-top: var(--s4);
+  border-top: 2px solid var(--blue);
+  font-size: var(--t-small);
+}
+.foot__small .link { font-size: var(--t-small); }
+
+/* Phone: once the work order has scrolled away, Donate and Call stay in a bar at the bottom. */
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+  justify-items: center;
+  gap: var(--s3);
+  padding: var(--s2) var(--pad) calc(var(--s2) + env(safe-area-inset-bottom));
+  background: var(--ink);
+}
+.bar .btn { width: 100%; }
+.js .bar {
+  visibility: hidden;
+  transform: translateY(100%);
+  transition: transform 0.2s, visibility 0s 0.2s;
+}
+.js .bar.is-on {
+  visibility: visible;
+  transform: none;
+  transition: transform 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .bar,
+  .js .bar.is-on { transition: none; }
+}
+@media (max-width: 44.99em) {
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
+
+@media (min-width: 45em) {
+  .bar { display: none; }
+  .flood__entry,
+  .flood__lead,
+  .part__lead { font-size: var(--t-lead); line-height: 1.4; }
+  .slip__title { padding: var(--s3) var(--s5); font-size: var(--t-lead); }
+  .slip__body { padding-inline: var(--s5); }
+  .part { padding-top: var(--s9); }
+  .reach { margin-top: var(--s9); }
+  .flood { padding-block: var(--s9); }
+  .foot { margin-top: var(--s9); }
+}
+
+@media (min-width: 75em) {
+  .split {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: var(--s6);
+    align-items: start;
+  }
+  .split__main { grid-column: 1 / span 8; }
+  .split__photo { grid-column: 1 / span 8; grid-row: 2; }
+  .slip {
+    grid-column: 9 / span 4;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: calc(var(--top) + var(--s5));
+  }
+  .foot__mark { grid-column: 9 / span 4; justify-self: end; }
+  .foot__mark img { width: 300px; }
+  .foot__small { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: var(--gap); }
+}

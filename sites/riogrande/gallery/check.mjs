@@ -5,7 +5,7 @@ const root = resolve(import.meta.dirname, '../concepts'), out = process.argv[2];
 const keys = (process.argv.slice(3).length ? process.argv.slice(3) : ['opus', 'fable', 'gpt', 'gemini', 'muse']).filter((k) => existsSync(join(root, k, 'index.html')));
 const T = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'";
-const srv = http.createServer(async (q, r) => { try { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; r.writeHead(200, { 'content-type': T[extname(p)] || 'application/octet-stream', 'content-security-policy': CSP }); r.end(await readFile(join(root, p))); } catch { r.writeHead(404); r.end(); } }).listen(0);
+const srv = http.createServer(async (q, r) => { try { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; const body = await readFile(join(root, p)); r.writeHead(200, { 'content-type': T[extname(p)] || 'application/octet-stream', 'content-security-policy': CSP }); r.end(body); } catch { r.writeHead(404); r.end(); } }).listen(0);
 await new Promise((r) => srv.on('listening', r)); const base = `http://localhost:${srv.address().port}`;
 // Both browsers at once, four pages at a time in each.
 const lines = [];

@@ -1,6 +1,6 @@
 # Handoff email: Rio Grande Headwaters Restoration Project
 
-From `templates/handoff-email.md`. **Draft only, not queued or sent.** It waits until Haydn says in the thread that he likes the finished site.
+From `templates/handoff-email.md`. **Queued Dec 31, 2026** as a Gmail draft in haydn@rolln.ai, with both cards and the private note attached, after Haydn said "Ship it" in the thread. Not sent yet.
 
 **From:** haydn@rolln.ai
 **To:** Info@RioGrandeHeadwaters.org, the address on the Restoration Project's own site.
@@ -14,9 +14,9 @@ It opens with your mission and three things a visitor can do (give to flood reco
 
 There's no pressure to use any of it. I'm not selling anything; I just wanted to do a little something to give back. If any of it is useful, the code is open source on GitHub (https://github.com/rolln-ai/elf/tree/main/sites/riogrande), and I'm happy to help refine it, or to host it for you for a year for free, at no cost to you. The other sites in the series are at https://elf.rolln.ai/.
 
-Haydn
+I've also attached a short private note about one photo on your current site, worth a look either way.
 
-*[Attached: Rio Grande Headwaters Restoration Project website, before.jpg and after.jpg]*
+Haydn
 
 ---
 
@@ -24,14 +24,15 @@ Notes for Haydn:
 
 - **Nothing on the preview takes a payment or sends a message.** Donate opens their ColoradoGives page. The newsletter sign-up is an email link for now (there are no forms).
 - **Worth mentioning if they reply:** the PDFs (plans and 201 inventory report cards) are hosted by their GoDaddy site, so cancelling GoDaddy would break those links. The 2007 Strategic Plan link already returns "410 Gone." Both are in `sites/riogrande/docs/suggested-edits.md` and the HANDOFF cutover steps.
-- **GitHub link:** points at the day branch until the merge. Switch it to `main` after merging.
-- **One privacy note for them, sent privately:** it's in the private notes folder as `riogrande-notes-for-the-org.md`, not in this repository. Attach it or paste it below the signature. The history cleanup for the withdrawn photo needs your go-ahead first (see PR #97).
+- **GitHub link:** points at `main` and returns 200 since the merge.
+- **Private note:** attached to the draft as a PDF. The original is on Haydn's Mac in the private notes folder (`riogrande-notes-for-the-org.md`), not in this public repository. It covers one photo on their current site. The history cleanup for the withdrawn photo still needs Haydn's go-ahead.
+- **Cards:** both X cards are attached to the draft as JPEGs.
 
 Checklist:
 
 - [x] Says there's no pressure, that Haydn isn't selling anything, and that it's a small way to give back.
 - [x] Offers to host the site for a year for free, at no cost to them.
-- [ ] The preview URL is the `*.elf.rolln.ai` host and returns 200 (it did at 9:00 MST on December 31; recheck before sending).
-- [ ] The GitHub link returns 200 (switch to `main` after the merge, then check).
+- [x] The preview URL is the `*.elf.rolln.ai` host and returns 200 (rechecked after the merge on December 31).
+- [x] The GitHub link points at `main` and returns 200.
 - [x] Both X cards made from the final preview: `handoff/riogrande-x-before.jpg` and `handoff/riogrande-x-after.jpg`.
-- [x] Signed "Haydn". Nothing sent from the thread.
+- [x] Signed "Haydn". Queued as a draft, not sent.

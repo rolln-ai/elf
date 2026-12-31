@@ -1,6 +1,6 @@
 # Redirect check: Rio Grande Headwaters Restoration Project
 
-- **Date:** 2026-12-31T15:37:27.492Z
+- **Date:** 2026-12-31T17:34:15.159Z
 - **Checked host:** https://riogrande.elf.rolln.ai
 - **Total old paths checked:** 38
 - **200 kept at the same address:** 32

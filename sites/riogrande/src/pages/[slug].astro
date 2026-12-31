@@ -1,0 +1,28 @@
+---
+// Every page in src/content/pages/ (except the home page, which is src/pages/index.astro).
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Blocks from '../components/Blocks.astro';
+import Order from '../components/Order.astro';
+import Shot from '../components/Shot.astro';
+
+export async function getStaticPaths() {
+  const all = await getCollection('pages');
+  return all.map((page) => ({ params: { slug: page.id }, props: { page, all } }));
+}
+const { page, all } = Astro.props;
+const d = page.data;
+---
+<Base title={d.title} description={d.description} section={d.section}>
+  <div class="wrap sheet page">
+    <header class="page__head">
+      <h1>{d.title}</h1>
+      {d.lead?.map((p) => <p class="page__lead">{p}</p>)}
+      {d.photo && <Shot name={d.photo.key} alt={d.photo.alt} caption={d.photo.caption} stamp={d.photo.stamp} pos={d.photo.pos} wide={d.photo.wide} eager class="page__photo" />}
+    </header>
+    <div class="page__body">
+      <Blocks blocks={d.blocks} projects={all} />
+    </div>
+    <Order />
+  </div>
+</Base>

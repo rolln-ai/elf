@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuild and deploy the concept gallery to the Git-disconnected Vercel project elf-riogrande.
+# Rebuild and deploy the concept gallery to the Git-disconnected Vercel project elf-riogrande-concepts.
 set -e
 cd "$(dirname "$0")"
 vercel build --yes --prod --scope rolln

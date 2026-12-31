@@ -1,0 +1,16 @@
+---
+interface Props { label: string; fact?: string; value?: string | string[]; link?: { text: string; href: string }; links?: { text: string; href: string }[] }
+const { label, fact, value, link, links = [] } = Astro.props;
+const all = [...(link ? [link] : []), ...links];
+const list = Array.isArray(value);
+---
+<div class="row">
+  <p class="row__label">{label}</p>
+  <div class="row__value">
+    {fact && <p class="row__fact">{fact}</p>}
+    {typeof value === 'string' && <p>{value}</p>}
+    {list && <ul class="row__list">{(value as string[]).map((v) => <li>{v}</li>)}</ul>}
+    <slot />
+    {all.length > 0 && <p class="row__links">{all.map((l) => <a class="link" href={l.href}>{l.text}</a>)}</p>}
+  </div>
+</div>

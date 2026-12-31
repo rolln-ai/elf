@@ -1,0 +1,34 @@
+---
+// "Your part of the work": the three things a visitor can do, on every page.
+import { site, tel, mail } from '../lib/site';
+const here = Astro.url.pathname;
+---
+<aside class="order" aria-labelledby="order-title">
+  <h2 class="order__title" id="order-title">Your part of the work</h2>
+  <ul class="order__list">
+    <li class="order__item">
+      <h3>Give to flood recovery</h3>
+      <p>Help put flood recovery projects on the ground.</p>
+      <div class="order__act">
+        <a class="btn btn--light" href={site.donate} aria-label="Donate on ColoradoGives"><span>Donate<span class="order__more"> on ColoradoGives</span></span></a>
+      </div>
+    </li>
+    <li class="order__item">
+      <h3>Landowners: restore your streambank</h3>
+      <p>Call about a bank, a diversion, or beavers.</p>
+      <div class="order__act">
+        <a class="link" href={tel(site.tel)}>Call {site.phone}</a>
+        {here === '/landowners/'
+          ? <a class="link" href={mail(site.email)} aria-label="Email the office"><span>Email<span class="order__more"> the office</span></span></a>
+          : <a class="link" href="/landowners/" aria-label="How it works for landowners"><span>How it works<span class="order__more"> for landowners</span></span></a>}
+      </div>
+    </li>
+    <li class="order__item">
+      <h3>Volunteer</h3>
+      <p>Ask about the next community volunteer day.</p>
+      <div class="order__act">
+        <a class="link" href={mail(site.email)} aria-label="Email to volunteer"><span>Email<span class="order__more"> to volunteer</span></span></a>
+      </div>
+    </li>
+  </ul>
+</aside>

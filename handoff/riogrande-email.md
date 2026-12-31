@@ -1,6 +1,6 @@
 # Handoff email: Rio Grande Headwaters Restoration Project
 
-From `templates/handoff-email.md`. **Queued Dec 31, 2026** as a Gmail draft in haydn@rolln.ai, with both cards and the private note attached, after Haydn said "Ship it" in the thread. Not sent yet.
+From `templates/handoff-email.md`. **Sent Dec 31, 2026** from haydn@rolln.ai, with both cards and the private note attached, after Haydn asked in the thread to send it. The queued draft was removed so there is no duplicate.
 
 **From:** haydn@rolln.ai
 **To:** Info@RioGrandeHeadwaters.org, the address on the Restoration Project's own site.
@@ -25,8 +25,8 @@ Notes for Haydn:
 - **Nothing on the preview takes a payment or sends a message.** Donate opens their ColoradoGives page. The newsletter sign-up is an email link for now (there are no forms).
 - **Worth mentioning if they reply:** the PDFs (plans and 201 inventory report cards) are hosted by their GoDaddy site, so cancelling GoDaddy would break those links. The 2007 Strategic Plan link already returns "410 Gone." Both are in `sites/riogrande/docs/suggested-edits.md` and the HANDOFF cutover steps.
 - **GitHub link:** points at `main` and returns 200 since the merge.
-- **Private note:** attached to the draft as a PDF. The original is on Haydn's Mac in the private notes folder (`riogrande-notes-for-the-org.md`), not in this public repository. It covers one photo on their current site. The history cleanup for the withdrawn photo still needs Haydn's go-ahead.
-- **Cards:** both X cards are attached to the draft as JPEGs.
+- **Private note:** attached as a PDF. The original is on Haydn's Mac in the private notes folder (`riogrande-notes-for-the-org.md`), not in this public repository. It covers one photo on their current site. The history cleanup for the withdrawn photo still needs Haydn's go-ahead.
+- **Cards:** both X cards are attached as JPEGs.
 
 Checklist:
 
@@ -35,4 +35,4 @@ Checklist:
 - [x] The preview URL is the `*.elf.rolln.ai` host and returns 200 (rechecked after the merge on December 31).
 - [x] The GitHub link points at `main` and returns 200.
 - [x] Both X cards made from the final preview: `handoff/riogrande-x-before.jpg` and `handoff/riogrande-x-after.jpg`.
-- [x] Signed "Haydn". Queued as a draft, not sent.
+- [x] Signed "Haydn". Sent after Haydn asked in the thread.

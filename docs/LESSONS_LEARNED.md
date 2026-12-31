@@ -253,7 +253,7 @@ Haydn picked GPT's "Never carved before" and asked for it to be built out.
 
 Haydn picked Fable's "The repair record" and said "I like the fable version. Build it out completely."
 
-- **Read every whiteboard and flip chart, not only signs and shirts.** A classroom photo showed a whiteboard of attendees' full names and a flip chart with what looked like a network password. It was checked for signs and tags but not read, and the security review caught it after the push. Zoom in on every writing surface before the first commit.
+- **Read every whiteboard and flip chart, not only signs and shirts.** One photo had private details written on a board in the background. It was checked for signs and tags, but the board wasn't read, and the security review caught it after the push. Zoom in on every writing surface before the first commit.
 - **Every task page needs its task on the first screen, not only the home page.** At 750 and 390 px, the landowner, volunteer, and giving pages opened on a title, a sentence, and a large photo. A "who to contact" field sat in the YAML and nothing rendered it. Check each task page's first screen at both widths, and render every schema field or delete it.
 - **Check the heading scale on a phone.** Section headings were 28 px under a 26 px page title at 390 px, so the first section read as the title. Size section headings down below 45em, not just the display size.
 - **Measure a scroll-tied motion when its subject is fully in view.** With a `cover` range the wipe was half done before the "Before" photo was fully on screen, so the before was never seen whole. A `contain` range starts it at 0%.

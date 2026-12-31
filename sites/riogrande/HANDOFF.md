@@ -37,6 +37,11 @@ photo:
   key: dozer-bank-shaping    # a photo in public/photos/
   alt: What the photo shows, for people who can't see it.
   pos: 50% 40%               # optional: where to keep the crop
+contact:                     # optional: a "Who to contact" box under the lead
+  name: Daniel Boyes
+  role: Executive Director
+  phone: 719.589.2230
+  email: daniel@riograndeheadwaters.org
 project:                     # optional: lists the page on Current or Past Projects
   status: past
   order: 1
@@ -50,7 +55,9 @@ blocks:
     heading: Partners
     rows:
       - label: Project Partners
-        value: [Colorado Parks and Wildlife, Trout Unlimited]
+        value: [Colorado Parks and Wildlife, Trout Unlimited]   # a list shows as bullets
+      - label: Address
+        lines: [623 4th Street, "Alamosa, CO 81101"]             # lines show one under another, no bullets
   - type: links
     heading: Documents
     links:

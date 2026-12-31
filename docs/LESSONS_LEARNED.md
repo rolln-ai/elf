@@ -248,3 +248,14 @@ Haydn picked GPT's "Never carved before" and asked for it to be built out.
 - **An approved list of addresses isn't enough.** It let "Donate now" go to another approved page. Save every outside link as page, words, and address, and stop the build when one moves (`sites/carousel/scripts/check-output.mjs`).
 - **Check enlarged text for overlap, not only for sideways scroll.** Absolutely placed words slid over the headline at 150%, and the scroll check passed.
 - **Keep login pages out of live security checks.** Requests for WordPress sign-in addresses made Vercel's firewall block this Mac for a while. Test those against the built route rules.
+
+## Day 31 (Rio Grande Headwaters Restoration Project, December 31, 2026)
+
+Haydn picked Fable's "The repair record" and said "I like the fable version. Build it out completely."
+
+- **Read every whiteboard and flip chart, not only signs and shirts.** A classroom photo showed a whiteboard of attendees' full names and a flip chart with what looked like a network password. It was checked for signs and tags but not read, and the security review caught it after the push. Zoom in on every writing surface before the first commit.
+- **Every task page needs its task on the first screen, not only the home page.** At 750 and 390 px, the landowner, volunteer, and giving pages opened on a title, a sentence, and a large photo. A "who to contact" field sat in the YAML and nothing rendered it. Check each task page's first screen at both widths, and render every schema field or delete it.
+- **Check the heading scale on a phone.** Section headings were 28 px under a 26 px page title at 390 px, so the first section read as the title. Size section headings down below 45em, not just the display size.
+- **Measure a scroll-tied motion when its subject is fully in view.** With a `cover` range the wipe was half done before the "Before" photo was fully on screen, so the before was never seen whole. A `contain` range starts it at 0%.
+- **Run the cutover build before handoff.** A self-test that checked a sign-in address on the demo also ran on the real domain, so the build for riograndeheadwaters.org failed every time. Build once with the real `SITE_URL` and `INDEXABLE=1`.
+- **Split a thread's runs when it did two jobs.** The kickoff and the build ran in one thread. `art-direction=THREAD@1-5` and `builder=THREAD@6-8` keep them apart. The kickoff's own log still had to be passed with `--session`, because the thread's later session took its place.

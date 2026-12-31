@@ -25,12 +25,13 @@ Notes for Haydn:
 - **Nothing on the preview takes a payment or sends a message.** Donate opens their ColoradoGives page. The newsletter sign-up is an email link for now (there are no forms).
 - **Worth mentioning if they reply:** the PDFs (plans and 201 inventory report cards) are hosted by their GoDaddy site, so cancelling GoDaddy would break those links. The 2007 Strategic Plan link already returns "410 Gone." Both are in `sites/riogrande/docs/suggested-edits.md` and the HANDOFF cutover steps.
 - **GitHub link:** points at the day branch until the merge. Switch it to `main` after merging.
+- **One privacy note for them, sent privately:** it's in the private notes folder as `riogrande-notes-for-the-org.md`, not in this repository. Attach it or paste it below the signature. The history cleanup for the withdrawn photo needs your go-ahead first (see PR #97).
 
 Checklist:
 
 - [x] Says there's no pressure, that Haydn isn't selling anything, and that it's a small way to give back.
 - [x] Offers to host the site for a year for free, at no cost to them.
-- [ ] The preview URL is the `*.elf.rolln.ai` host and returns 200 (recheck before sending).
+- [ ] The preview URL is the `*.elf.rolln.ai` host and returns 200 (it did at 9:00 MST on December 31; recheck before sending).
 - [ ] The GitHub link returns 200 (switch to `main` after the merge, then check).
-- [ ] Both X cards attached, made from the final preview.
-- [ ] Signed "Haydn". Nothing sent from the thread.
+- [x] Both X cards made from the final preview: `handoff/riogrande-x-before.jpg` and `handoff/riogrande-x-after.jpg`.
+- [x] Signed "Haydn". Nothing sent from the thread.

@@ -57,7 +57,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
     <section class="blk" id={id} lang={b.lang}>
       {b.heading && <h2>{b.heading}</h2>}
       {b.lead && <p class="blk__lead">{b.lead}</p>}
-      <ul class="docs">{b.links.map((l: any) => <li><a class="link" href={l.href}>{l.text}</a>{l.note && <span class="docs__note">{l.note}</span>}</li>)}</ul>
+      <ul class={b.links.length > 12 ? 'docs docs--long' : 'docs'}>{b.links.map((l: any) => <li><a class="link" href={l.href}>{l.text}</a>{l.note && <span class="docs__note">{l.note}</span>}</li>)}</ul>
     </section>
   );
   if (b.type === 'warn') return (

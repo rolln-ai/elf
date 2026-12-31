@@ -8,7 +8,9 @@ This note is for the reviewers. It says what the full site kept from the concept
 - One typeface (Schibsted Grotesk, self-hosted), four colors: sand `#EFE7D8`, ink `#00315C`, blue `#005496`, white.
 - The white header with a 4 px blue rule. Below 1200 px the links sit behind Menu, which comes right before them in the tab order.
 - "Your part of the work": the blue panel with three tasks (give, landowners, volunteer). It sits beside the content from
-  1200 px, after the page header on smaller screens, and on every page.
+  1200 px and on every page. Below 1200 px it comes after the hero on the home page and last on inner pages, where each
+  task page puts its own task first ("Who to contact", "How to join", "Donate") and the header or phone bar carries
+  Call and Donate.
 - The home page's repair record: each entry names a kind of damage in an ink bar, then the repair and a real project,
   all in the organization's words.
 - The one motion: on the home page, the streambank "Before" photo wipes to the "2022" photo as it scrolls through view

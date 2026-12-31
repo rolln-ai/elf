@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The 1200x630 share images, in the site's look: sand ground, the page's h1 in ink, its photo in a blue frame, the logo below.
 // public/og/home.jpg uses the mission and the hero photo. Then one per page, from the built pages (run pnpm build first).
-// A page with no photo gets the logo lockup instead.
+// A page with no photo at all gets the logo lockup instead.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -36,7 +36,8 @@ try {
   for (const f of (await fs.readdir(out, { recursive: true })).filter((f) => f.endsWith('index.html') && !f.startsWith('gone'))) {
     const doc = await fs.readFile(path.join(out, f), 'utf8'), key = f === 'index.html' ? 'home' : path.dirname(f).replace(/\//g, '-');
     const title = strip(doc.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]);
-    const img = doc.match(/<figure class="(?:shot page__photo|hero__photo)"[\s\S]*?(<img [^>]*>)/)?.[1] || '';
+    // The page photo, or else the first photo in the page.
+    const img = (doc.match(/<figure class="(?:shot page__photo|hero__photo)"[\s\S]*?(<img [^>]*>)/) || doc.match(/<figure class="shot[^"]*"[\s\S]*?(<img [^>]*>)/))?.[1] || '';
     const photo = img.match(/src="\/photos\/([\w-]+)-\d+\.webp"/)?.[1], pos = img.match(/object-position: ([^";]+)/)?.[1];
     await shoot(await card(title, photo, pos), `public/og/${key}.jpg`, key === 'home' ? 84 : 80);
   }

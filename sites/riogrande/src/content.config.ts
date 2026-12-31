@@ -15,7 +15,8 @@ const photo = z.object({
   wide: z.boolean().optional(),
 });
 const value = z.union([z.string(), z.array(z.string())]);
-const row = z.object({ label: z.string(), fact: z.string().optional(), value: value.optional(), link: link.optional(), links: z.array(link).optional() });
+// "lines" is for an address: one line each, no bullets. A list "value" is items, with bullets.
+const row = z.object({ label: z.string(), fact: z.string().optional(), value: value.optional(), lines: z.array(z.string()).optional(), link: link.optional(), links: z.array(link).optional() });
 // Any block can carry "until: 2027-03-01": it stops showing on builds after that day, so old dates hide themselves.
 // "lang: es" marks a block written in Spanish, so screen readers read it in Spanish.
 const dated = { until: z.coerce.date().optional(), lang: z.literal('es').optional() };

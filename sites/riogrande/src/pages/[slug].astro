@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import Blocks from '../components/Blocks.astro';
 import Order from '../components/Order.astro';
 import Shot from '../components/Shot.astro';
+import { tel, mail } from '../lib/site';
 
 export async function getStaticPaths() {
   const all = await getCollection('pages');
@@ -18,6 +19,16 @@ const d = page.data;
     <header class="page__head">
       <h1>{d.title}</h1>
       {d.lead?.map((p) => <p class="page__lead">{p}</p>)}
+      {d.contact && (
+        <div class="slip">
+          <h2 class="slip__title">Who to contact</h2>
+          <div class="slip__body">
+            <p><b class="slip__name">{d.contact.name}</b> {d.contact.role}</p>
+            {d.contact.phone && <a class="btn btn--light" href={tel(d.contact.phone)}>Call {d.contact.phone}</a>}
+            {d.contact.email && <a class="link" href={mail(d.contact.email)}>{d.contact.email}</a>}
+          </div>
+        </div>
+      )}
       {d.photo && <Shot name={d.photo.key} alt={d.photo.alt} caption={d.photo.caption} stamp={d.photo.stamp} pos={d.photo.pos} wide={d.photo.wide} eager class="page__photo" />}
     </header>
     <div class="page__body">

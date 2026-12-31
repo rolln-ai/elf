@@ -12,7 +12,7 @@ We reimagined the Rio Grande Headwaters Restoration Project website as part of a
 
 It opens with your mission and three things a visitor can do (give to flood recovery, ask about a streambank, or volunteer), then shows the damage you repair, how, and a real project for each, and every page keeps its old address.
 
-There's no pressure to use any of it. I'm not selling anything; I just wanted to do a little something to give back. If any of it is useful, the code is open source on GitHub (https://github.com/rolln-ai/elf/tree/t3/day-31-riogrande/sites/riogrande), and I'm happy to help refine it, or to host it for you for a year for free, at no cost to you. The other sites in the series are at https://elf.rolln.ai/.
+There's no pressure to use any of it. I'm not selling anything; I just wanted to do a little something to give back. If any of it is useful, the code is open source on GitHub (https://github.com/rolln-ai/elf/tree/main/sites/riogrande), and I'm happy to help refine it, or to host it for you for a year for free, at no cost to you. The other sites in the series are at https://elf.rolln.ai/.
 
 Haydn
 
